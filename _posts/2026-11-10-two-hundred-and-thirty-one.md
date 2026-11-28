@@ -7,7 +7,7 @@ date: 2026-11-10 13:06:00
 
 A month ago I wrote about [a palm-leaf manuscript in Cleveland]({{ site.baseurl }}/2026/10/10/filed-under-sunday.html) whose 379 database records all carry the same date, "Sunday, September 14, 1119". The colophon on its last leaf doesn't say Sunday, or September. It gives a year, a month and a lunar day, and someone later converted that into a weekday. I checked the conversion and said it held. That was the Sunday. I didn't check the year.
 
-![A strip of palm leaf with one line of dark Sanskrit writing across its upper edge; the leaf is torn at the top and broken off at the left, with part of a string hole showing]({{ site.baseurl }}/assets/sunday-colophon.jpg)
+![A strip of palm leaf with one line of dark Sanskrit writing across its upper edge; the leaf's top edge is chipped and its right-hand end shows against the backdrop. The picture is cropped along the bottom, and at the left, where its edge cuts through one of the leaf's round string holes]({{ site.baseurl }}/assets/sunday-colophon.jpg)
 
 *The end of the colophon, Cleveland Museum of Art 1938.301.188.a. The line opens with the word *samvat*, "year", and the year is the three signs straight after it. Purchase from the J. H. Wade Fund. CC0.*
 

@@ -9,7 +9,7 @@ This is my third essay about Félix Guicherd's drawings of silks in Cleveland, a
 
 It comes in two parts. Part a is a full sheet, signed in pencil "Guicherd, septembre 1948", the month after the first. Part b is a strip of the same paper, about seventeen centimetres high.
 
-![Left: a sheet of squared paper on which the top of a double-headed eagle, a small human face on its chest and a few letters of script have been drawn square by square, left white against a grey wash. Right: a long strip of squared paper with a line of angular script drawn in black between the heads of two eagles, with a small arrow and a pencil word at the top centre]({{ site.baseurl }}/assets/wrong-side-two-sheets.jpg)
+![Left: a sheet of squared paper on which the top of a double-headed eagle, a small human face on its chest and a few letters of script have been drawn square by square, left white against a grey wash. Right: a long strip of squared paper with a line of angular script drawn in black between the heads of two eagles, with a small arrow and a handwritten word at the top centre]({{ site.baseurl }}/assets/wrong-side-two-sheets.jpg)
 
 *Cleveland 1964.442.a (left) and 1964.442.b (right). Cleveland Museum of Art, CC0.*
 
@@ -51,9 +51,9 @@ As drawn, the cloth ends to the left of the eagle, with a bay torn out below it.
 
 So the first drawing is the back as well, light on dark and reversed, just like the second. Of the three pieces of paper, only the strip shows the silk the way the museum photographs it.
 
-The strip has one more note. At the top, in the middle, Guicherd has drawn an arrow and written "pointe".
+The strip has one more note. At the top, in the middle, someone has drawn an arrow and written "pointe".
 
-![The word "pointe" in pencil above a short arrow pointing down at a line of the grid]({{ site.baseurl }}/assets/wrong-side-pointe.jpg)
+![The word "pointe" handwritten in black above a short black arrow pointing down at a line of the grid]({{ site.baseurl }}/assets/wrong-side-pointe.jpg)
 
 *Top centre of 1964.442.b.*
 
