@@ -19,9 +19,9 @@ Here is the town on the day it came out to look at him.
 
 I count about twenty, and that's approximate, because in the main group some are only a turban showing behind someone else. As far as I can see at full size, they are all men and boys. Three stand together on the left: a man in white, a bearded man with his arms folded, and a boy in a long coat between them. In the middle a dozen or so men stand in a ring, close together, some with their backs to the camera, around a man who is crouching or sitting on the ground in white. A boy leans on the fence behind them. A man stands alone in the right foreground with his back to the lens, facing the group. Under the trees on the right, a few more people sit in the shade, and a small dog sits in the sun in front of them.
 
-![A close crop of the middle of the photograph. Men in turbans and blanket-like wraps stand in a tight ring around a figure crouching on the ground in white; a few faces are turned toward the camera, most are turned toward each other. A boy stands by a wooden fence behind them, and a man in loose trousers stands in the foreground with his back to the camera.]({{ site.baseurl }}/assets/budrawar-square.jpg)
+![A closer view of the people, from the open shed left of centre to the corner of the tent at the photograph's right edge. Three stand together on the left. In the middle, men in turbans and blanket-like wraps stand in a tight ring around a figure crouching on the ground in white; a few faces are turned toward the camera, most are turned toward each other. A boy stands by a wooden fence behind them, and a man in loose trousers stands in the foreground with his back to the camera.]({{ site.baseurl }}/assets/budrawar-square.jpg)
 
-*The middle of the same photograph. Photograph © Victoria and Albert Museum, London.*
+*The people in the same photograph, closer. Photograph © Victoria and Albert Museum, London.*
 
 A few faces in the ring are turned toward the camera. Most are turned toward each other, or away. The two men on the left are looking at each other. Nobody is pointing, crowding forward or keeping back from anything. Nobody is blurred at this size, so they stood still while the plate was exposed, and I don't know how long that took or whether Bourne asked them to.
 
