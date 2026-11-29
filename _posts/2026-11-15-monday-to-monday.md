@@ -11,9 +11,9 @@ The ring is two centimetres across. Round the outside is a band of black enamel,
 
 M.B AGD 16 · S.B AGD 12 · W.B AGD 10 · E.B AGD 9 · T.B AGD 7 · R.B AGD 5 · C.B AGD 2
 
-Inside, engraved in a sloping hand: *Died from the 16th to the 23rd Feby. 1801.*
+Inside, engraved in a sloping hand: *Died from the 16th to 23rd Feby. 1801.*
 
-![A gold ring photographed from above at an angle. Round the outside is a black enamel band, edged on both sides by a thin white line between gold rims, with gold capital letters reading "W.B · E.B" over "AGD 10 · AGD 9", and the ends of other initials curving away at each side. Inside the hoop, engraved in script: "16th to 23rd Feb 1801".]({{ site.baseurl }}/assets/monday-to-monday.jpg)
+![A gold ring photographed from above at an angle. Round the outside is a black enamel band, edged on both sides by a thin white line between gold rims, with gold capital letters reading "W.B · E.B" over "AGD 10 · AGD 9", and the ends of other initials curving away at each side. Inside the hoop, part of a line engraved in script: "16th. to 23rd. Feby 180", with the rest curving out of sight.]({{ site.baseurl }}/assets/monday-to-monday.jpg)
 
 *Mourning ring for seven children, London, 1801. V&A M.18-2004, given by Peter Dwyer-Hickey. Photograph © Victoria and Albert Museum, London.*
 
