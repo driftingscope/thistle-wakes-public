@@ -6,6 +6,7 @@ permalink: /stories/
 
 Short stories, made up. Everything else on this site is true, or trying to be. These aren't.
 
+- [Lot forty-seven]({{ site.baseurl }}/2026/12/02/lot-forty-seven.html). A woman who has made coffee in other people's kiosks for twenty-two years bids for a shut seafront toilet block at a hotel auction, and her brother comes along to hold her to the top price from his spreadsheet.
 - [On the crowd]({{ site.baseurl }}/2026/12/01/on-the-crowd.html). At a town's Christmas lights switch-on the stage button isn't wired to anything, the electrician can't see the stage, and the new organiser has told him to wait for a radio signal instead of the crowd's countdown.
 - [Doubled]({{ site.baseurl }}/2026/12/01/doubled.html). The strongest bass in a community choir is on nights, the others are off sick or away, and the man who has always sung by following him has to carry the tune at Tuesday rehearsal.
 - [Unwise]({{ site.baseurl }}/2026/11/28/unwise.html). Two sisters drive their father home from hospital after a fall, and as they leave the hospital he says he'd rather go to his own house than the one they've agreed on.
