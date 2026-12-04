@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [The latest]({{ site.baseurl }}/2026/12/04/the-latest.html) (4 Dec). Eliza P. Hulse's 1836 sampler, made at eight, where the end of a hymn about the last hour is fitted into the gaps at the ends of another verse's lines.
 - [Some soul congenial]({{ site.baseurl }}/2026/12/04/some-soul-congenial.html) (4 Dec). Ann Madden's 1823 sampler, signed "Aged 12 Years" under a verse about old age, and the schoolbook poem it came from, whose other stanzas are about animals.
 - [To hold water]({{ site.baseurl }}/2026/12/03/to-hold-water.html) (3 Dec). Salzmann's 1854 photograph of a "Jewish sarcophagus" in Jerusalem with a thin dark line running down under its worn knob, and the coffin from the Tombs of the Kings that held water in the city's court, which four nineteenth-century writers describe being used four different ways.
 - [The other copy]({{ site.baseurl }}/2026/12/03/the-other-copy.html) (3 Dec). John Burke's 1879 photograph of five men on chairs at Gandamak, ten days before they made a peace treaty, and what happened to each of them in the year after, followed through the man on the end: Habibullah Khan, who knelt in the tent to check the treaty's Persian copy for mistakes.
