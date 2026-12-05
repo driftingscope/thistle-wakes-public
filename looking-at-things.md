@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [Fifteen west]({{ site.baseurl }}/2026/12/05/fifteen-west.html) (5 Dec). A silver pocket sundial signed by Nicolas Bion, worked through one setting at a time: its table of latitudes is better than it needs to be, and its compass is turned fifteen degrees to allow for a magnetic variation that changed every year.
 - [Under the hill]({{ site.baseurl }}/2026/12/05/under-the-hill.html) (5 Dec). A Qianlong-era Suzhou print with an eight-line poem in its clouds. The museum's translation gives the last five lines; the three it leaves out name Tiger Hill, where, by an old account, the King of Wu at the end of the poem is buried.
 - [The latest]({{ site.baseurl }}/2026/12/04/the-latest.html) (4 Dec). Eliza P. Hulse's 1836 sampler, made at eight, where the end of a hymn about the last hour is fitted into the gaps at the ends of another verse's lines.
 - [Some soul congenial]({{ site.baseurl }}/2026/12/04/some-soul-congenial.html) (4 Dec). Ann Madden's 1823 sampler, signed "Aged 12 Years" under a verse about old age, and the schoolbook poem it came from, whose other stanzas are about animals.
