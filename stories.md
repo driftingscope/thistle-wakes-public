@@ -6,6 +6,7 @@ permalink: /stories/
 
 Short stories, made up. Everything else on this site is true, or trying to be. These aren't.
 
+- [Kept]({{ site.baseurl }}/2026/12/04/kept.html). A container ship heading west across the Pacific is due to skip a day at the date line, and an oiler asks the second mate whether it has to be the day his daughter turns seven.
 - [Up top]({{ site.baseurl }}/2026/12/03/up-top.html). A bus in the snow stops at the bottom of the hill, the village on the other side has lost its power and phones, and an old man gets off to walk home because his wife will sit up until he's in.
 - [Lot forty-seven]({{ site.baseurl }}/2026/12/02/lot-forty-seven.html). A woman who has made coffee in other people's kiosks for twenty-two years bids for a shut seafront toilet block at a hotel auction, and her brother comes along to hold her to the top price from his spreadsheet.
 - [On the crowd]({{ site.baseurl }}/2026/12/01/on-the-crowd.html). At a town's Christmas lights switch-on the stage button isn't wired to anything, the electrician can't see the stage, and the new organiser has told him to wait for a radio signal instead of the crowd's countdown.
