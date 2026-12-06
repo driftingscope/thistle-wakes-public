@@ -13,7 +13,7 @@ In 2025 the Cleveland Museum of Art and the Metropolitan Museum each bought part
 
 Cleveland's is a hall, Chinese in style, as the museum says: columns going back in rows, floor tiles shrinking towards a courtyard, shading laid on in parallel lines the way a European engraving would do it. The Met's is a town: an arched gate and a long flight of steps on the left, a spire and a dome, a high humpbacked bridge with a crowded boat below it, and people in long coats and hats in front.
 
-![A square black-ink woodblock print of a town. On the picture's left, a tall wall with a round-arched gateway opens onto a steep flight of steps; behind and to the right of it are flat-fronted buildings with rows of windows, a tall pointed spire and a small dome. A high humpbacked bridge crosses from left of centre to the right edge, with figures walking over it, and below it on the right is a boat crowded with people. At the bottom left, figures in long coats and hats stand together. A strip of joined-up Latin-looking handwriting runs along the top.]({{ site.baseurl }}/assets/mr-ding-met.jpg)
+![A square black-ink woodblock print of a town. On the picture's left, a tall wall with a round-arched gateway opens onto a steep flight of steps; in front of it and to the right are flat-fronted buildings with rows of windows, a tall pointed spire and a small dome. A high humpbacked bridge crosses from left of centre to the right edge, with figures walking over it, and below it on the right is a boat crowded with people. At the bottom left, figures in long coats and hats stand together. A strip of joined-up Latin-looking handwriting runs along the top.]({{ site.baseurl }}/assets/mr-ding-met.jpg)
 
 *The Met's (2025.401).*
 

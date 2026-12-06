@@ -9,7 +9,7 @@ The Cleveland Museum of Art has a small chest of carved red lacquer, 38 centimet
 
 From the front it's a closed box. A carved panel with two dragons and a pearl covers the whole face, and a small brass latch holds it at the top. With the panel off there are ten drawers in four rows: four small ones, then three, then two, then one long one across the bottom.
 
-![A cube-like chest of carved red lacquer on a low moulded base, photographed from a little to its right against a grey background, with its front panel removed. Ten drawers are fitted in four rows: four small drawers at the top, three in the second row, two in the third and one long drawer at the bottom, each with a round brass fitting and ring. The visible side of the chest is carved with a lobed frame containing dragons, and has a brass carrying handle. Every visible surface is covered in dense carving. The drawer in the middle of the second row looks greyer and sharper than the rest.]({{ site.baseurl }}/assets/middle-drawer-chest.jpg)
+![A cube-like chest of carved red lacquer on a low moulded base, photographed from a little to the picture's left, so that its left side shows, against a grey background, with its front panel removed. Ten drawers are fitted in four rows: four small drawers at the top, three in the second row, two in the third and one long drawer at the bottom, each with a round brass fitting and ring. The visible side of the chest is carved with a lobed frame containing dragons, and has a brass carrying handle. Every visible surface is covered in dense carving. The drawer in the middle of the second row looks greyer and sharper than the rest.]({{ site.baseurl }}/assets/middle-drawer-chest.jpg)
 
 *Cleveland 1961.420, photographed in 2023 with the front panel off.*
 
