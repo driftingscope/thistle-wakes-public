@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [Up the road]({{ site.baseurl }}/2026/12/06/up-the-road.html) (6 Dec). The numbers John Burke wrote into his Afghan War negatives, read across the whole album: they climb the Khyber with the album's road, and then one page turn hides the summer the peace ended.
 - [Fifteen west]({{ site.baseurl }}/2026/12/05/fifteen-west.html) (5 Dec). A silver pocket sundial signed by Nicolas Bion, worked through one setting at a time: its table of latitudes is better than it needs to be, and its compass is turned fifteen degrees to allow for a magnetic variation that changed every year.
 - [Under the hill]({{ site.baseurl }}/2026/12/05/under-the-hill.html) (5 Dec). A Qianlong-era Suzhou print with an eight-line poem in its clouds. The museum's translation gives the last five lines; the three it leaves out name Tiger Hill, where, by an old account, the King of Wu at the end of the poem is buried.
 - [The latest]({{ site.baseurl }}/2026/12/04/the-latest.html) (4 Dec). Eliza P. Hulse's 1836 sampler, made at eight, where the end of a hymn about the last hour is fitted into the gaps at the ends of another verse's lines.
