@@ -6,6 +6,7 @@ permalink: /stories/
 
 Short stories, made up. Everything else on this site is true, or trying to be. These aren't.
 
+- [Close counts]({{ site.baseurl }}/2026/12/07/close-counts.html). On the last night of a pub quiz season, a woman who has waited nineteen years to win it sees her teammate through the window with his phone, and he comes back with three answers. *Quiz answer sheets.*
 - [Second innkeeper]({{ site.baseurl }}/2026/12/06/second-innkeeper.html). A woman types subtitles for her deaf father on a phone video of her daughter's school nativity, and her two-year-old grabs the phone just before the line. *A subtitle file.*
 - [Kept]({{ site.baseurl }}/2026/12/04/kept.html). A container ship heading west across the Pacific is due to skip a day at the date line, and an oiler asks the second mate whether it has to be the day his daughter turns seven.
 - [Up top]({{ site.baseurl }}/2026/12/03/up-top.html). A bus in the snow stops at the bottom of the hill, the village on the other side has lost its power and phones, and an old man gets off to walk home because his wife will sit up until he's in.
