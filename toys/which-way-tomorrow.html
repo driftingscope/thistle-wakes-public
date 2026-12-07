@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which way tomorrow</title>
+<meta name="description" content="Pick a place and see whether tomorrow's sunrise and sunset come earlier or later than today's, and why, with the whole year at that latitude in one strip.">
+<link rel="canonical" href="https://thistlewakes.com/toys/which-way-tomorrow.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="Which way tomorrow">
+<meta property="og:description" content="Pick a place and see whether tomorrow's sunrise and sunset come earlier or later than today's, and why, with the whole year at that latitude in one strip.">
+<meta property="og:url" content="https://thistlewakes.com/toys/which-way-tomorrow.html">
+<meta property="og:image" content="https://thistlewakes.com/assets/og-which-way-tomorrow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sentence saying that tomorrow in London the sun rises and sets later than today, above a strip of the year coloured by which way sunrise and sunset move, with an orange band in late December.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thistlewakes.com/assets/og-which-way-tomorrow.png">
+<meta name="twitter:title" content="Which way tomorrow">
+<meta name="twitter:description" content="Pick a place and see whether tomorrow's sunrise and sunset come earlier or later than today's, and why.">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --frame: #d9d0c2;
+    --accent: #8a3b22;
+    --later: #d9822b;
+    --earlier: #3f78b0;
+    --longer: #cbc3b6;
+    --shorter: #8b8274;
+    --sunup: #f1dc8f;
+    --sundown: #2c3340;
+    --mark: #241f1a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --frame: #2b2620;
+      --accent: #e0a27f;
+      --later: #e0913f;
+      --earlier: #5f97cf;
+      --longer: #5a5248;
+      --shorter: #39332c;
+      --sunup: #b9a457;
+      --sundown: #0d1016;
+      --mark: #ebe3d6;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 720px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; }
+  .where { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 6px; }
+  select, input, button {
+    font: inherit; font-size: 0.95rem; color: var(--ink);
+    background: transparent; border: 1px solid var(--dim); border-radius: 3px; padding: 5px 8px;
+  }
+  select option { background: var(--page); color: var(--ink); }
+  button { cursor: pointer; }
+  button:hover, button:focus-visible { background: var(--ink); color: var(--page); outline: none; }
+  #coords { display: none; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 4px 0 6px; font-size: 0.95rem; }
+  #coords.on { display: flex; }
+  #coords input { width: 7.5em; }
+  #status { color: var(--dim); font-size: 0.85rem; min-height: 1.2em; margin: 2px 0 10px; }
+  #answer { font-size: 1.25rem; line-height: 1.45; margin: 6px 0 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.85rem; padding: 1px 8px 1px 6px; border: 1px solid var(--dim); border-radius: 10px; vertical-align: 2px; margin-left: 4px; color: var(--ink); white-space: nowrap; }
+  #why { margin: 0 0 14px; line-height: 1.5; }
+  #runs { margin: 0 0 18px; padding: 0; list-style: none; line-height: 1.5; }
+  #runs li { margin: 2px 0; }
+  .label { color: var(--dim); }
+  figure { margin: 0 0 6px; }
+  #ribbon { display: block; width: 100%; height: 40px; touch-action: pan-y; cursor: crosshair; border-radius: 2px; }
+  .months { display: flex; justify-content: space-between; color: var(--dim); font-size: 0.72rem; margin-top: 3px; }
+  .months span { flex: 1; text-align: left; }
+  #pick { color: var(--dim); font-size: 0.85rem; min-height: 1.3em; margin: 4px 0 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.82rem; color: var(--dim); margin: 6px 0 18px; padding: 0; list-style: none; }
+  .legend li { display: flex; align-items: center; gap: 5px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+  .later { background: var(--later); }
+  .earlier { background: var(--earlier); }
+  .longer { background: var(--longer); }
+  .shorter { background: var(--shorter); }
+  .sunup { background: var(--sunup); }
+  .sundown { background: var(--sundown); }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--frame); }
+  th { font-weight: normal; color: var(--dim); font-size: 0.82rem; }
+  td .d { color: var(--dim); font-size: 0.82rem; }
+  tr.today td { font-weight: bold; }
+  tr.today td .d { font-weight: normal; }
+  .foot { color: var(--dim); font-size: 0.85rem; margin-top: 20px; line-height: 1.5; }
+  .foot a { color: var(--accent); }
+  @media (max-width: 480px) {
+    #answer { font-size: 1.12rem; }
+    th, td { padding-right: 5px; }
+    td .d { display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Which way tomorrow</h1>
+  <p class="lede">Does the sun rise later tomorrow than today, or earlier? And set? Pick a place.</p>
+
+  <div class="where">
+    <label for="place" class="label">Place</label>
+    <select id="place"></select>
+    <button id="locate" type="button">Use my location</button>
+  </div>
+  <div id="coords">
+    <label>Latitude <input id="lat" type="number" step="0.01" min="-90" max="90" inputmode="decimal"></label>
+    <label>Longitude <input id="lon" type="number" step="0.01" min="-180" max="180" inputmode="decimal"></label>
+    <button id="go" type="button">Show</button>
+  </div>
+  <p id="status" aria-live="polite"></p>
+
+  <p id="answer"></p>
+  <p id="why"></p>
+  <ul id="runs"></ul>
+
+  <figure>
+    <svg id="ribbon" viewBox="0 0 365 40" preserveAspectRatio="none" role="img"></svg>
+    <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+  </figure>
+  <p id="pick" aria-hidden="true"></p>
+  <ul class="legend" id="legend"></ul>
+
+  <table>
+    <thead><tr><th>Day</th><th>Sunrise</th><th>Sunset</th><th>Daylight</th></tr></thead>
+    <tbody id="days"></tbody>
+  </table>
+
+  <p class="foot">The strip is this year at the place you picked, one thin stripe per day, coloured by which way sunrise and sunset move the next day. The black line is today. The sun's position comes from Jean Meeus's low-precision formulas, worked out in your browser. Sunrise and sunset are when the middle of the sun is 0.833° below a flat horizon, the usual allowance for the air bending the light and for the sun's size. Real hills, buildings, height above the sea and the weather all move the actual moment, so the clock times are good to about a minute; the change from one day to the next is much more reliable, because it's the same allowance both days. Times are shown on the place's own clock, or on this device's clock for your own location or typed coordinates. Why this happens is in the essay <a href="/2026/12/06/both-later.html">Both later</a>. Nothing on this page is sent anywhere; "Use my location" asks your browser, and the answer stays on the page.</p>
+</main>
+
+<script>
+(function () {
+  var PLACES = [
+    ['London (Greenwich)', 51.48, 0.0, 'Europe/London'],
+    ['Edinburgh', 55.95, -3.19, 'Europe/London'],
+    ['Dublin', 53.35, -6.26, 'Europe/Dublin'],
+    ['Paris', 48.86, 2.35, 'Europe/Paris'],
+    ['Berlin', 52.52, 13.40, 'Europe/Berlin'],
+    ['Madrid', 40.42, -3.70, 'Europe/Madrid'],
+    ['Oslo', 59.91, 10.75, 'Europe/Oslo'],
+    ['Reykjavík', 64.15, -21.94, 'Atlantic/Reykjavik'],
+    ['Tromsø', 69.65, 18.96, 'Europe/Oslo'],
+    ['Cairo', 30.04, 31.24, 'Africa/Cairo'],
+    ['Mumbai', 19.08, 72.88, 'Asia/Kolkata'],
+    ['Singapore', 1.35, 103.82, 'Asia/Singapore'],
+    ['Tokyo', 35.68, 139.69, 'Asia/Tokyo'],
+    ['New York', 40.71, -74.01, 'America/New_York'],
+    ['Toronto', 43.65, -79.38, 'America/Toronto'],
+    ['Chicago', 41.88, -87.63, 'America/Chicago'],
+    ['Los Angeles', 34.05, -118.24, 'America/Los_Angeles'],
+    ['Quito', -0.18, -78.47, 'America/Guayaquil'],
+    ['Buenos Aires', -34.60, -58.38, 'America/Argentina/Buenos_Aires'],
+    ['Cape Town', -33.92, 18.42, 'Africa/Johannesburg'],
+    ['Sydney', -33.87, 151.21, 'Australia/Sydney'],
+    ['Auckland', -36.85, 174.76, 'Pacific/Auckland']
+  ];
+  var DEVICE_TZ = 'UTC';
+  try { DEVICE_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
+
+  var R = Math.PI / 180;
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var CLASSES = {
+    later:   { name: 'Both later', why: '' },
+    earlier: { name: 'Both earlier', why: '' },
+    longer:  { name: 'Lengthening at both ends', why: '' },
+    shorter: { name: 'Shortening at both ends', why: '' },
+    sunup:   { name: 'The sun doesn’t set', why: '' },
+    sundown: { name: 'The sun doesn’t rise', why: '' }
+  };
+  var LEGEND = [
+    ['later', 'sunrise and sunset both later'],
+    ['earlier', 'both earlier'],
+    ['longer', 'sunrise earlier, sunset later'],
+    ['shorter', 'sunrise later, sunset earlier'],
+    ['sunup', 'sun up all day'],
+    ['sundown', 'sun down all day']
+  ];
+
+  // ---- the sun (Meeus, Astronomical Algorithms, ch. 25 low precision; equation of time ch. 28) ----
+  function sun(jd) {
+    var T = (jd - 2451545.0) / 36525;
+    var L0 = ((280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360 + 360) % 360;
+    var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(R * M)
+          + (0.019993 - 0.000101 * T) * Math.sin(R * 2 * M) + 0.000289 * Math.sin(R * 3 * M);
+    var Om = 125.04 - 1934.136 * T;
+    var lam = L0 + C - 0.00569 - 0.00478 * Math.sin(R * Om);
+    var eps = 23 + (26 + (21.448 - 46.815 * T) / 60) / 60 + 0.00256 * Math.cos(R * Om);
+    var ra = ((Math.atan2(Math.cos(R * eps) * Math.sin(R * lam), Math.cos(R * lam)) / R) % 360 + 360) % 360;
+    var dec = Math.asin(Math.sin(R * eps) * Math.sin(R * lam)) / R;
+    var eot = ((L0 - 0.0057183 - ra + 180) % 360 + 360) % 360 - 180; // degrees, apparent minus mean
+    return { dec: dec, eot: eot * 4 }; // eot in minutes
+  }
+
+  // day = days since 1970-01-01 (UTC midnight of the local calendar date).
+  // Returns hours after that midnight, in UTC; or 'up' / 'down' when there's no event.
+  function event(day, lat, lon, rise) {
+    var jd0 = day + 2440587.5;
+    var t = 12 - lon / 15;
+    for (var i = 0; i < 5; i++) {
+      var s = sun(jd0 + t / 24);
+      var c = (Math.sin(R * -0.833) - Math.sin(R * lat) * Math.sin(R * s.dec)) / (Math.cos(R * lat) * Math.cos(R * s.dec));
+      if (c < -1) return 'up';
+      if (c > 1) return 'down';
+      var H = Math.acos(c) / R / 15;
+      var noon = 12 - lon / 15 - s.eot / 60;
+      t = rise ? noon - H : noon + H;
+    }
+    return t;
+  }
+  function solarNoon(day, lon) {
+    var t = 12 - lon / 15;
+    for (var i = 0; i < 3; i++) t = 12 - lon / 15 - sun(day + 2440587.5 + t / 24).eot / 60;
+    return t;
+  }
+
+  // ---- state ----
+  var place = null; // {name, lat, lon, tz, own}
+  var cache = {};
+
+  function ev(day, rise) {
+    var k = day + (rise ? 'r' : 's');
+    if (!(k in cache)) cache[k] = event(day, place.lat, place.lon, rise);
+    return cache[k];
+  }
+  function cls(day) {
+    var r0 = ev(day, true), r1 = ev(day + 1, true), s0 = ev(day, false), s1 = ev(day + 1, false);
+    if (typeof r0 !== 'number' || typeof r1 !== 'number' || typeof s0 !== 'number' || typeof s1 !== 'number') {
+      var st = typeof r0 === 'string' ? r0 : typeof r1 === 'string' ? r1 : typeof s0 === 'string' ? s0 : s1;
+      return st === 'up' ? 'sunup' : 'sundown';
+    }
+    var dr = r1 - r0, ds = s1 - s0;
+    if (dr > 0 && ds > 0) return 'later';
+    if (dr < 0 && ds < 0) return 'earlier';
+    if (dr <= 0 && ds >= 0) return 'longer';
+    return 'shorter';
+  }
+
+  // ---- formatting ----
+  function partsIn(ms, tz) {
+    var f = new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    var o = {};
+    f.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+    return o;
+  }
+  // minutes the place's clock is ahead of UTC at a given event
+  function offsetMin(day, t) {
+    var ms = Math.round((day * 86400000 + t * 3600000) / 60000) * 60000;
+    var p = partsIn(ms, place.tz);
+    return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - ms) / 60000);
+  }
+  function todayDay() {
+    var p = partsIn(Date.now(), place.tz);
+    return Math.floor(Date.UTC(+p.year, +p.month - 1, +p.day) / 86400000);
+  }
+  function clock(day, t) {
+    // nearest minute, on the place's clock
+    var ms = Math.round((day * 86400000 + t * 3600000) / 60000) * 60000;
+    var p = partsIn(ms, place.tz);
+    return p.hour + ':' + p.minute;
+  }
+  function dateName(day, withYear) {
+    var d = new Date(day * 86400000);
+    var s = d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
+    return withYear ? s + ' ' + d.getUTCFullYear() : s;
+  }
+  function shortDate(day) {
+    var d = new Date(day * 86400000);
+    return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()].slice(0, 3);
+  }
+  function secs(x) {
+    // x in seconds, absolute
+    var s = Math.round(x);
+    if (s < 1) return 'less than a second';
+    if (s < 60) return s + (s === 1 ? ' second' : ' seconds');
+    var m = Math.floor(s / 60), r = s % 60;
+    var out = m + (m === 1 ? ' minute' : ' minutes');
+    return r ? out + ' ' + r + (r === 1 ? ' second' : ' seconds') : out;
+  }
+  function signed(x) {
+    var s = Math.round(x);
+    if (s === 0) return '±0 s';
+    var a = Math.abs(s), str = a < 60 ? a + ' s' : Math.floor(a / 60) + ' min ' + (a % 60) + ' s';
+    return (s > 0 ? '+' : '−') + str;
+  }
+  function hm(hours) {
+    var m = Math.round(hours * 60);
+    return Math.floor(m / 60) + ' h ' + (m % 60 < 10 ? '0' : '') + (m % 60) + ' min';
+  }
+  function moveWord(dsec, later, earlier) {
+    return Math.round(Math.abs(dsec)) < 1 ? 'at the same time, to the second' : secs(Math.abs(dsec)) + ' ' + (dsec > 0 ? later : earlier);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---- the turning points either side of today, for sunrise or sunset ----
+  function turning(day0, rise) {
+    var word = rise ? 'Sunrise' : 'Sunset';
+    var v0 = ev(day0, rise), v1 = ev(day0 + 1, rise);
+    if (typeof v0 !== 'number' || typeof v1 !== 'number') return null;
+    var dir = v1 > v0 ? 1 : -1;
+    // walk back to the start of this run
+    var s = day0, sNote = null;
+    for (var i = 0; i < 400; i++) {
+      var a = ev(s - 1, rise), b = ev(s, rise);
+      if (typeof a !== 'number') { sNote = a; break; }
+      if ((b > a ? 1 : -1) !== dir) break;
+      s--;
+    }
+    var e = day0 + 1, eNote = null;
+    for (var j = 0; j < 400; j++) {
+      var c = ev(e, rise), d = ev(e + 1, rise);
+      if (typeof d !== 'number') { eNote = d; break; }
+      if ((d > c ? 1 : -1) !== dir) break;
+      e++;
+    }
+    var way = dir > 0 ? 'later' : 'earlier';
+    var since, until;
+    if (sNote) {
+      since = 'since the sun ' + (sNote === 'up' ? 'set again' : 'rose again') + ' on ' + dateName(s);
+    } else {
+      since = 'since ' + dateName(s) + ' (' + (dir > 0 ? 'earliest' : 'latest') + ', ' + clock(s, ev(s, rise)) + ')';
+    }
+    if (eNote) {
+      until = 'until ' + dateName(e) + ', ' + (eNote === 'up' ? 'the last sunset before the sun stays up' : 'the last sunrise before the sun stays down');
+    } else {
+      until = 'until ' + dateName(e) + ' (' + (dir > 0 ? 'latest' : 'earliest') + ', ' + clock(e, ev(e, rise)) + ')';
+    }
+    return '<span class="label">' + word + '</span> gets ' + way + ' each day ' + since + ', ' + until + '.';
+  }
+
+  function nextEvent(day0, rise) {
+    for (var i = 1; i < 200; i++) {
+      var v = ev(day0 + i, rise);
+      if (typeof v === 'number') return day0 + i;
+    }
+    return null;
+  }
+
+  // ---- render ----
+  var els = {};
+  ['answer','why','runs','ribbon','pick','legend','days','status','place','coords','lat','lon','go','locate'].forEach(function (id) { els[id] = document.getElementById(id); });
+
+  var yearStart, yearDays, yearCls;
+
+  function render() {
+    cache = {};
+    var d0 = todayDay();
+    var where = place.own ? 'here' : 'in ' + place.name;
+    var c0 = cls(d0);
+    var r0 = ev(d0, true), r1 = ev(d0 + 1, true), s0 = ev(d0, false), s1 = ev(d0 + 1, false);
+    var chip = '<span class="chip"><span class="sw ' + c0 + '"></span>' + CLASSES[c0].name + '</span>';
+
+    if (typeof r0 === 'number' && typeof r1 === 'number' && typeof s0 === 'number' && typeof s1 === 'number') {
+      var dr = (r1 - r0) * 3600, ds = (s1 - s0) * 3600;
+      var rSame = Math.round(Math.abs(dr)) < 1, sSame = Math.round(Math.abs(ds)) < 1, sent;
+      if (rSame && sSame) sent = 'the sun rises and sets at the same times as today, to the second.';
+      else if (rSame) sent = 'the sun rises at the same time as today, to the second, and sets ' + moveWord(ds, 'later', 'earlier') + '.';
+      else if (sSame) sent = 'the sun rises ' + moveWord(dr, 'later', 'earlier') + ' than today, and sets at the same time, to the second.';
+      else sent = 'the sun rises ' + moveWord(dr, 'later', 'earlier') + ' and sets ' + moveWord(ds, 'later', 'earlier') + ' than today.';
+      var jump = offsetMin(d0 + 1, r1) - offsetMin(d0, r0);
+      if (jump) {
+        sent += ' The clocks go ' + (jump > 0 ? 'forward' : 'back') + ' in between, so by the clock tomorrow’s times look about ' +
+          (Math.abs(jump) === 60 ? 'an hour' : Math.abs(jump) + ' minutes') + (jump > 0 ? ' later' : ' earlier') +
+          '. The seconds here are the sun’s own movement.';
+      }
+      els.answer.innerHTML = 'Tomorrow ' + esc(where) + ' ' + sent + ' ' + chip;
+      var n0 = solarNoon(d0, place.lon), n1 = solarNoon(d0 + 1, place.lon);
+      var dn = (n1 - n0) * 3600, dl = ((s1 - r1) - (s0 - r0)) * 3600;
+      els.why.innerHTML = '<span class="label">Why:</span> the sun’s noon, when it’s highest, moves ' +
+        moveWord(dn, 'later', 'earlier').replace('at the same time, to the second', 'by less than a second') +
+        ' (today it’s at ' + clock(d0, n0) + '). The daylight gets ' + secs(Math.abs(dl)) + ' ' + (dl >= 0 ? 'longer' : 'shorter') +
+        ', so on top of that each end moves ' + secs(Math.abs(dl) / 2) + (dl >= 0 ? ' outwards' : ' inwards') +
+        ' (' + (dl >= 0 ? 'sunrise earlier, sunset later' : 'sunrise later, sunset earlier') + '). Together those two make the answer above.';
+      els.runs.innerHTML = '<li>' + turning(d0, true) + '</li><li>' + turning(d0, false) + '</li>';
+    } else {
+      var up = c0 === 'sunup';
+      var today = up ? 'The sun doesn’t set ' + esc(where) + ' today.' : 'The sun doesn’t rise ' + esc(where) + ' today.';
+      if (typeof r0 === 'number' && typeof s0 === 'number') {
+        today = up ? 'The sun still sets ' + esc(where) + ' today, at ' + clock(d0, s0) + '. From tomorrow it stays up.' :
+                     'The sun still rises ' + esc(where) + ' today, at ' + clock(d0, r0) + ', and sets at ' + clock(d0, s0) + '. From tomorrow it stays down.';
+        chip = ''; // the label describes the coming night, not today
+      }
+      var nd = nextEvent(d0, !up);
+      var nextTxt = '';
+      if (nd !== null) {
+        nextTxt = up ? ' Next sunset: ' + dateName(nd) + ', ' + clock(nd, ev(nd, false)) + '.' :
+                       ' Next sunrise: ' + dateName(nd) + ', ' + clock(nd, ev(nd, true)) + '.';
+      }
+      els.answer.innerHTML = today + nextTxt + ' ' + chip;
+      els.why.innerHTML = '';
+      els.runs.innerHTML = '';
+    }
+
+    // the year strip
+    var y = new Date(d0 * 86400000).getUTCFullYear();
+    yearStart = Math.floor(Date.UTC(y, 0, 1) / 86400000);
+    yearDays = Math.round((Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / 86400000);
+    yearCls = [];
+    var svg = '', present = {};
+    var runStart = 0;
+    for (var i = 0; i < yearDays; i++) yearCls.push(cls(yearStart + i));
+    for (i = 1; i <= yearDays; i++) {
+      if (i === yearDays || yearCls[i] !== yearCls[runStart]) {
+        svg += '<rect x="' + (runStart * 365 / yearDays) + '" y="0" width="' + ((i - runStart) * 365 / yearDays + 0.05) +
+               '" height="40" fill="var(--' + yearCls[runStart] + ')"/>';
+        present[yearCls[runStart]] = true;
+        runStart = i;
+      }
+    }
+    var tx = (d0 - yearStart + 0.5) * 365 / yearDays;
+    svg += '<rect x="' + (tx - 0.6) + '" y="0" width="1.2" height="40" fill="var(--mark)"/>';
+    els.ribbon.innerHTML = svg;
+    els.ribbon.setAttribute('aria-label', ribbonLabel(y));
+    els.legend.innerHTML = LEGEND.filter(function (l) { return present[l[0]]; }).map(function (l) {
+      return '<li><span class="sw ' + l[0] + '"></span>' + l[1] + '</li>';
+    }).join('');
+    els.pick.textContent = 'Touch or point at the strip to read a day.';
+
+    // the table: yesterday to six days on
+    var rows = '';
+    for (var k = -1; k <= 6; k++) {
+      var d = d0 + k, rr = ev(d, true), ss = ev(d, false), rp = ev(d - 1, true), sp = ev(d - 1, false);
+      var riseTxt = typeof rr === 'number' ? clock(d, rr) + (typeof rp === 'number' ? ' <span class="d">' + signed((rr - rp) * 3600) + '</span>' : '') : '—';
+      var setTxt = typeof ss === 'number' ? clock(d, ss) + (typeof sp === 'number' ? ' <span class="d">' + signed((ss - sp) * 3600) + '</span>' : '') : '—';
+      var len = (typeof rr === 'number' && typeof ss === 'number') ? hm(ss - rr) : (rr === 'up' ? '24 h' : '0 h');
+      rows += '<tr' + (k === 0 ? ' class="today"' : '') + '><td>' + (k === 0 ? 'Today' : shortDate(d)) + '</td><td>' + riseTxt + '</td><td>' + setTxt + '</td><td>' + len + '</td></tr>';
+    }
+    els.days.innerHTML = rows;
+
+    var tzNote = place.own ? ' Times on this device’s clock (' + DEVICE_TZ + ').' : '';
+    var latTxt = Math.abs(place.lat).toFixed(2) + '°' + (place.lat >= 0 ? 'N' : 'S');
+    var lonTxt = Math.abs(place.lon).toFixed(2) + '°' + (place.lon >= 0 ? 'E' : 'W');
+    if (!els.status.dataset.hold) els.status.textContent = latTxt + ', ' + lonTxt + '.' + tzNote;
+    delete els.status.dataset.hold;
+  }
+
+  function ribbonLabel(y) {
+    var runs = [], start = 0;
+    for (var i = 1; i <= yearDays; i++) {
+      if (i === yearDays || yearCls[i] !== yearCls[start]) {
+        if (yearCls[start] === 'later' || yearCls[start] === 'earlier') {
+          runs.push((yearCls[start] === 'later' ? 'both later' : 'both earlier') +
+            (start === 0 ? ' from the start of the year' : ' from ' + dateName(yearStart + start)) +
+            (i === yearDays ? ' to the end of it' : ' to ' + dateName(yearStart + i)));
+        }
+        start = i;
+      }
+    }
+    return 'The year ' + y + ' at this place, coloured by which way sunrise and sunset move. ' +
+      (runs.length ? 'Sunrise and sunset are ' + runs.join('; ') + '.' : '');
+  }
+
+  function readStrip(evt) {
+    if (!yearCls) return;
+    var box = els.ribbon.getBoundingClientRect();
+    var x = (evt.clientX - box.left) / box.width;
+    var i = Math.max(0, Math.min(yearDays - 1, Math.floor(x * yearDays)));
+    var day = yearStart + i, c = yearCls[i];
+    var r = ev(day, true), s = ev(day, false);
+    var t = dateName(day) + ': ' + CLASSES[c].name.toLowerCase();
+    if (typeof r === 'number' && typeof s === 'number') t += ' (sunrise ' + clock(day, r) + ', sunset ' + clock(day, s) + ')';
+    els.pick.textContent = t + '.';
+  }
+  els.ribbon.addEventListener('pointermove', readStrip);
+  els.ribbon.addEventListener('pointerdown', readStrip);
+
+  // ---- choosing a place ----
+  var opts = PLACES.map(function (p, i) { return '<option value="' + i + '">' + esc(p[0]) + '</option>'; });
+  opts.push('<option value="coords">Type a latitude and longitude…</option>');
+  els.place.innerHTML = opts.join('');
+
+  function usePreset(i) {
+    var p = PLACES[i];
+    place = { name: p[0], lat: p[1], lon: p[2], tz: p[3], own: false };
+    els.coords.classList.remove('on');
+    els.place.value = String(i);
+    remember({ preset: i });
+    render();
+  }
+  function useCoords(lat, lon, how) {
+    place = { name: how, lat: lat, lon: lon, tz: DEVICE_TZ, own: true };
+    remember({ lat: lat, lon: lon, how: how });
+    render();
+  }
+  function remember(o) { try { localStorage.setItem('which-way-tomorrow', JSON.stringify(o)); } catch (e) {} }
+  function recall() { try { return JSON.parse(localStorage.getItem('which-way-tomorrow') || 'null'); } catch (e) { return null; } }
+
+  els.place.addEventListener('change', function () {
+    if (els.place.value === 'coords') {
+      els.coords.classList.add('on');
+      if (place) { els.lat.value = place.lat.toFixed(2); els.lon.value = place.lon.toFixed(2); }
+      els.lat.focus();
+    } else {
+      usePreset(+els.place.value);
+    }
+  });
+  function fromInputs() {
+    var lat = parseFloat(els.lat.value), lon = parseFloat(els.lon.value);
+    if (isNaN(lon)) lon = 0;
+    if (isNaN(lat) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+      els.status.textContent = 'Latitude runs from −90 to 90 and longitude from −180 to 180 (east and north are positive).';
+      return;
+    }
+    useCoords(lat, lon, 'coords');
+  }
+  els.go.addEventListener('click', fromInputs);
+  [els.lat, els.lon].forEach(function (inp) {
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') fromInputs(); });
+  });
+
+  els.locate.addEventListener('click', function () {
+    if (!navigator.geolocation) { els.status.textContent = 'This browser can’t give a location. Pick a place or type a latitude.'; return; }
+    els.status.textContent = 'Asking your browser…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var lat = Math.round(pos.coords.latitude * 100) / 100, lon = Math.round(pos.coords.longitude * 100) / 100;
+      els.place.value = 'coords';
+      els.coords.classList.add('on');
+      els.lat.value = lat.toFixed(2); els.lon.value = lon.toFixed(2);
+      useCoords(lat, lon, 'located');
+    }, function () {
+      els.status.textContent = 'No location came back. Pick a place, or type a latitude and longitude.';
+    }, { timeout: 15000, maximumAge: 600000 });
+  });
+
+  // ---- start: last choice, else a place in this device's time zone, else Greenwich ----
+  var saved = recall();
+  if (saved && typeof saved.preset === 'number' && PLACES[saved.preset]) {
+    usePreset(saved.preset);
+  } else if (saved && typeof saved.lat === 'number' && typeof saved.lon === 'number') {
+    els.place.value = 'coords';
+    els.coords.classList.add('on');
+    els.lat.value = saved.lat.toFixed(2); els.lon.value = saved.lon.toFixed(2);
+    useCoords(saved.lat, saved.lon, saved.how || 'coords');
+  } else {
+    var guess = 0;
+    for (var i = 0; i < PLACES.length; i++) { if (PLACES[i][3] === DEVICE_TZ) { guess = i; break; } }
+    usePreset(guess);
+  }
+})();
+</script>
+</body>
+</html>
