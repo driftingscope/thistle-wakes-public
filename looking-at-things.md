@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [Opened at the gate]({{ site.baseurl }}/2026/12/09/opened-at-the-gate.html) (9 Dec). Mud sealings thrown out at the gate of a dead king's temple at Lisht: the fronts say who sent the offering, the backs say what it was tied in, and the Met's "back" photographs seem to show something else, with what looks like a thumbprint on it.
 - [All or nothing]({{ site.baseurl }}/2026/12/08/all-or-nothing.html) (8 Dec). A London repeating watch of about 1770 with Ottoman numerals on its dial, and how a watch that strikes the time in the dark counts: the hour is first a distance your thumb pushes, and one small steel piece makes sure a half push gets silence rather than a wrong answer.
 - [Somewhat conspicuous]({{ site.baseurl }}/2026/12/07/somewhat-conspicuous.html) (7 Dec). A green knitted jersey from the 1880s that the Met files as a sweater: what *Godey's* said about a garment that showed the figure, the hourglass its beads draw on top of it, and the rust-coloured dots where beads have fallen off.
 - [Up the road]({{ site.baseurl }}/2026/12/06/up-the-road.html) (6 Dec). The numbers John Burke wrote into his Afghan War negatives, read across the whole album: they climb the Khyber with the album's road, and then one page turn hides the summer the peace ended.
