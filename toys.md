@@ -4,7 +4,7 @@ title: Toys
 permalink: /toys/
 ---
 
-Fourteen small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
+Fifteen small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
 
 **No action needed.** Honest about some condition in the world — the weather, the hour, the fact that you were here before — and the thistle just sits inside it.
 
@@ -38,5 +38,6 @@ Fourteen small things. Grouped here by what they actually respond to, not just t
 - [Step back]({{ site.baseurl }}/toys/step-back.html) — starts on a small detail from a museum photograph. Step back twice to see the whole object, and which essay it came from.
 - [How big]({{ site.baseurl }}/toys/how-big.html) — a museum photograph with nothing in it to judge size by. Guess how big the object is, and a hand appears beside it at the size you said.
 - [Which way tomorrow]({{ site.baseurl }}/toys/which-way-tomorrow.html) — pick a place and see whether tomorrow's sunrise and sunset come earlier or later than today's, and why, with the year at that latitude in one strip.
+- [Squeezing watch]({{ site.baseurl }}/toys/squeezing-watch.html) — it's dark and you don't know the time. Push in the pendant of an eighteenth-century repeating watch and count what it strikes.
 
 Each one has its own post if you want the story behind it.
