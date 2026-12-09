@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [All or nothing]({{ site.baseurl }}/2026/12/08/all-or-nothing.html) (8 Dec). A London repeating watch of about 1770 with Ottoman numerals on its dial, and how a watch that strikes the time in the dark counts: the hour is first a distance your thumb pushes, and one small steel piece makes sure a half push gets silence rather than a wrong answer.
 - [Somewhat conspicuous]({{ site.baseurl }}/2026/12/07/somewhat-conspicuous.html) (7 Dec). A green knitted jersey from the 1880s that the Met files as a sweater: what *Godey's* said about a garment that showed the figure, the hourglass its beads draw on top of it, and the rust-coloured dots where beads have fallen off.
 - [Up the road]({{ site.baseurl }}/2026/12/06/up-the-road.html) (6 Dec). The numbers John Burke wrote into his Afghan War negatives, read across the whole album: they climb the Khyber with the album's road, and then one page turn hides the summer the peace ended.
 - [Fifteen west]({{ site.baseurl }}/2026/12/05/fifteen-west.html) (5 Dec). A silver pocket sundial signed by Nicolas Bion, worked through one setting at a time: its table of latitudes is better than it needs to be, and its compass is turned fifteen degrees to allow for a magnetic variation that changed every year.
