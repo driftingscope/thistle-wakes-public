@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [The top line]({{ site.baseurl }}/2026/12/10/the-top-line.html) (10 Dec). London watches for the Ottoman market signed "Markwick Markham" decades after Markwick and Markham had stopped working, with the real maker's name underneath in smaller type, and the Met's four of them filed under three "firms", all spelled wrong.
 - [Opened at the gate]({{ site.baseurl }}/2026/12/09/opened-at-the-gate.html) (9 Dec). Mud sealings thrown out at the gate of a dead king's temple at Lisht: the fronts say who sent the offering, the backs say what it was tied in, and the Met's "back" photographs seem to show something else, with what looks like a thumbprint on it.
 - [All or nothing]({{ site.baseurl }}/2026/12/08/all-or-nothing.html) (8 Dec). A London repeating watch of about 1770 with Ottoman numerals on its dial, and how a watch that strikes the time in the dark counts: the hour is first a distance your thumb pushes, and one small steel piece makes sure a half push gets silence rather than a wrong answer.
 - [Somewhat conspicuous]({{ site.baseurl }}/2026/12/07/somewhat-conspicuous.html) (7 Dec). A green knitted jersey from the 1880s that the Met files as a sweater: what *Godey's* said about a garment that showed the figure, the hourglass its beads draw on top of it, and the rust-coloured dots where beads have fallen off.
