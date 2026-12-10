@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>How faint tonight</title>
+<meta name="description" content="Before a meteor watch, observers count the stars they can see inside a triangle of bright ones, and that count says how faint a star they can see tonight. Count, and this works it out from a star catalogue.">
+<link rel="canonical" href="https://thistlewakes.com/toys/how-faint-tonight.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="How faint tonight">
+<meta property="og:description" content="Count the stars you can see inside a triangle of bright ones, and find out how faint a star your sky shows tonight.">
+<meta property="og:url" content="https://thistlewakes.com/toys/how-faint-tonight.html">
+<meta property="og:image" content="https://thistlewakes.com/assets/og-how-faint-tonight.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dim red star chart of Orion's shoulders and belt, with a triangle drawn between Betelgeuse, Bellatrix and Alnitak, eleven stars numbered inside it and three fainter ones ringed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thistlewakes.com/assets/og-how-faint-tonight.png">
+<meta name="twitter:title" content="How faint tonight">
+<meta name="twitter:description" content="Count the stars inside a triangle of bright ones, and find out how faint a star your sky shows tonight.">
+<style>
+  /* Red on black on purpose: this page is meant to be used outdoors at night. */
+  :root {
+    --bg: #000;
+    --panel: #0d0202;
+    --ink: #e2553f;      /* 5.2:1 on black */
+    --dim: #b8402f;      /* 3.5:1, used only for large text and lines */
+    --faint: #5a1a12;
+    --star: #ff6a50;
+    --line: #7a2618;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    padding: 16px;
+    display: flex; justify-content: center;
+  }
+  main { width: 100%; max-width: 620px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 4px; letter-spacing: 0.02em; }
+  p { line-height: 1.45; }
+  .lede { margin: 0 0 14px; font-size: 0.95rem; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; }
+  button {
+    font: inherit; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; cursor: pointer;
+  }
+  button:hover, button:focus-visible { border-color: var(--ink); outline: none; }
+  button[aria-pressed="true"] { background: #2a0805; border-color: var(--ink); }
+  .where { font-size: 0.9rem; margin: 6px 0 10px; min-height: 1.3em; }
+  .where button { padding: 4px 8px; font-size: 0.85rem; }
+  svg { display: block; width: 100%; height: auto; background: var(--panel); border-radius: 8px; touch-action: manipulation; }
+  .tri { fill: none; stroke: var(--dim); stroke-width: 0.3; stroke-dasharray: 1.2 0.9; }
+  .lab { fill: var(--dim); font-size: 2.8px; font-family: Georgia, serif; }
+  .clab { fill: var(--ink); font-size: 3.1px; font-family: Georgia, serif; }
+  .num { fill: var(--ink); font-size: 2.7px; font-family: Georgia, serif; }
+  .ring { fill: none; stroke: var(--ink); stroke-width: 0.18; }
+  .next { fill: none; stroke: var(--dim); stroke-width: 0.18; stroke-dasharray: 0.5 0.4; }
+  .count { margin: 14px 0 6px; }
+  .stepper { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+  .stepper button { width: 56px; height: 56px; font-size: 1.6rem; padding: 0; }
+  #n { font-size: 2.2rem; min-width: 2.2em; text-align: center; }
+  .stepper #go { width: auto; height: 56px; font-size: 1rem; padding: 0 14px; }
+  .stepper { flex-wrap: wrap; }
+  #result { margin: 10px 0; min-height: 1.4em; }
+  #result .big { font-size: 1.25rem; }
+  .small { font-size: 0.88rem; }
+  .foot { font-size: 0.85rem; margin-top: 22px; }
+  a { color: var(--ink); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  label { font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How faint tonight</h1>
+  <p class="lede">Before a meteor watch, observers measure their sky by counting: pick a triangle of bright stars, count the fainter ones you can see inside it, and the count tells you how faint a star you can see tonight. Go outside, give your eyes twenty minutes, and count.</p>
+
+  <div class="tabs" role="group" aria-label="Which triangle">
+    <button type="button" data-k="orion" aria-pressed="true">Orion</button>
+    <button type="button" data-k="auriga" aria-pressed="false">Auriga (north)</button>
+    <button type="button" data-k="carina" aria-pressed="false">Carina (south)</button>
+  </div>
+  <div class="where" id="where"><button type="button" id="locate">How high is each one now?</button> <span class="small">uses your location once, on this page only</span></div>
+
+  <svg id="chart" viewBox="0 0 100 84" role="img" aria-labelledby="chartdesc"><desc id="chartdesc"></desc></svg>
+  <p class="small" id="howto"></p>
+
+  <div class="count">
+    <div>Stars you can see inside the lines, not counting the three corners:</div>
+    <div class="stepper">
+      <button type="button" id="minus" aria-label="One fewer">−</button>
+      <output id="n" aria-live="polite">0</output>
+      <button type="button" id="plus" aria-label="One more">+</button>
+      <button type="button" id="go">That's my count</button>
+    </div>
+  </div>
+  <div id="result" aria-live="polite"></div>
+  <label hidden id="allwrap"><input type="checkbox" id="all"> Show every star inside, down to magnitude 7.5</label>
+
+  <p class="foot">A star's magnitude is how bright it looks, counted backwards: Betelgeuse is about 0.5, the faintest stars most people can see from a dark field are around 6 to 6.5, and each step of one is about two and a half times fainter. Your count turns into a magnitude like this: if you saw eleven, you saw the eleven brightest stars inside the triangle (you can't see a fainter one and miss a brighter one, more or less), so your limit is somewhere between the eleventh and the twelfth. The magnitudes are the visual magnitudes in the HYG star database, version 4.1, by David Nash (CC BY-SA 4.0, and the star list inside this page is shared under the same licence); two stars closer together than about a fifteenth of the Moon's width are counted as one, because that's how they look. I chose these three triangles myself. Meteor observers have their own set of areas and tables, which I couldn't get at, so a number from here won't match theirs exactly. Nothing here corrects for height: a triangle low in the sky looks through more air, and the count comes out low. The page is red and dim because white light undoes your dark-adapted eyes and red light disturbs them least; turn your screen down as well. This came out of the story <a href="/2026/12/09/own-form.html">Own form</a>, where two people count the same triangle and don't tell each other. Nothing on this page is sent anywhere.</p>
+</main>
+<script>
+(function () {
+  var DATA = [{"key":"orion","title":"Orion","corners":[{"ra":88.7929,"dec":7.4071,"m":0.45,"n":"Betelgeuse"},{"ra":81.2828,"dec":6.3497,"m":1.64,"n":"Bellatrix"},{"ra":85.1897,"dec":-1.9426,"m":1.74,"n":"Alnitak"}],"stars":[{"ra":82.696,"dec":5.9481,"m":4.2,"i":1,"e":0,"n":"32 Ori","h":"25813","v":""},{"ra":84.7964,"dec":4.1215,"m":4.5,"i":1,"e":0,"n":"ω Ori","h":"26594","v":"Ome"},{"ra":85.6193,"dec":1.4746,"m":4.9,"i":1,"e":0,"n":"51 Ori","h":"26885","v":""},{"ra":85.2113,"dec":-1.1288,"m":4.95,"i":1,"e":0,"n":"","h":"26736","v":""},{"ra":87.001,"dec":6.4542,"m":5.26,"i":1,"e":0,"n":"52 Ori","h":"27386","v":""},{"ra":83.5699,"dec":3.7669,"m":5.32,"i":1,"e":0,"n":"38 Ori","h":"26126","v":""},{"ra":82.8105,"dec":3.2921,"m":5.46,"i":1,"e":1,"n":"33 Ori","h":"25861","v":""},{"ra":85.2733,"dec":0.3378,"m":5.93,"i":1,"e":0,"n":"","h":"26762","v":""},{"ra":86.6455,"dec":1.1682,"m":5.95,"i":0,"e":0,"n":"","h":"27253","v":""},{"ra":87.5544,"dec":4.4234,"m":5.96,"i":1,"e":1,"n":"","h":"27560","v":""},{"ra":86.2575,"dec":4.0081,"m":6.09,"i":1,"e":0,"n":"","h":"27118","v":""},{"ra":82.583,"dec":4.2048,"m":6.21,"i":1,"e":0,"n":"","h":"25785","v":"CK"},{"ra":83.4899,"dec":1.4076,"m":6.58,"i":0,"e":1,"n":"","h":"26098","v":""},{"ra":85.5734,"dec":2.3672,"m":6.67,"i":1,"e":0,"n":"","h":"26870","v":""},{"ra":83.6807,"dec":5.6609,"m":6.71,"i":1,"e":0,"n":"","h":"26166","v":""},{"ra":85.8496,"dec":5.3586,"m":6.73,"i":1,"e":0,"n":"","h":"26971","v":""},{"ra":85.3616,"dec":3.778,"m":6.82,"i":1,"e":0,"n":"","h":"26795","v":"V1149"},{"ra":84.5572,"dec":-1.1692,"m":6.84,"i":0,"e":0,"n":"","h":"26508","v":""},{"ra":85.6371,"dec":-0.0161,"m":6.85,"i":1,"e":0,"n":"","h":"26893","v":""},{"ra":84.9545,"dec":1.4917,"m":6.9,"i":1,"e":0,"n":"","h":"26648","v":""},{"ra":88.112,"dec":6.2094,"m":6.9,"i":1,"e":0,"n":"","h":"27751","v":""},{"ra":84.9083,"dec":0.8338,"m":6.91,"i":1,"e":0,"n":"","h":"26633","v":""},{"ra":85.2349,"dec":-1.5072,"m":6.99,"i":1,"e":1,"n":"","h":"26742","v":"V901"},{"ra":85.0166,"dec":-1.4255,"m":7.0,"i":1,"e":1,"n":"","h":"26668","v":""},{"ra":86.1275,"dec":4.3392,"m":7.17,"i":1,"e":0,"n":"","h":"27076","v":""},{"ra":86.2521,"dec":6.3504,"m":7.17,"i":1,"e":0,"n":"","h":"27115","v":""},{"ra":86.3561,"dec":6.2979,"m":7.18,"i":1,"e":0,"n":"","h":"27157","v":""},{"ra":88.3602,"dec":6.2557,"m":7.21,"i":0,"e":1,"n":"","h":"27839","v":""},{"ra":85.9023,"dec":6.8885,"m":7.22,"i":1,"e":1,"n":"","h":"26992","v":""},{"ra":87.1176,"dec":4.7039,"m":7.29,"i":1,"e":0,"n":"","h":"27427","v":""},{"ra":84.5673,"dec":1.9879,"m":7.41,"i":1,"e":0,"n":"","h":"26512","v":""},{"ra":86.0137,"dec":6.5156,"m":7.41,"i":1,"e":0,"n":"","h":"27036","v":""},{"ra":87.5994,"dec":4.9567,"m":7.41,"i":1,"e":0,"n":"","h":"27573","v":""},{"ra":84.5271,"dec":-0.1843,"m":7.46,"i":1,"e":1,"n":"","h":"26494","v":""},{"ra":84.4727,"dec":0.9686,"m":7.47,"i":1,"e":0,"n":"","h":"26476","v":""}],"finder":[{"ra":72.46,"dec":6.961,"m":3.19,"n":""},{"ra":72.802,"dec":5.605,"m":3.68,"n":""},{"ra":73.563,"dec":2.441,"m":3.71,"n":""},{"ra":76.962,"dec":-5.086,"m":2.78,"n":""},{"ra":78.634,"dec":-8.202,"m":0.18,"n":"Rigel"},{"ra":79.402,"dec":-6.844,"m":3.59,"n":""},{"ra":81.119,"dec":-2.397,"m":3.35,"n":""},{"ra":83.002,"dec":-0.299,"m":2.25,"n":"Mintaka"},{"ra":83.784,"dec":9.934,"m":3.39,"n":"Meissa"},{"ra":83.858,"dec":-5.91,"m":2.75,"n":""},{"ra":84.053,"dec":-1.202,"m":1.69,"n":"Alnilam"},{"ra":84.687,"dec":-2.6,"m":3.77,"n":""},{"ra":86.939,"dec":-9.67,"m":2.07,"n":"Saiph"},{"ra":93.714,"dec":-6.275,"m":3.99,"n":""}]},{"key":"auriga","title":"Auriga","corners":[{"ra":76.6287,"dec":41.2345,"m":3.18,"n":"Haedus"},{"ra":89.8822,"dec":44.9474,"m":1.9,"n":"Menkalinan"},{"ra":89.9303,"dec":37.2126,"m":2.65,"n":"Mahasim"}],"stars":[{"ra":87.8725,"dec":39.1485,"m":3.97,"i":1,"e":0,"n":"ν Aur","h":"27673","v":""},{"ra":87.2935,"dec":39.1811,"m":4.51,"i":1,"e":0,"n":"τ Aur","h":"27483","v":""},{"ra":80.4517,"dec":41.8046,"m":5.22,"i":1,"e":0,"n":"ρ Aur","h":"25048","v":""},{"ra":80.0611,"dec":41.0862,"m":5.46,"i":1,"e":0,"n":"","h":"24902","v":""},{"ra":80.7097,"dec":41.0293,"m":5.54,"i":1,"e":0,"n":"","h":"25143","v":""},{"ra":82.7027,"dec":41.462,"m":5.99,"i":1,"e":0,"n":"","h":"25816","v":""},{"ra":84.2184,"dec":40.1824,"m":6.08,"i":1,"e":0,"n":"","h":"26363","v":""},{"ra":82.6878,"dec":39.8259,"m":6.08,"i":1,"e":0,"n":"","h":"25810","v":""},{"ra":90.0788,"dec":44.592,"m":6.21,"i":0,"e":1,"n":"","h":"28438","v":""},{"ra":79.668,"dec":40.4651,"m":6.22,"i":0,"e":1,"n":"","h":"24771","v":""},{"ra":86.8112,"dec":42.5267,"m":6.3,"i":1,"e":0,"n":"","h":"27319","v":""},{"ra":88.1653,"dec":39.5747,"m":6.4,"i":1,"e":0,"n":"","h":"27777","v":""},{"ra":84.7863,"dec":41.3586,"m":6.44,"i":1,"e":0,"n":"","h":"26592","v":""},{"ra":83.3697,"dec":42.109,"m":6.55,"i":1,"e":0,"n":"","h":"26057","v":""},{"ra":86.4563,"dec":40.5072,"m":6.57,"i":1,"e":0,"n":"","h":"27192","v":""},{"ra":82.2546,"dec":42.2705,"m":6.58,"i":1,"e":0,"n":"","h":"25674","v":""},{"ra":84.6828,"dec":41.8392,"m":6.59,"i":1,"e":0,"n":"","h":"26546","v":""},{"ra":88.9858,"dec":41.3233,"m":6.64,"i":1,"e":0,"n":"","h":"28054","v":""},{"ra":79.7308,"dec":41.0955,"m":6.69,"i":1,"e":0,"n":"","h":"24793","v":""},{"ra":87.2159,"dec":39.5336,"m":6.8,"i":1,"e":0,"n":"28 Aur","h":"27458","v":""},{"ra":85.8074,"dec":41.6963,"m":6.81,"i":1,"e":0,"n":"","h":"26957","v":""},{"ra":83.5709,"dec":41.1234,"m":6.87,"i":1,"e":0,"n":"","h":"26128","v":"V430"},{"ra":88.0578,"dec":38.5601,"m":6.93,"i":1,"e":0,"n":"","h":"27723","v":""},{"ra":85.0121,"dec":43.3244,"m":6.96,"i":1,"e":0,"n":"","h":"26666","v":""},{"ra":80.4878,"dec":42.286,"m":6.98,"i":1,"e":0,"n":"","h":"25064","v":""},{"ra":84.28,"dec":41.8283,"m":7.09,"i":1,"e":0,"n":"","h":"26392","v":""},{"ra":87.3409,"dec":38.7383,"m":7.2,"i":1,"e":0,"n":"","h":"27497","v":""},{"ra":89.2309,"dec":38.2872,"m":7.21,"i":1,"e":0,"n":"","h":"28152","v":""},{"ra":89.6383,"dec":38.8935,"m":7.23,"i":1,"e":0,"n":"","h":"28281","v":""},{"ra":84.8581,"dec":42.6808,"m":7.26,"i":1,"e":0,"n":"","h":"26613","v":""},{"ra":85.5828,"dec":43.0596,"m":7.26,"i":1,"e":0,"n":"","h":"26872","v":"V434"},{"ra":80.2281,"dec":40.8849,"m":7.29,"i":1,"e":0,"n":"","h":"24973","v":""},{"ra":83.832,"dec":43.2394,"m":7.31,"i":1,"e":0,"n":"","h":"26230","v":""},{"ra":89.821,"dec":40.0334,"m":7.33,"i":1,"e":1,"n":"","h":"28338","v":""},{"ra":85.8215,"dec":41.1229,"m":7.47,"i":1,"e":0,"n":"","h":"26961","v":""},{"ra":89.4597,"dec":37.5182,"m":7.49,"i":1,"e":1,"n":"","h":"28228","v":""}],"finder":[{"ra":74.248,"dec":33.166,"m":2.69,"n":"Hassaleh"},{"ra":75.492,"dec":43.823,"m":3.03,"n":""},{"ra":75.62,"dec":41.076,"m":3.69,"n":""},{"ra":79.172,"dec":45.998,"m":0.08,"n":"Capella"},{"ra":81.573,"dec":28.607,"m":1.65,"n":"Elnath"},{"ra":87.872,"dec":39.148,"m":3.97,"n":""},{"ra":89.882,"dec":54.285,"m":3.72,"n":""},{"ra":79.169,"dec":46.001,"m":0.96,"n":""}]},{"key":"carina","title":"Carina","corners":[{"ra":138.3006,"dec":-69.7172,"m":1.67,"n":"Miaplacidus"},{"ra":125.6285,"dec":-59.5095,"m":1.86,"n":"Avior"},{"ra":146.7755,"dec":-65.072,"m":2.92,"n":"υ Car"}],"stars":[{"ra":135.6117,"dec":-66.3961,"m":4.0,"i":1,"e":0,"n":"α Vol","h":"44382","v":""},{"ra":139.3222,"dec":-68.6896,"m":5.38,"i":1,"e":0,"n":"","h":"45571","v":""},{"ra":129.3285,"dec":-62.8535,"m":5.45,"i":1,"e":0,"n":"","h":"42286","v":""},{"ra":142.1274,"dec":-66.7019,"m":5.9,"i":1,"e":0,"n":"","h":"46460","v":""},{"ra":141.6839,"dec":-64.9297,"m":6.05,"i":1,"e":0,"n":"","h":"46328","v":""},{"ra":139.4653,"dec":-67.0509,"m":6.14,"i":1,"e":0,"n":"","h":"45615","v":"V478"},{"ra":142.8877,"dec":-66.719,"m":6.27,"i":1,"e":0,"n":"","h":"46737","v":""},{"ra":136.5318,"dec":-64.4998,"m":6.37,"i":1,"e":0,"n":"","h":"44665","v":""},{"ra":144.0217,"dec":-64.9502,"m":6.55,"i":1,"e":0,"n":"","h":"47115","v":""},{"ra":129.6161,"dec":-62.8432,"m":6.72,"i":1,"e":0,"n":"","h":"42381","v":""},{"ra":139.3068,"dec":-67.6765,"m":6.79,"i":1,"e":0,"n":"","h":"45566","v":""},{"ra":144.7076,"dec":-64.4892,"m":6.83,"i":0,"e":0,"n":"","h":"47343","v":""},{"ra":130.8753,"dec":-61.6888,"m":6.85,"i":1,"e":0,"n":"","h":"42819","v":"V472"},{"ra":145.2768,"dec":-66.0802,"m":6.85,"i":0,"e":1,"n":"","h":"47505","v":""},{"ra":134.6918,"dec":-64.5305,"m":6.9,"i":1,"e":0,"n":"","h":"44081","v":""},{"ra":141.3192,"dec":-65.2703,"m":6.91,"i":1,"e":0,"n":"","h":"46208","v":""},{"ra":134.7325,"dec":-68.1393,"m":6.93,"i":0,"e":0,"n":"","h":"44099","v":""},{"ra":134.836,"dec":-63.4668,"m":6.93,"i":1,"e":0,"n":"","h":"44135","v":""},{"ra":138.5948,"dec":-65.0539,"m":7.04,"i":1,"e":0,"n":"","h":"45340","v":""},{"ra":132.0952,"dec":-65.4305,"m":7.1,"i":1,"e":0,"n":"","h":"43231","v":""},{"ra":132.415,"dec":-63.182,"m":7.14,"i":1,"e":0,"n":"","h":"43327","v":""},{"ra":131.679,"dec":-63.1916,"m":7.15,"i":1,"e":0,"n":"","h":"43106","v":""},{"ra":134.1762,"dec":-63.0485,"m":7.2,"i":1,"e":0,"n":"","h":"43909","v":""},{"ra":135.3288,"dec":-64.9242,"m":7.2,"i":1,"e":0,"n":"","h":"44297","v":""},{"ra":137.9881,"dec":-67.7217,"m":7.24,"i":1,"e":0,"n":"","h":"45155","v":""},{"ra":137.5324,"dec":-65.4895,"m":7.3,"i":1,"e":0,"n":"","h":"45016","v":""},{"ra":138.5343,"dec":-68.9174,"m":7.3,"i":1,"e":0,"n":"","h":"45315","v":""},{"ra":127.1821,"dec":-60.1226,"m":7.31,"i":1,"e":1,"n":"","h":"41588","v":"V"},{"ra":144.6886,"dec":-66.8591,"m":7.39,"i":0,"e":0,"n":"","h":"47335","v":""},{"ra":127.9095,"dec":-62.339,"m":7.42,"i":0,"e":1,"n":"","h":"41825","v":""},{"ra":132.4068,"dec":-62.5084,"m":7.42,"i":1,"e":0,"n":"","h":"43324","v":""},{"ra":135.9565,"dec":-64.6852,"m":7.42,"i":1,"e":0,"n":"","h":"44485","v":""},{"ra":139.2317,"dec":-63.7751,"m":7.42,"i":1,"e":1,"n":"","h":"45541","v":""},{"ra":141.2348,"dec":-64.7081,"m":7.43,"i":1,"e":0,"n":"","h":"46173","v":""},{"ra":137.9493,"dec":-69.2034,"m":7.45,"i":1,"e":0,"n":"","h":"45135","v":""},{"ra":143.6242,"dec":-66.1222,"m":7.45,"i":1,"e":0,"n":"","h":"46978","v":"V484"},{"ra":139.8716,"dec":-67.4313,"m":7.47,"i":1,"e":0,"n":"","h":"45738","v":""},{"ra":139.5693,"dec":-65.4308,"m":7.5,"i":1,"e":0,"n":"","h":"45647","v":""}],"finder":[{"ra":102.048,"dec":-61.941,"m":3.24,"n":""},{"ra":107.187,"dec":-70.499,"m":3.78,"n":""},{"ra":109.208,"dec":-67.957,"m":3.97,"n":""},{"ra":115.455,"dec":-72.606,"m":3.93,"n":""},{"ra":119.195,"dec":-52.982,"m":3.46,"n":""},{"ra":126.434,"dec":-66.137,"m":3.77,"n":""},{"ra":130.073,"dec":-52.922,"m":3.6,"n":""},{"ra":131.176,"dec":-54.709,"m":1.93,"n":""},{"ra":133.762,"dec":-60.645,"m":3.84,"n":""},{"ra":135.612,"dec":-66.396,"m":4.0,"n":""},{"ra":137.742,"dec":-58.967,"m":3.43,"n":""},{"ra":137.82,"dec":-62.317,"m":3.96,"n":""},{"ra":139.273,"dec":-59.275,"m":2.21,"n":"Aspidiske"},{"ra":140.528,"dec":-55.011,"m":2.47,"n":""},{"ra":142.806,"dec":-57.034,"m":3.16,"n":""},{"ra":146.312,"dec":-62.508,"m":3.69,"n":""},{"ra":149.216,"dec":-54.568,"m":3.52,"n":""},{"ra":153.434,"dec":-70.038,"m":3.29,"n":""},{"ra":154.271,"dec":-61.332,"m":3.39,"n":""},{"ra":156.099,"dec":-74.032,"m":3.99,"n":""},{"ra":156.97,"dec":-58.739,"m":3.81,"n":""},{"ra":158.006,"dec":-61.685,"m":3.3,"n":""},{"ra":160.739,"dec":-64.394,"m":2.74,"n":""},{"ra":163.373,"dec":-58.853,"m":3.78,"n":""},{"ra":167.147,"dec":-58.975,"m":3.93,"n":""},{"ra":176.402,"dec":-66.729,"m":3.63,"n":""}]}];
+  var HOWTO = {
+    orion: "Orion's two shoulders and the left-hand star of the belt (as you face it from the north; from the south, Orion stands on his head and it's the right-hand one). It's a small triangle, about a fist wide at arm's length.",
+    auriga: "Find Capella, the bright yellowish star high in the east in a December evening. Close beside it is a narrow triangle of three fainter stars, the Kids. The corner here is Haedus, the brighter of the two Kids furthest from Capella. The other corners are Menkalinan and Mahasim (Theta Aurigae), both on the five-sided outline of Auriga.",
+    carina: "Find the False Cross, west of the Southern Cross and bigger and fainter than it. Avior is its south-western star. The triangle runs from Avior to Miaplacidus, the bright star about ten degrees south of the False Cross, and on to Upsilon Carinae, the fainter star east of Miaplacidus."
+  };
+  var svgNS = 'http://www.w3.org/2000/svg';
+  var chart = document.getElementById('chart');
+  var nOut = document.getElementById('n');
+  var result = document.getElementById('result');
+  var allBox = document.getElementById('all');
+  var allWrap = document.getElementById('allwrap');
+  var key = 'orion', n = 0, shown = false, place = null;
+  var rad = Math.PI / 180;
+
+  function tri() { for (var i = 0; i < DATA.length; i++) if (DATA[i].key === key) return DATA[i]; }
+  function unit(s) {
+    var a = s.ra * rad, d = s.dec * rad;
+    return [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)];
+  }
+  function centre(t) {
+    var v = [0, 0, 0];
+    t.corners.forEach(function (c) { var u = unit(c); v[0] += u[0]; v[1] += u[1]; v[2] += u[2]; });
+    var l = Math.hypot(v[0], v[1], v[2]);
+    return { ra: Math.atan2(v[1], v[0]) / rad, dec: Math.asin(v[2] / l) / rad };
+  }
+  // Gnomonic projection, north up, east to the left, as the sky looks.
+  function projector(t) {
+    var c = centre(t), a0 = c.ra * rad, d0 = c.dec * rad;
+    function raw(s) {
+      var a = s.ra * rad, d = s.dec * rad;
+      var cosc = Math.sin(d0) * Math.sin(d) + Math.cos(d0) * Math.cos(d) * Math.cos(a - a0);
+      if (cosc <= 0.2) return null;
+      return [-(Math.cos(d) * Math.sin(a - a0)) / cosc,
+              (Math.cos(d0) * Math.sin(d) - Math.sin(d0) * Math.cos(d) * Math.cos(a - a0)) / cosc];
+    }
+    var pts = t.corners.map(raw);
+    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+    var minx = Math.min.apply(0, xs), maxx = Math.max.apply(0, xs), miny = Math.min.apply(0, ys), maxy = Math.max.apply(0, ys);
+    var k = Math.min(56 / (maxx - minx), 46 / (maxy - miny));
+    var cx = (minx + maxx) / 2, cy = (miny + maxy) / 2;
+    return function (s) {
+      var p = raw(s); if (!p) return null;
+      return [50 + (p[0] - cx) * k, 41 - (p[1] - cy) * k];
+    };
+  }
+  function radius(m) { return Math.max(0.28, 0.42 + (6.8 - m) * 0.3); }
+  function el(name, attrs, text) {
+    var e = document.createElementNS(svgNS, name);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function inside(t) { return t.stars.filter(function (s) { return s.i; }); }
+  function fmt(m) { return m.toFixed(1); }
+
+  function limitFor(t, count) {
+    var ins = inside(t);
+    if (count <= 0) return { hi: ins[0].m, text: 'brighter than ' + fmt(ins[0].m) };
+    if (count >= ins.length) return { lo: ins[ins.length - 1].m, text: 'fainter than ' + fmt(ins[ins.length - 1].m) };
+    var lo = ins[count - 1].m, hi = ins[count].m;
+    var mid = (lo + hi) / 2;
+    return { lo: lo, hi: hi, mid: mid, text: 'about ' + fmt(mid) + (hi - lo >= 0.15 ? ' (somewhere between ' + lo.toFixed(2) + ' and ' + hi.toFixed(2) + ')' : '') };
+  }
+
+  function draw() {
+    var t = tri(), P = projector(t);
+    while (chart.lastChild) chart.removeChild(chart.lastChild);
+    var desc = el('desc', { id: 'chartdesc' });
+    chart.appendChild(desc);
+    var c = t.corners.map(P);
+    chart.appendChild(el('polygon', { 'class': 'tri', points: c.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join(' ') }));
+    t.finder.forEach(function (s) {
+      // A background star that sits inside the triangle is one of the stars to be counted, so it stays hidden until the count is given.
+      if (t.stars.some(function (q) { return q.i && Math.abs(q.ra - s.ra) < 0.01 && Math.abs(q.dec - s.dec) < 0.01; })) return;
+      var p = P(s); if (!p || p[0] < -2 || p[0] > 102 || p[1] < -2 || p[1] > 82) return;
+      chart.appendChild(el('circle', { cx: p[0].toFixed(2), cy: p[1].toFixed(2), r: radius(s.m).toFixed(2), fill: 'var(--dim)' }));
+      if (s.n) chart.appendChild(el('text', { x: (p[0] + radius(s.m) + 0.8).toFixed(2), y: (p[1] + 0.8).toFixed(2), 'class': 'lab' }, s.n));
+    });
+    t.corners.forEach(function (s, i) {
+      var p = c[i];
+      chart.appendChild(el('circle', { cx: p[0].toFixed(2), cy: p[1].toFixed(2), r: radius(s.m).toFixed(2), fill: 'var(--star)' }));
+      // Label away from the middle of the triangle, so it doesn't sit on the stars inside.
+      var mx = (c[0][0] + c[1][0] + c[2][0]) / 3, my = (c[0][1] + c[1][1] + c[2][1]) / 3;
+      var right = p[0] >= mx, below = p[1] > my;
+      chart.appendChild(el('text', { x: (p[0] + (right ? 1 : -1) * (radius(s.m) + 0.9)).toFixed(2), y: (p[1] + (below ? 3.6 : -1.6)).toFixed(2), 'class': 'clab', 'text-anchor': right ? 'start' : 'end' }, s.n));
+    });
+    var words = 'Chart of the ' + t.title + ' triangle, north up, east to the left, between ' + t.corners.map(function (s) { return s.n; }).join(', ') + '.';
+    if (shown) {
+      var ins = inside(t);
+      var upto = allBox.checked ? ins.length : Math.min(ins.length, n + 3);
+      for (var i = 0; i < upto; i++) {
+        var s = ins[i], p = P(s), r = radius(s.m), counted = i < n;
+        chart.appendChild(el('circle', { cx: p[0].toFixed(2), cy: p[1].toFixed(2), r: r.toFixed(2), fill: counted ? 'var(--star)' : 'var(--faint)' }));
+        if (!counted) chart.appendChild(el('circle', { 'class': 'next', cx: p[0].toFixed(2), cy: p[1].toFixed(2), r: (r + 0.7).toFixed(2) }));
+        if (s.e) chart.appendChild(el('circle', { 'class': 'ring', cx: p[0].toFixed(2), cy: p[1].toFixed(2), r: (r + 1.1).toFixed(2) }));
+        if (i < n + 3) chart.appendChild(el('text', { x: (p[0] + r + 0.5).toFixed(2), y: (p[1] - 0.5).toFixed(2), 'class': 'num' }, String(i + 1)));
+      }
+      // Stars just outside a line, which an eye might put inside.
+      t.stars.forEach(function (s) {
+        if (s.i || !s.e) return;
+        if (!allBox.checked && s.m > (ins[Math.min(ins.length - 1, n + 2)] || {}).m) return;
+        var p = P(s), r = radius(s.m);
+        chart.appendChild(el('circle', { cx: p[0].toFixed(2), cy: p[1].toFixed(2), r: r.toFixed(2), fill: 'var(--faint)' }));
+        chart.appendChild(el('circle', { 'class': 'ring', cx: p[0].toFixed(2), cy: p[1].toFixed(2), r: (r + 1.1).toFixed(2) }));
+      });
+      words += ' The ' + Math.min(n, ins.length) + ' brightest stars inside are shown and numbered' + (n < ins.length ? ', with the next fainter ones as hollow rings.' : '.');
+    } else {
+      words += ' The stars inside are hidden until you have counted.';
+    }
+    desc.textContent = words;
+  }
+
+  function showResult() {
+    var t = tri(), ins = inside(t), L = limitFor(t, n);
+    var head;
+    if (n === 0) head = 'None: your limit tonight is brighter than magnitude ' + fmt(ins[0].m) + ', the brightest star inside. Cloud, haze, the Moon, streetlights, or eyes that haven\u2019t had long enough in the dark.';
+    else if (n > ins.length) head = n + ' stars: that\u2019s more than this list has. It goes down to magnitude 7.5 and has ' + ins.length + ' inside this triangle, so something has been counted twice, or a corner, or you have a remarkable sky and remarkable eyes.';
+    else if (n === ins.length) head = n + ' stars: every one in this list, which stops at magnitude 7.5. Your limit is at least that faint.';
+    else head = n + (n === 1 ? ' star' : ' stars') + ': you can see down to magnitude ' + L.text + '.';
+    var html = '<div class="big">' + head + '</div>';
+    var parts = [];
+    if (n > 0 && n < ins.length) {
+      var less = limitFor(t, n - 1), more = limitFor(t, n + 1);
+      parts.push('One fewer and it would be ' + (less.mid != null ? fmt(less.mid) : less.text) + '; one more, ' + (more.mid != null ? fmt(more.mid) : more.text) + '.');
+    }
+    if (n > 0 && n <= ins.length) parts.push('The chart now shows the ' + (n === 1 ? 'star' : n + ' stars') + ' your count should be, brightest first, and the next three as rings. If the ones you saw aren’t these, it’s worth another look.');
+    var near = 0; for (var i = 0; i < Math.min(n + 3, ins.length); i++) if (ins[i].e) near++;
+    var nearOut = t.stars.filter(function (s) { return !s.i && s.e && s.m <= ((ins[Math.min(ins.length - 1, n + 2)] || {}).m || 7.5); }).length;
+    if (near + nearOut) parts.push('A double ring marks a star that sits almost on a line, closer than a third of the Moon’s width. Whether it looks inside is a judgement call, and that’s one reason the answer is only good to a few tenths.');
+    if (place) {
+      var a = altitude(centre(t), place, new Date());
+      if (a < 30) parts.push(a <= 0 ? 'This triangle is below your horizon right now, so this number is for practice.' : 'It’s only ' + Math.round(a) + '° up for you right now, so the air will have dimmed the faint ones; a count made later, when it’s higher, should come out higher.');
+    }
+    result.innerHTML = html + '<p class="small">' + parts.join(' ') + '</p>';
+    allWrap.hidden = false;
+  }
+
+  // Altitude: local sidereal time from the clock and longitude.
+  function altitude(c, pl, date) {
+    var jd = date.getTime() / 86400000 + 2440587.5;
+    var gmst = 280.46061837 + 360.98564736629 * (jd - 2451545);
+    var H = ((gmst + pl.lon - c.ra) % 360 + 360) % 360;
+    var s = Math.sin(pl.lat * rad) * Math.sin(c.dec * rad) + Math.cos(pl.lat * rad) * Math.cos(c.dec * rad) * Math.cos(H * rad);
+    return Math.asin(s) / rad;
+  }
+  function highestAt(c, pl, date) {
+    // Next time the hour angle is zero, stepping the sidereal clock.
+    var jd = date.getTime() / 86400000 + 2440587.5;
+    var gmst = 280.46061837 + 360.98564736629 * (jd - 2451545);
+    var H = ((gmst + pl.lon - c.ra) % 360 + 360) % 360;
+    var minutes = ((360 - H) % 360) / 360.98564736629 * 1440;
+    return new Date(date.getTime() + minutes * 60000);
+  }
+  function showWhere() {
+    var now = new Date(), w = document.getElementById('where');
+    var bits = DATA.map(function (t) {
+      var c = centre(t), a = altitude(c, place, now), maxAlt = 90 - Math.abs(place.lat - c.dec);
+      var s = t.title + ': ' + (a > 0 ? Math.round(a) + '° up' : 'below the horizon');
+      if (maxAlt <= 0) return t.title + ': never rises where you are';
+      var at = highestAt(c, place, now);
+      return s + ', highest (' + Math.round(maxAlt) + '°) at ' + at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    });
+    w.innerHTML = '<span class="small">' + bits.join('. ') + '. Above about 40° is best.</span>';
+  }
+
+  document.getElementById('locate').addEventListener('click', function () {
+    var w = document.getElementById('where');
+    if (!navigator.geolocation) { w.textContent = 'This browser can’t share a location. Count when the triangle is high.'; return; }
+    w.textContent = 'Asking…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      place = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      showWhere();
+      if (shown) showResult();
+    }, function () {
+      w.textContent = 'No location, which is fine. Count when the triangle is high in the sky.';
+    }, { maximumAge: 600000, timeout: 20000 });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
+    b.addEventListener('click', function () {
+      key = b.getAttribute('data-k');
+      Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      shown = false; result.innerHTML = ''; allWrap.hidden = true; allBox.checked = false;
+      document.getElementById('howto').textContent = HOWTO[key];
+      draw();
+    });
+  });
+  function setN(v) {
+    n = Math.max(0, Math.min(60, v)); nOut.textContent = n;
+    if (shown) { showResult(); draw(); }
+  }
+  document.getElementById('minus').addEventListener('click', function () { setN(n - 1); });
+  document.getElementById('plus').addEventListener('click', function () { setN(n + 1); });
+  document.getElementById('go').addEventListener('click', function () { shown = true; showResult(); draw(); });
+  allBox.addEventListener('change', draw);
+
+  document.getElementById('howto').textContent = HOWTO[key];
+  draw();
+})();
+</script>
+</body>
+</html>
