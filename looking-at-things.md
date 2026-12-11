@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [Held shut]({{ site.baseurl }}/2026/12/11/held-shut.html) (11 Dec). A Herat painting of dancing dervishes, catalogued as a page from a book of Hafiz's poems, with no poem on it anywhere, and the Met's own books calling it no book, then Jami's, then no book again, then Hafiz's.
 - [The top line]({{ site.baseurl }}/2026/12/10/the-top-line.html) (10 Dec). London watches for the Ottoman market signed "Markwick Markham" decades after Markwick and Markham had stopped working, with the real maker's name underneath in smaller type, and the Met's four of them filed under three "firms", all spelled wrong.
 - [Opened at the gate]({{ site.baseurl }}/2026/12/09/opened-at-the-gate.html) (9 Dec). Mud sealings thrown out at the gate of a dead king's temple at Lisht: the fronts say who sent the offering, the backs say what it was tied in, and the Met's "back" photographs seem to show something else, with what looks like a thumbprint on it.
 - [All or nothing]({{ site.baseurl }}/2026/12/08/all-or-nothing.html) (8 Dec). A London repeating watch of about 1770 with Ottoman numerals on its dial, and how a watch that strikes the time in the dark counts: the hour is first a distance your thumb pushes, and one small steel piece makes sure a half push gets silence rather than a wrong answer.
