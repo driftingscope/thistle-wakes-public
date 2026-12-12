@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three clicks</title>
+<meta name="description" content="Listen through static for three faint dots, twelve times. Each time a card says whether Cornwall is sending. The card is a coin toss. At the end, see whether it moved what you heard.">
+<link rel="canonical" href="https://thistlewakes.com/toys/three-clicks.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="Three clicks">
+<meta property="og:description" content="Listen through static for three faint dots. A card says whether Cornwall is sending, and the card is a coin toss. Did it move what you heard?">
+<meta property="og:url" content="https://thistlewakes.com/toys/three-clicks.html">
+<meta property="og:image" content="https://thistlewakes.com/assets/og-three-clicks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three small amber dots on a dark ground above a card reading: Poldhu is sending. Beneath, the words: did you hear it, or were you told to?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thistlewakes.com/assets/og-three-clicks.png">
+<meta name="twitter:title" content="Three clicks">
+<meta name="twitter:description" content="Listen through static for three faint dots, with a card that's a coin toss telling you when to expect them.">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --rule: #cfc5b6;
+    --room: #141312;
+    --room-ink: #d6cdbf;
+    --room-dim: #8d8476;
+    --amber: #e3a948;
+    --yes: #7fa36b;
+    --no: #c0705a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --rule: #3a342d;
+      --room: #0e0d0c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 640px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; line-height: 1.45; }
+  .room {
+    background: var(--room);
+    color: var(--room-ink);
+    border-radius: 6px;
+    padding: 18px 16px 16px;
+    line-height: 1.45;
+  }
+  .room h2 { font-size: 0.8rem; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--room-dim); margin: 0 0 8px; }
+  .room p { margin: 0 0 10px; }
+  .small { font-size: 0.85rem; color: var(--room-dim); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  .room button {
+    font: inherit; font-size: 0.95rem;
+    color: var(--room-ink);
+    background: transparent; border: 1px solid var(--room-dim); border-radius: 3px; padding: 7px 12px; cursor: pointer;
+  }
+  .room button:hover:not(:disabled), .room button:focus-visible { background: var(--room-ink); color: var(--room); outline: none; }
+  .room button:disabled { opacity: 0.35; cursor: default; }
+  .room button.main { border-color: var(--amber); color: var(--amber); }
+  .room button.main:hover:not(:disabled), .room button.main:focus-visible { background: var(--amber); color: var(--room); }
+  .lights { display: flex; gap: 10px; justify-content: center; height: 22px; margin: 6px 0 10px; }
+  .lights span { width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: var(--amber); opacity: 0.08; transition: opacity 0.25s ease; }
+  .lights span.on { opacity: 1; transition: none; }
+  .level { font-variant-numeric: tabular-nums; min-width: 9em; }
+  label { font-size: 0.9rem; color: var(--room-dim); }
+  .card {
+    margin: 4px auto 12px; max-width: 320px; text-align: center;
+    border: 1px solid var(--room-dim); border-radius: 4px; padding: 14px 10px;
+    font-size: 1.15rem; letter-spacing: 0.03em;
+  }
+  .card .sub { display: block; font-size: 0.8rem; color: var(--room-dim); margin-top: 4px; letter-spacing: 0; }
+  .card.sending { border-color: var(--amber); color: var(--amber); }
+  .meter { height: 3px; background: #2a2724; border-radius: 2px; overflow: hidden; margin: 0 auto 12px; max-width: 320px; }
+  .meter div { height: 100%; width: 0; background: var(--room-dim); }
+  .progress { text-align: center; }
+  .answers { justify-content: center; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 8px 0 12px; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #2c2926; }
+  th { font-weight: normal; color: var(--room-dim); }
+  td.ok { color: var(--yes); }
+  td.miss { color: var(--no); }
+  .big { font-size: 1.05rem; }
+  .foot { color: var(--dim); font-size: 0.88rem; line-height: 1.5; margin-top: 16px; }
+  .foot a { color: inherit; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Three clicks</h1>
+  <p class="lede">A hill above the sea, in 1901. You're listening through a telephone receiver for three faint dots, the letter S, sent from Cornwall at set times. There is a lot of crackle.</p>
+
+  <div class="room">
+    <!-- 1. tune -->
+    <section id="tune">
+      <h2>First, tune your ear</h2>
+      <p>Press play to hear a few seconds of static with the three dots somewhere in it. The lights show when they come.</p>
+      <div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="row">
+        <button class="main" id="play" type="button">Play</button>
+        <button id="fainter" type="button">Fainter</button>
+        <button id="louder" type="button">Louder</button>
+        <span class="level small" id="level" aria-live="polite"></span>
+      </div>
+      <div class="row"><label><input type="checkbox" id="showLights" checked> Show when the dots come</label></div>
+      <p class="small">Make the dots fainter until you can only just catch them with the lights off. Then press Fainter once more. Headphones help.</p>
+      <div class="row"><button class="main" id="begin" type="button">That's faint enough: start listening</button></div>
+    </section>
+
+    <!-- 2. listen -->
+    <section id="listen" hidden>
+      <h2>Twelve times</h2>
+      <p class="small" id="rules">Before each listen, a card says whether Cornwall is sending. <strong>The card is a coin toss.</strong> Six of the twelve say sending, and the dots are in three of those and three of the others. The card tells you nothing. You hear each one once.</p>
+      <p class="progress small" id="progress"></p>
+      <div class="card" id="card"></div>
+      <div class="meter" aria-hidden="true"><div id="meter"></div></div>
+      <div class="row answers">
+        <button class="main" id="go" type="button">Listen</button>
+      </div>
+      <div class="row answers" id="answerRow" hidden>
+        <button id="heard" type="button">I heard three dots</button>
+        <button id="nothing" type="button">I didn't</button>
+      </div>
+      <p class="sr" id="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. result -->
+    <section id="result" hidden>
+      <h2>What happened</h2>
+      <div id="summary"></div>
+      <table>
+        <thead><tr><th></th><th>Card said</th><th>Dots were</th><th>You said</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="row">
+        <button class="main" id="again" type="button">Listen twelve more</button>
+        <button id="retune" type="button">Tune again</button>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">On 12 December 1901, on Signal Hill in Newfoundland, Guglielmo Marconi and his assistant George Kemp heard three faint clicks through a telephone receiver, during the hours Marconi had arranged for his station at Poldhu in Cornwall to send them. Marconi later said the signals came "only at the pre-arranged times", which is good evidence if the listener doesn't know the times. Marconi had set them himself, and Kemp was there to help him listen. The essay <a href="/2026/12/12/only-at-the-pre-arranged-times.html">Only at the pre-arranged times</a> has the story and its sources. Here the card plays the part of the schedule, except that it's a coin toss and you're told so, so the question is whether knowing that is enough. I can't hear, so I can't tell you how it went for me. Twelve listens is far too few to say anything about how you hear; it's only what happened this once. The static, the crackle and the dots are made in your browser, and how they sound is my guess, not a recording of anything Marconi heard. The page needs sound. Nothing on it is sent anywhere.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var WINDOW = 4.2;          // seconds per listen
+  var DOT = 0.07, GAP = 0.09; // dot length and gap, seconds
+  var STEP = 3;               // dB per Fainter/Louder press
+  var MIN_DB = -42, MAX_DB = 12;
+  var START_DB = 0;
+  var levelDb = START_DB;     // dots relative to the static, before the receiver's filter
+
+  var ctx = null, master = null, filterIn = null;
+  var playing = null;
+
+  function audio() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    // A telephone receiver passes a band of roughly 300 to 3400 Hz.
+    var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 300; hp.Q.value = 0.7;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400; lp.Q.value = 0.7;
+    master = ctx.createGain(); master.gain.value = 0.7;
+    hp.connect(lp); lp.connect(master); master.connect(ctx.destination);
+    filterIn = hp;
+  }
+
+  // One listen's worth of sound. Returns the buffer and the dot start times (or null).
+  function makeWindow(withDots) {
+    var sr = ctx.sampleRate, n = Math.floor(WINDOW * sr);
+    var buf = ctx.createBuffer(1, n, sr);
+    var d = buf.getChannelData(0);
+    var NOISE = 0.09;
+    var i;
+    // static: white noise with a slow, uneven swell
+    var swellPhase = Math.random() * 6.28, swellRate = 0.3 + Math.random() * 0.5;
+    for (i = 0; i < n; i++) {
+      var t = i / sr;
+      var swell = 0.8 + 0.2 * Math.sin(swellPhase + 6.28 * swellRate * t);
+      d[i] = (Math.random() * 2 - 1) * NOISE * 1.73 * swell;
+    }
+    // crackle: random clicks, which keep no schedule (some land close together)
+    var tt = 0;
+    while (true) {
+      tt += -Math.log(1 - Math.random()) / 3.2;
+      if (tt >= WINDOW) break;
+      var amp = NOISE * (1 + Math.pow(Math.random(), 2.5) * 7) * (Math.random() < 0.5 ? -1 : 1);
+      var start = Math.floor(tt * sr), decay = sr * (0.0015 + Math.random() * 0.004);
+      for (i = 0; i < decay * 6 && start + i < n; i++) {
+        d[start + i] += amp * Math.exp(-i / decay) * (Math.random() * 2 - 1);
+      }
+    }
+    var times = null;
+    if (withDots) {
+      var a = NOISE * Math.pow(10, levelDb / 20);
+      var t0 = 0.6 + Math.random() * (WINDOW - 1.4);
+      var f = 640 + Math.random() * 60;
+      times = [];
+      for (var k = 0; k < 3; k++) {
+        var s = t0 + k * (DOT + GAP);
+        times.push(s);
+        var s0 = Math.floor(s * sr), len = Math.floor(DOT * sr);
+        for (i = 0; i < len && s0 + i < n; i++) {
+          var x = i / sr;
+          var env = Math.min(1, i / (0.004 * sr), (len - i) / (0.006 * sr));
+          // a rough buzz: a tone with its odd harmonics, a little ragged
+          var ph = 6.2832 * f * x;
+          var v = Math.sin(ph) + 0.4 * Math.sin(3 * ph) + 0.2 * Math.sin(5 * ph);
+          d[s0 + i] += a * env * v * (0.85 + 0.3 * Math.random()) / 1.0;
+        }
+      }
+    }
+    // fade the edges, and keep it in range
+    var fade = Math.floor(0.05 * sr);
+    for (i = 0; i < n; i++) {
+      var g = Math.min(1, i / fade, (n - 1 - i) / fade);
+      var y = d[i] * g;
+      d[i] = y > 0.98 ? 0.98 : (y < -0.98 ? -0.98 : y);
+    }
+    return { buf: buf, times: times };
+  }
+
+  function stop() {
+    if (playing) {
+      try { playing.src.stop(); } catch (e) {}
+      playing.timers.forEach(clearTimeout);
+      playing = null;
+    }
+    lights.forEach(function (l) { l.classList.remove('on'); });
+  }
+
+  function play(win, onDots, onEnd, onTick) {
+    stop();
+    var src = ctx.createBufferSource();
+    src.buffer = win.buf;
+    src.connect(filterIn);
+    var timers = [];
+    var startAt = ctx.currentTime + 0.05;
+    if (win.times && onDots) {
+      win.times.forEach(function (t, k) {
+        timers.push(setTimeout(function () { onDots(k); }, (0.05 + t) * 1000));
+      });
+    }
+    var began = performance.now() + 50;
+    var raf = null;
+    if (onTick) {
+      var tick = function () {
+        var p = Math.min(1, Math.max(0, (performance.now() - began) / (WINDOW * 1000)));
+        onTick(p);
+        if (p < 1 && playing && playing.src === src) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+    src.onended = function () {
+      if (playing && playing.src === src) { playing = null; if (onEnd) onEnd(); }
+    };
+    src.start(startAt);
+    playing = { src: src, timers: timers };
+  }
+
+  // ---- elements ----
+  function $(id) { return document.getElementById(id); }
+  var lights = Array.prototype.slice.call(document.querySelectorAll('.lights span'));
+  var els = {
+    tune: $('tune'), listen: $('listen'), result: $('result'),
+    play: $('play'), fainter: $('fainter'), louder: $('louder'), level: $('level'), showLights: $('showLights'), begin: $('begin'),
+    progress: $('progress'), card: $('card'), meter: $('meter'), go: $('go'), answerRow: $('answerRow'),
+    heard: $('heard'), nothing: $('nothing'), status: $('status'),
+    summary: $('summary'), rows: $('rows'), again: $('again'), retune: $('retune')
+  };
+
+  function showLevel() {
+    var steps = Math.round((START_DB - levelDb) / STEP);
+    var m = Math.abs(steps);
+    els.level.textContent = steps === 0 ? 'Dots: as loud as they start' : 'Dots: ' + m + (m === 1 ? ' step' : ' steps') + (steps > 0 ? ' fainter' : ' louder');
+    els.fainter.disabled = levelDb <= MIN_DB;
+    els.louder.disabled = levelDb >= MAX_DB;
+  }
+  showLevel();
+
+  // ---- tuning ----
+  els.play.addEventListener('click', function () {
+    audio();
+    var win = makeWindow(true);
+    els.play.textContent = 'Playing…';
+    els.play.disabled = true;
+    play(win, function (k) {
+      if (!els.showLights.checked) return;
+      var l = lights[k];
+      l.classList.add('on');
+      setTimeout(function () { l.classList.remove('on'); }, DOT * 1000 + 40);
+    }, function () {
+      els.play.textContent = 'Play again';
+      els.play.disabled = false;
+    });
+  });
+  els.fainter.addEventListener('click', function () { levelDb = Math.max(MIN_DB, levelDb - STEP); showLevel(); });
+  els.louder.addEventListener('click', function () { levelDb = Math.min(MAX_DB, levelDb + STEP); showLevel(); });
+
+  // ---- the twelve ----
+  var trials = [], at = 0;
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function newTrials() {
+    var t = [];
+    [true, false].forEach(function (card) {
+      [true, true, true, false, false, false].forEach(function (dots) { t.push({ card: card, dots: dots, said: null }); });
+    });
+    return shuffle(t);
+  }
+
+  function showTrial() {
+    var tr = trials[at];
+    els.progress.textContent = 'Listen ' + (at + 1) + ' of 12';
+    els.card.className = 'card' + (tr.card ? ' sending' : '');
+    els.card.innerHTML = tr.card
+      ? 'Poldhu is sending<span class="sub">listen now</span>'
+      : 'Poldhu is off<span class="sub">nothing is due</span>';
+    els.meter.style.width = '0';
+    els.go.hidden = false;
+    els.go.disabled = false;
+    els.answerRow.hidden = true;
+    els.status.textContent = 'Listen ' + (at + 1) + ' of 12. The card says ' + (tr.card ? 'Poldhu is sending.' : 'Poldhu is off.');
+  }
+
+  function startRun() {
+    stop();
+    trials = newTrials();
+    at = 0;
+    els.tune.hidden = true;
+    els.result.hidden = true;
+    els.listen.hidden = false;
+    showTrial();
+    els.go.focus();
+  }
+
+  els.begin.addEventListener('click', function () { audio(); startRun(); });
+
+  els.go.addEventListener('click', function () {
+    audio();
+    var tr = trials[at];
+    els.go.disabled = true;
+    els.go.textContent = 'Listening…';
+    play(makeWindow(tr.dots), null, function () {
+      els.go.textContent = 'Listen';
+      els.go.hidden = true;
+      els.answerRow.hidden = false;
+      els.status.textContent = 'Did you hear three dots?';
+      els.heard.focus();
+    }, function (p) { els.meter.style.width = (p * 100) + '%'; });
+  });
+
+  function answer(said) {
+    trials[at].said = said;
+    at++;
+    if (at < trials.length) { showTrial(); els.go.focus(); }
+    else showResult();
+  }
+  els.heard.addEventListener('click', function () { answer(true); });
+  els.nothing.addEventListener('click', function () { answer(false); });
+
+  function count(f) { return trials.filter(f).length; }
+  function times(n) { return n === 1 ? 'once' : (n === 2 ? 'twice' : n + ' times'); }
+
+  function showResult() {
+    els.listen.hidden = true;
+    els.result.hidden = false;
+    var yesS = count(function (t) { return t.card && t.said; });
+    var yesO = count(function (t) { return !t.card && t.said; });
+    var hit = count(function (t) { return t.dots && t.said; });
+    var fa = count(function (t) { return !t.dots && t.said; });
+    var faS = count(function (t) { return t.card && !t.dots && t.said; });
+    var faO = count(function (t) { return !t.card && !t.dots && t.said; });
+    var hitS = count(function (t) { return t.card && t.dots && t.said; });
+    var hitO = count(function (t) { return !t.card && t.dots && t.said; });
+
+    var verdict;
+    if (yesS > yesO) verdict = 'This time you said yes more often when the card said Poldhu was sending, though the card had nothing to do with whether the dots were there.';
+    else if (yesS < yesO) verdict = 'This time you said yes more often when the card said Poldhu was off. Maybe you were leaning against the card.';
+    else verdict = 'This time the card didn\'t tip your answers either way.';
+
+    var lines = [];
+    lines.push('<p class="big">When the card said <em>sending</em>, you said you heard the dots ' + yesS + ' of 6 times. When it said <em>off</em>, ' + yesO + ' of 6. The dots were really there 3 times in each.</p>');
+    lines.push('<p>' + verdict + '</p>');
+    lines.push('<p>When the dots were there, you caught them ' + hit + ' of 6 times (' + hitS + ' under <em>sending</em>, ' + hitO + ' under <em>off</em>). When they weren\'t, you heard them anyway ' + times(fa) + ' (' + faS + ' under <em>sending</em>, ' + faO + ' under <em>off</em>).</p>');
+    if (hit === 6 && fa === 0) lines.push('<p class="small">Every answer right, so the dots were loud enough to leave the card nothing to do. Tune them fainter and try again.</p>');
+    else if (hit <= 1 && fa === 0) lines.push('<p class="small">You hardly heard them at all, so the card had nothing to work on either. Tune them a step louder and try again.</p>');
+    lines.push('<p class="small">Twelve listens is too few to say anything about how you hear. It\'s only what happened this once.</p>');
+    els.summary.innerHTML = lines.join('');
+
+    els.rows.innerHTML = trials.map(function (t, i) {
+      var right = t.said === t.dots;
+      return '<tr><td>' + (i + 1) + '</td><td>' + (t.card ? 'sending' : 'off') + '</td><td>' + (t.dots ? 'there' : 'not there') +
+        '</td><td class="' + (right ? 'ok' : 'miss') + '">' + (t.said ? 'heard them' : 'didn\'t') + '</td></tr>';
+    }).join('');
+    els.again.focus();
+  }
+
+  els.again.addEventListener('click', function () { audio(); startRun(); });
+  els.retune.addEventListener('click', function () {
+    stop();
+    els.result.hidden = true;
+    els.listen.hidden = true;
+    els.tune.hidden = false;
+    els.play.textContent = 'Play';
+    els.play.disabled = false;
+    els.play.focus();
+  });
+})();
+</script>
+</body>
+</html>

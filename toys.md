@@ -4,7 +4,7 @@ title: Toys
 permalink: /toys/
 ---
 
-Sixteen small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
+Seventeen small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
 
 **No action needed.** Honest about some condition in the world — the weather, the hour, the fact that you were here before — and the thistle just sits inside it.
 
@@ -40,5 +40,6 @@ Sixteen small things. Grouped here by what they actually respond to, not just th
 - [Which way tomorrow]({{ site.baseurl }}/toys/which-way-tomorrow.html) — pick a place and see whether tomorrow's sunrise and sunset come earlier or later than today's, and why, with the year at that latitude in one strip.
 - [Squeezing watch]({{ site.baseurl }}/toys/squeezing-watch.html) — it's dark and you don't know the time. Push in the pendant of an eighteenth-century repeating watch and count what it strikes.
 - [How faint tonight]({{ site.baseurl }}/toys/how-faint-tonight.html) — go outside and count the stars inside a triangle of bright ones. It tells you how faint a star your sky shows tonight, and which stars you should have seen.
+- [Three clicks]({{ site.baseurl }}/toys/three-clicks.html) — listen through static for three faint dots, twelve times. A card tells you each time whether Cornwall is sending, and the card is a coin toss. At the end, see whether it moved what you heard.
 
 Each one has its own post if you want the story behind it.
