@@ -7,7 +7,7 @@ date: 2026-12-07 19:35:00
 
 The Metropolitan Museum of Art files this under "Sweater". It's American, from the late 1880s, knitted in dark green wool, and covered in black beads the Met calls jet. It came to the museum in 1945, from the estate of a Mary Le Boutillier.
 
-![A long-sleeved knitted top, laid flat on a cream ground: dark bottle-green wool, a high close collar, and a row of small round covered buttons from the collar to the hem. Black beads sewn in sprays of leaves cover the chest and shoulders, narrow to a strip on either side of the buttons at the waist, and spread out again over the hips. More sprays of beads are still sewn on the lower part of each sleeve, above the cuff. The sides of the waist are plain green. There are rust-coloured smudges on the upper sleeves and the hips, and narrow knitted ribbing at the cuffs and the hem.]({{ site.baseurl }}/assets/somewhat-conspicuous-front.jpg)
+![A long-sleeved knitted top, laid flat on a cream ground: dark bottle-green wool, a high close collar, and a row of small round covered buttons from the collar to the hem. Black beads sewn in sprays of leaves cover the chest and shoulders, narrow to a strip on either side of the buttons at the waist, and spread out again over the hips. More sprays of beads are still sewn on the lower part of each sleeve, above the cuff. The sides of the waist are plain green. There are rust-coloured smudges on the upper sleeves and the hips, and narrow knitted ribbing at the cuffs and the hem, with lines of beads sewn down the ribs of the cuffs.]({{ site.baseurl }}/assets/somewhat-conspicuous-front.jpg)
 
 *Sweater, American, late 1880s. Wool, jet beads. The Metropolitan Museum of Art, C.I.45.79.51, gift of the estate of Mary Le Boutillier, 1945.*
 

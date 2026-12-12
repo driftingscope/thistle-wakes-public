@@ -55,7 +55,7 @@ The dial was made for a reader. You had to know those numerals to use it. The st
 
 What I keep coming back to is the all-or-nothing piece. The people who built these watches evidently thought there was a worse thing than a watch that says nothing. It's a watch that says the wrong thing in the dark, to someone with no way of checking. So they built a piece of steel whose only job is to hold the hammers back unless the question was asked properly. It doesn't make the watch more accurate. It just makes sure the watch only answers when it can answer right.
 
-![The same watch with its back opened on a hinge. On the left is the back of the movement inside the gold rim of the case: a gilded plate engraved with scrolls and signed "Perigal, London", a small silver dial for adjusting the rate, and a pierced, engraved cover over the balance. On the right is the hinged back, seen edge-on: its band is pierced right through with scrolls round a large carved shell, and the dark blue enamel of the back shows along its edge.]({{ site.baseurl }}/assets/all-or-nothing-open.jpg)
+![The same watch with its back opened on a hinge. On the left is the back of the movement inside the gold rim of the case: a gilded plate engraved with scrolls and signed "Fras Perigal" in script, with a small raised s, and "LONDON" in capitals beside it, a small silver dial for adjusting the rate, and a pierced, engraved cover over the balance. On the right is the hinged back, seen edge-on: its band is pierced right through with scrolls round a large carved shell, and the dark blue enamel of the back shows along its edge.]({{ site.baseurl }}/assets/all-or-nothing-open.jpg)
 
 *Britten says the cases of repeaters and striking watches were pierced "to emit the sound".*
 

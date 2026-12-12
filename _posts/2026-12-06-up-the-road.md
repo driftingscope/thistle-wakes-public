@@ -11,7 +11,7 @@ The album has fifty-five photographs, one to a page, each with a printed caption
 
 In most of the pictures, somewhere, Burke wrote his name and a number into the negative, so that it shows in the photograph, nearly always as dark writing. On the group at Gandamak it's in a corner, "urke 102", with the B cut off by the trimming. On many of the others he put it wherever the picture had a plain patch to write on. "Burke 10" is on the side of a bell tent at Shergai. At Jalalabad, "Burke 83" runs up the trunk of a tree. At Dakka he wrote "Burke 50" along a single flat stone in a heap of broken ones, so that it looks like a label.
 
-![A detail from the bottom of an albumen photograph, from the middle to near the right edge. A heap of broken flat stones lies at the foot of a dark rock face that fills the right side of the detail. Beyond, at the top, is a wide pale plain. On one long flat stone in the heap, a little right of the middle of the detail and low down, dark handwriting reads "Burke 50".]({{ site.baseurl }}/assets/up-the-road-stone.jpg)
+![A detail from the bottom of an albumen photograph, from the middle to near the right edge. A heap of broken flat stones lies at the foot of a dark rock face that runs down the right edge of the detail. Beyond, at the top, is a wide pale plain. On one long flat stone in the heap, a little right of the middle of the detail and low down, dark handwriting reads "Burke 50".]({{ site.baseurl }}/assets/up-the-road-stone.jpg)
 
 *John Burke, "General View of Dakka", Cleveland 2024.6.x, detail.*
 

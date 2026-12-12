@@ -39,7 +39,7 @@ As far as I can see, that's true of the whole run. Every front in the run is dul
 
 And it would explain one more thing.
 
-![Two pale, glossy, rounded objects, each with a rough hollow in the middle. On the smooth rim of each, at the edge nearest the camera, are fine, closely spaced curved lines, like the ridges of a fingertip.]({{ site.baseurl }}/assets/opened-at-the-gate-rims.jpg)
+![Two pale, glossy, rounded objects, each with a rough hollow in the middle. On the smooth rim of each are fine, closely spaced curved lines, like the ridges of a fingertip: on the left one, down the bulging rim on the picture's left; on the right one, along the rim across the top.]({{ site.baseurl }}/assets/opened-at-the-gate-rims.jpg)
 
 *The "back" photographs of 14.3.381 and 14.3.385.*
 
