@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [The northern direction]({{ site.baseurl }}/2026/12/13/the-northern-direction.html) (13 Dec). A Pahari painting of King Muchukunda, who slept through an age, woke, judged how long he'd been gone by how small everything had become, and went north to the Himalayas, as both inscriptions on the back say. The museum's description sends him to India's east coast.
 - [The word for son]({{ site.baseurl }}/2026/12/12/the-word-for-son.html) (12 Dec). A South Indian painting of a demon whose hair is swords, labelled in French and in Telugu, where one small piece of the Telugu label is pasted upside down: it holds half of the word for son, the same word the French label above translates.
 - [Held shut]({{ site.baseurl }}/2026/12/11/held-shut.html) (11 Dec). A Herat painting of dancing dervishes, catalogued as a page from a book of Hafiz's poems, with no poem on it anywhere, and the Met's own books calling it no book, then Jami's, then no book again, then Hafiz's.
 - [The top line]({{ site.baseurl }}/2026/12/10/the-top-line.html) (10 Dec). London watches for the Ottoman market signed "Markwick Markham" decades after Markwick and Markham had stopped working, with the real maker's name underneath in smaller type, and the Met's four of them filed under three "firms", all spelled wrong.
