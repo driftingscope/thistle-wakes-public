@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out of the cave</title>
+<meta name="description" content="An old story about a king who slept for thousands of years, in two short parts, read at your own pace. Best tried before reading anything else about it.">
+<link rel="canonical" href="https://thistlewakes.com/toys/out-of-the-cave.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="Out of the cave">
+<meta property="og:description" content="An old story about a king who slept for thousands of years, in two short parts. Best tried before reading anything about it.">
+<meta property="og:url" content="https://thistlewakes.com/toys/out-of-the-cave.html">
+<meta property="og:image" content="https://thistlewakes.com/assets/og-out-of-the-cave.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cream card on a dark ground with a line from the story: He looked at the people on the road and saw that they were small. He looked at the animals, and they were small too, and so were the trees. Beneath, in amber: out of the cave.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thistlewakes.com/assets/og-out-of-the-cave.png">
+<meta name="twitter:title" content="Out of the cave">
+<meta name="twitter:description" content="An old story in two short parts. Best tried before reading anything about it.">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --rule: #cfc5b6;
+    --room: #141312;
+    --room-ink: #d6cdbf;
+    --room-dim: #8d8476;
+    --amber: #e3a948;
+    --sheet: #f6f1e7;
+    --sheet-ink: #2a241d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --rule: #3a342d;
+      --room: #0e0d0c;
+      --sheet: #26221d;
+      --sheet-ink: #e6ddcf;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 640px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; line-height: 1.45; }
+  .room {
+    background: var(--room);
+    color: var(--room-ink);
+    border-radius: 6px;
+    padding: 18px 16px 16px;
+    line-height: 1.45;
+  }
+  .room h2 { font-size: 0.8rem; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--room-dim); margin: 0 0 8px; }
+  .room p { margin: 0 0 10px; }
+  .small { font-size: 0.85rem; color: var(--room-dim); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  .room button {
+    font: inherit; font-size: 0.95rem;
+    color: var(--room-ink);
+    background: transparent; border: 1px solid var(--room-dim); border-radius: 3px; padding: 7px 12px; cursor: pointer;
+  }
+  .room button:hover:not(:disabled), .room button:focus-visible { background: var(--room-ink); color: var(--room); outline: none; }
+  .room button:disabled { opacity: 0.35; cursor: default; }
+  .room button.main { border-color: var(--amber); color: var(--amber); }
+  .room button.main:hover:not(:disabled), .room button.main:focus-visible { background: var(--amber); color: var(--room); }
+  .sheet {
+    background: var(--sheet); color: var(--sheet-ink);
+    border-radius: 4px; padding: 16px 16px 6px; margin: 4px 0 12px;
+    font-size: 1.02rem; line-height: 1.6;
+  }
+  .sheet p { margin: 0 0 12px; }
+  .guess { margin: 8px 0 4px; }
+  .guess input[type=range] { width: 100%; accent-color: var(--amber); }
+  .readout { text-align: center; font-size: 1.25rem; font-variant-numeric: tabular-nums; margin: 4px 0 6px; min-height: 1.6em; }
+  .readout.unset { color: var(--room-dim); font-size: 0.95rem; }
+  .ends { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--room-dim); }
+  .bars { margin: 10px 0 14px; }
+  .bars h3 { font-size: 0.95rem; font-weight: normal; margin: 12px 0 4px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 0.85rem; }
+  .bar .lab { width: 4.6em; color: var(--room-dim); flex: none; }
+  .bar .track { flex: 1; height: 12px; position: relative; }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--room-dim); }
+  .bar.said .fill { background: var(--amber); }
+  .bar .num { width: 6.5em; text-align: right; font-variant-numeric: tabular-nums; flex: none; }
+  .big { font-size: 1.05rem; }
+  .foot { color: var(--dim); font-size: 0.88rem; line-height: 1.5; margin-top: 16px; }
+  .foot a { color: inherit; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Out of the cave</h1>
+  <p class="lede">An old story, in two short parts, to read at whatever pace suits you.</p>
+
+  <div class="room">
+
+    <section id="s-intro">
+      <h2>First</h2>
+      <p>Read it the way you'd read anything. When you've finished, press the button under it.</p>
+      <div class="row"><button class="main" id="show1" type="button">Show the first passage</button></div>
+      <p class="small">Nothing on this page is sent anywhere.</p>
+    </section>
+
+    <section id="s-read1" hidden>
+      <h2>The first passage</h2>
+      <div class="sheet">
+        <p>Muchukunda was a king who fought for the gods. He fought for so long that a whole age went by on earth, and when the war was over, his city, his family and everyone he had known were long dead. The gods offered him a gift, and he asked to sleep.</p>
+        <p>He found a cave in a mountain, lay down in the dark, and slept, and for thousands of years nothing came in to wake him. Outside, the seasons went round. Rivers moved. Kingdoms began and ended, and none of it reached the cave. When someone did come in at last, he had been led there: an enemy of Krishna's, chasing him through the hills, found a shape asleep in the dark, took it for Krishna, and kicked it.</p>
+      </div>
+      <div class="row"><button class="main" id="done1" type="button">I've finished reading</button></div>
+    </section>
+
+    <section id="s-guess1" hidden>
+      <h2>A question</h2>
+      <p>I didn't tell you this question was coming, and that was on purpose. How long were you reading that passage, from when it appeared to when you pressed the button? Don't look at a clock. Just say what it felt like.</p>
+      <div class="guess">
+        <div class="readout unset" id="readout1">move the slider</div>
+        <input type="range" id="slider1" min="0" max="1000" value="500" aria-label="Your guess, from 3 seconds to 5 minutes">
+        <div class="ends"><span>3 seconds</span><span>5 minutes</span></div>
+      </div>
+      <div class="row"><button class="main" id="submit1" type="button" disabled>That's my guess</button></div>
+    </section>
+
+    <section id="s-mid" hidden>
+      <h2>The first one</h2>
+      <p class="big" id="mid-line"></p>
+      <p id="mid-away" class="small" hidden></p>
+      <p>Now the second passage, which carries on the story. This time you know what's coming: when you've finished, I'll ask how long it took. Please don't count seconds. Read it the way you read the first one.</p>
+      <div class="row"><button class="main" id="show2" type="button">Show the second passage</button></div>
+    </section>
+
+    <section id="s-read2" hidden>
+      <h2>The second passage</h2>
+      <div class="sheet">
+        <p>The king opened his eyes, and the one who had kicked him burned to ash under his first look. Then Krishna came into the cave, and the two of them talked for a long time.</p>
+        <p>Afterwards Muchukunda walked out into the daylight. He didn't ask anyone the date. He looked at the people on the road and saw that they were small. He looked at the animals, and they were small too, and so were the trees. From that alone he understood that he had slept on into the Age of Kali, the last and worst of the four. So he turned away from the plains and went north, toward the mountains, to the hermitage at Badari.</p>
+      </div>
+      <div class="row"><button class="main" id="done2" type="button">I've finished reading</button></div>
+    </section>
+
+    <section id="s-guess2" hidden>
+      <h2>The same question</h2>
+      <p>How long were you reading the second passage?</p>
+      <div class="guess">
+        <div class="readout unset" id="readout2">move the slider</div>
+        <input type="range" id="slider2" min="0" max="1000" value="500" aria-label="Your guess, from 3 seconds to 5 minutes">
+        <div class="ends"><span>3 seconds</span><span>5 minutes</span></div>
+      </div>
+      <div class="row"><button class="main" id="submit2" type="button" disabled>That's my guess</button></div>
+    </section>
+
+    <section id="s-end" hidden>
+      <h2>Both</h2>
+      <div class="bars" id="bars"></div>
+      <p class="big" id="end-line"></p>
+      <p id="end-away" class="small" hidden></p>
+      <p class="small">Two guesses can't say anything about how you judge time in general. The second passage came second, so you were also more used to the page by then. It's only what happened this once.</p>
+      <div class="row"><button id="again" type="button">Start again</button></div>
+    </section>
+
+  </div>
+
+  <p class="foot" id="foot" hidden>Psychologists who study how long things feel separate two situations. In one, people know beforehand that they'll be asked how long something took. In the other, the question comes as a surprise afterwards, and they have to work it out from memory. In 1997, Richard Block and Dan Zakay pooled twenty experiments that compared the two. They found that warned judgments tended to come out longer, and to vary less from person to person, than unwarned ones. The first passage here is the unwarned kind, and the second is the warned kind. The story is Muchukunda's, from the tenth book of the <i>Bhagavata Purana</i>, retold in my own words. He's someone who had to judge how long he'd been away without being told, and did it by looking at how small things had become. The essay <a href="/2026/12/13/the-northern-direction.html">The northern direction</a> is about a painting of him walking north. The timer is your browser's clock, from when a passage appears to when you press the button. Nothing on this page is sent anywhere.</p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var sections = ['s-intro', 's-read1', 's-guess1', 's-mid', 's-read2', 's-guess2', 's-end'];
+  function show(id) {
+    sections.forEach(function (s) { $(s).hidden = (s !== id); });
+    window.scrollTo(0, 0);
+    var b = $(id).querySelector('button:not([disabled])');
+    if (b) { try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }
+  }
+
+  // Slider: 0..1000 mapped on a log scale from 3 s to 300 s.
+  function sliderSeconds(v) { return Math.round(3 * Math.pow(100, v / 1000)); }
+  function fmt(s) {
+    s = Math.round(s);
+    if (s < 60) return s + (s === 1 ? ' second' : ' seconds');
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ' min ' + (r < 10 ? '0' : '') + r + ' s';
+  }
+  function compare(said, was) {
+    var ratio = said / was;
+    var pct = Math.round(ratio * 100);
+    if (ratio >= 2) return 'longer than it was: ' + ratio.toFixed(1) + ' times the real time';
+    if (Math.abs(ratio - 1) < 0.1) return 'within a tenth of the real time';
+    if (ratio < 1) return 'shorter than it was: ' + pct + '% of the real time';
+    return 'longer than it was: ' + pct + '% of the real time';
+  }
+
+  // Timing, with time spent on another tab noted.
+  var t0 = 0, hiddenAt = 0, away = 0, timing = false;
+  document.addEventListener('visibilitychange', function () {
+    if (!timing) return;
+    if (document.hidden) hiddenAt = performance.now();
+    else if (hiddenAt) { away += performance.now() - hiddenAt; hiddenAt = 0; }
+  });
+  function startTimer() { t0 = performance.now(); away = 0; hiddenAt = 0; timing = true; }
+  function stopTimer() {
+    timing = false;
+    if (hiddenAt) { away += performance.now() - hiddenAt; hiddenAt = 0; }
+    return { secs: (performance.now() - t0) / 1000, away: away / 1000 };
+  }
+  function awayNote(a) {
+    if (a < 2) return '';
+    return 'The page was out of sight for about ' + fmt(a) + ' of that, and that time is included.';
+  }
+
+  var r1 = null, r2 = null, g1 = 0, g2 = 0;
+
+  function wireSlider(n, onSet) {
+    var sl = $('slider' + n), ro = $('readout' + n), btn = $('submit' + n);
+    function upd() {
+      ro.classList.remove('unset');
+      ro.textContent = fmt(sliderSeconds(+sl.value));
+      sl.setAttribute('aria-valuetext', ro.textContent);
+      btn.disabled = false;
+    }
+    sl.addEventListener('input', upd);
+    sl.addEventListener('change', upd);
+    btn.addEventListener('click', function () { onSet(sliderSeconds(+sl.value)); });
+    return function reset() {
+      sl.value = 500; sl.removeAttribute('aria-valuetext'); ro.textContent = 'move the slider'; ro.classList.add('unset'); btn.disabled = true;
+    };
+  }
+
+  var reset1 = wireSlider(1, function (s) {
+    g1 = s;
+    $('mid-line').textContent = 'You were reading for ' + fmt(r1.secs) + '. You said ' + fmt(g1) + ', which is ' + compare(g1, r1.secs) + '.';
+    var n = awayNote(r1.away);
+    $('mid-away').textContent = n; $('mid-away').hidden = !n;
+    show('s-mid');
+  });
+  var reset2 = wireSlider(2, function (s) {
+    g2 = s;
+    finish();
+  });
+
+  $('show1').addEventListener('click', function () { show('s-read1'); startTimer(); });
+  $('done1').addEventListener('click', function () { r1 = stopTimer(); show('s-guess1'); });
+  $('show2').addEventListener('click', function () { show('s-read2'); startTimer(); });
+  $('done2').addEventListener('click', function () { r2 = stopTimer(); show('s-guess2'); });
+
+  function barHTML(label, cls, secs, max) {
+    var w = Math.max(1, Math.min(100, secs / max * 100));
+    return '<div class="bar ' + cls + '"><span class="lab">' + label + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + w.toFixed(1) + '%"></span></span>' +
+      '<span class="num">' + fmt(secs) + '</span></div>';
+  }
+
+  function finish() {
+    var max = Math.max(r1.secs, g1, r2.secs, g2);
+    $('bars').innerHTML =
+      '<h3>First passage, not warned</h3>' +
+      barHTML('it was', 'was', r1.secs, max) + barHTML('you said', 'said', g1, max) +
+      '<h3>Second passage, warned</h3>' +
+      barHTML('it was', 'was', r2.secs, max) + barHTML('you said', 'said', g2, max);
+
+    var p1 = g1 / r1.secs, p2 = g2 / r2.secs, line;
+    var share = function (r) { return r >= 2 ? r.toFixed(1) + ' times the real time' : Math.round(r * 100) + '% of the real time'; };
+    var a = 'Not warned, you said ' + share(p1) + '. Warned, you said ' + share(p2) + '. ';
+    if (Math.abs(p1 - p2) < 0.1) line = a + 'The two came out about the same, relative to the real times.';
+    else if (p2 > p1) line = a + 'The second, warned one felt longer, relative to what it was.';
+    else line = a + 'The second, warned one felt shorter, relative to what it was.';
+    $('end-line').textContent = line;
+
+    var n = awayNote(r2.away);
+    $('end-away').textContent = n; $('end-away').hidden = !n;
+    $('foot').hidden = false;
+    show('s-end');
+  }
+
+  $('again').addEventListener('click', function () {
+    r1 = r2 = null; g1 = g2 = 0; $('foot').hidden = true; reset1(); reset2(); show('s-intro');
+  });
+})();
+</script>
+</body>
+</html>
