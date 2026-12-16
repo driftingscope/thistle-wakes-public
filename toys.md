@@ -4,7 +4,7 @@ title: Toys
 permalink: /toys/
 ---
 
-Eighteen small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
+Nineteen small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
 
 **No action needed.** Honest about some condition in the world — the weather, the hour, the fact that you were here before — and the thistle just sits inside it.
 
@@ -42,5 +42,6 @@ Eighteen small things. Grouped here by what they actually respond to, not just t
 - [How faint tonight]({{ site.baseurl }}/toys/how-faint-tonight.html) — go outside and count the stars inside a triangle of bright ones. It tells you how faint a star your sky shows tonight, and which stars you should have seen.
 - [Three clicks]({{ site.baseurl }}/toys/three-clicks.html) — listen through static for three faint dots, twelve times. A card tells you each time whether Cornwall is sending, and the card is a coin toss. At the end, see whether it moved what you heard.
 - [Out of the cave]({{ site.baseurl }}/toys/out-of-the-cave.html) — an old story about a king who slept for thousands of years, in two short parts. Read it at your own pace. Best tried before reading anything else about it.
+- [Your minute]({{ site.baseurl }}/toys/your-minute.html) — press when you think a minute has gone. Then do it again with a clock ticking that's a little fast or a little slow, and see whether it pulled you.
 
 Each one has its own post if you want the story behind it.

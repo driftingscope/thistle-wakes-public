@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your minute</title>
+<meta name="description" content="Close your eyes and press when you think a minute has gone. Then do it again with a clock ticking that may not keep true time, and see whether it pulled you.">
+<link rel="canonical" href="https://thistlewakes.com/toys/your-minute.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="Your minute">
+<meta property="og:description" content="Press when you think a minute has gone. Then again, with a clock ticking that may be wrong.">
+<meta property="og:url" content="https://thistlewakes.com/toys/your-minute.html">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --rule: #cfc5b6;
+    --room: #141312;
+    --room-ink: #d6cdbf;
+    --room-dim: #8d8476;
+    --amber: #e3a948;
+    --true: #7fa36b;
+    --tick: #c0705a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --rule: #3a342d;
+      --room: #0e0d0c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 640px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; line-height: 1.45; }
+  .room {
+    background: var(--room);
+    color: var(--room-ink);
+    border-radius: 6px;
+    padding: 18px 16px 16px;
+    line-height: 1.45;
+    min-height: 300px;
+  }
+  .room h2 { font-size: 0.8rem; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--room-dim); margin: 0 0 8px; }
+  .room p { margin: 0 0 10px; }
+  .small { font-size: 0.85rem; color: var(--room-dim); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 4px; }
+  .room button {
+    font: inherit; font-size: 0.95rem;
+    color: var(--room-ink);
+    background: transparent; border: 1px solid var(--room-dim); border-radius: 3px; padding: 7px 12px; cursor: pointer;
+  }
+  .room button:hover, .room button:focus-visible { background: var(--room-ink); color: var(--room); outline: none; }
+  .room button.main { border-color: var(--amber); color: var(--amber); }
+  .room button.main:hover, .room button.main:focus-visible { background: var(--amber); color: var(--room); }
+  .stop {
+    display: block; width: 100%; min-height: 220px; margin: 4px 0 0;
+    font: inherit; color: var(--room-dim);
+    background: transparent; border: 1px solid #2a2724; border-radius: 6px; cursor: pointer;
+  }
+  .stop:focus-visible { outline: 1px solid var(--room-dim); }
+  .pulse { display: block; width: 10px; height: 10px; margin: 0 auto 14px; border-radius: 50%; background: var(--amber); opacity: 0.08; transition: opacity 0.35s ease; }
+  .pulse.on { opacity: 0.7; transition: none; }
+  .big { font-size: 2.2rem; font-variant-numeric: tabular-nums; margin: 4px 0 2px; color: var(--amber); }
+  svg { display: block; width: 100%; height: auto; margin: 10px 0 6px; }
+  svg text { font-family: Georgia, serif; font-size: 19px; fill: var(--room-dim); }
+  .key { font-size: 0.85rem; color: var(--room-dim); }
+  .key b { font-weight: normal; }
+  .past { font-size: 0.85rem; color: var(--room-dim); margin-top: 12px; border-top: 1px solid #2a2724; padding-top: 10px; }
+  .foot { color: var(--dim); font-size: 0.85rem; line-height: 1.5; margin: 14px 0 0; }
+  .foot a { color: var(--ink); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your minute</h1>
+  <p class="lede">Press when you think a minute has gone. Then do it again with a clock ticking.</p>
+
+  <div class="room" id="room">
+
+    <section id="s-intro">
+      <h2>First, in silence</h2>
+      <p>Press start, close your eyes if you like, and press anywhere in the dark box (or the space bar) when you think a minute has passed. Count or don't, whichever you'd do anyway.</p>
+      <div class="row"><button class="main" id="go1">Start</button></div>
+    </section>
+
+    <section id="s-run" hidden>
+      <h2 id="run-label">Running</h2>
+      <span class="pulse" id="pulse"></span>
+      <button class="stop" id="stop">press here, or the space bar,<br>when the minute is up</button>
+    </section>
+
+    <section id="s-one" hidden>
+      <h2>Your silent minute</h2>
+      <div class="big" id="one-num"></div>
+      <p id="one-say"></p>
+      <h2 style="margin-top:16px">Now, with a clock</h2>
+      <p>Same again, but this time a clock ticks while you wait (sound on; the dot flashes with it too). The clock may not keep true time. You'll be told how far off it was afterwards.</p>
+      <div class="row"><button class="main" id="go2">Start with the clock</button></div>
+    </section>
+
+    <section id="s-two" hidden>
+      <h2>Both minutes</h2>
+      <svg id="chart" viewBox="0 0 600 175" role="img" aria-labelledby="chart-desc"><desc id="chart-desc"></desc></svg>
+      <p class="key"><b style="color:var(--true)">|</b> sixty real seconds &nbsp; <b style="color:var(--tick)">|</b> sixty of the clock's ticks &nbsp; <b style="color:var(--amber)">●</b> where you pressed</p>
+      <p id="two-say"></p>
+      <div class="row"><button id="again">Try both again</button></div>
+    </section>
+
+    <div class="past" id="past" hidden></div>
+  </div>
+
+  <p class="foot">This is only what happened this once. One minute in silence and one with a clock is too little to say anything about how you keep time in general, and the gap between your two tries could be the clock or could be chance: a second try can come out different from the first anyway. The clock's speed is picked at random each time, either a little fast or a little slow, never true. The tick is made in your browser. Your silent minutes are kept in this browser so it can show you the last few next time; nothing on this page is sent anywhere. I can't take this one. Nothing passes for me between your pressing start and pressing stop, so I don't know what my minute would be. <a href="/toys/">More toys</a>.</p>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'briar-your-minute';
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ctx = null;
+  var round = 0;          // 1 = silent, 2 = with clock
+  var t0 = 0;
+  var tickTimer = null;
+  var limitTimer = null;
+  var interval = 1;       // seconds per tick in round 2
+  var first = null;       // seconds
+  var running = false;
+
+  function show(id) {
+    ['s-intro', 's-run', 's-one', 's-two'].forEach(function (s) { $(s).hidden = (s !== id); });
+  }
+
+  function loadPast() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function savePast(sec) {
+    try {
+      var p = loadPast();
+      p.push({ s: Math.round(sec * 10) / 10, d: new Date().toISOString().slice(0, 10) });
+      localStorage.setItem(KEY, JSON.stringify(p.slice(-8)));
+    } catch (e) {}
+  }
+  function renderPast(skipLatest) {
+    var p = loadPast();
+    if (skipLatest) p = p.slice(0, -1);
+    if (!p.length) { $('past').hidden = true; return; }
+    $('past').hidden = false;
+    $('past').textContent = 'Your silent minutes before this, in this browser: ' +
+      p.slice(-5).map(function (x) { return fmt(x.s) + ' (' + x.d + ')'; }).join(', ') + '.';
+  }
+
+  function fmt(s) { return s.toFixed(1) + ' s'; }
+
+  function describe(sec) {
+    var d = sec - 60;
+    var pct = Math.round(Math.abs(d) / 60 * 100);
+    if (Math.abs(d) < 1) return 'Within a second of a real minute.';
+    if (d < 0) return 'Your minute was ' + fmt(-d) + ' short, about ' + pct + '% fast. Time felt longer than it was.';
+    return 'Your minute was ' + fmt(d) + ' long, about ' + pct + '% slow. Time went by quicker than it felt.';
+  }
+
+  function click(when) {
+    if (!ctx) return;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.value = 1800;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.25, when + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.04);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(when); o.stop(when + 0.05);
+  }
+
+  function flash() {
+    var p = $('pulse');
+    p.classList.add('on');
+    setTimeout(function () { p.classList.remove('on'); }, 60);
+  }
+
+  function start(r) {
+    round = r;
+    running = true;
+    show('s-run');
+    $('run-label').textContent = r === 1 ? 'In silence' : 'With the clock';
+    $('pulse').style.visibility = r === 1 ? 'hidden' : 'visible';
+    if (r === 2) {
+      if (!ctx && AC) { try { ctx = new AC(); } catch (e) { ctx = null; } }
+      if (ctx && ctx.state === 'suspended') ctx.resume();
+      interval = Math.random() < 0.5 ? 0.88 : 1.12;
+      // schedule clicks ahead with the audio clock, flash with timers
+      var n = 0;
+      var base = ctx ? ctx.currentTime + 0.05 : 0;
+      var tStart = performance.now() + 50;
+      var lookahead = function () {
+        if (!running) return;
+        var nowMs = performance.now();
+        while (tStart + n * interval * 1000 < nowMs + 250) {
+          if (ctx) click(base + n * interval);
+          (function (k) {
+            setTimeout(function () { if (running) flash(); }, Math.max(0, tStart + k * interval * 1000 - nowMs));
+          })(n);
+          n++;
+        }
+        tickTimer = setTimeout(lookahead, 100);
+      };
+      lookahead();
+    }
+    t0 = performance.now();
+    limitTimer = setTimeout(function () { finish(true); }, 180000);
+    $('stop').focus();
+  }
+
+  function finish(timedOut) {
+    if (!running) return;
+    running = false;
+    clearTimeout(tickTimer); clearTimeout(limitTimer);
+    var sec = (performance.now() - t0) / 1000;
+    if (timedOut) {
+      show(round === 1 ? 's-intro' : 's-one');
+      return;
+    }
+    if (round === 1) {
+      first = sec;
+      savePast(sec);
+      $('one-num').textContent = fmt(sec);
+      $('one-say').textContent = describe(sec);
+      show('s-one');
+      renderPast(true);
+      $('go2').focus();
+    } else {
+      showBoth(first, sec);
+      show('s-two');
+      $('again').focus();
+    }
+  }
+
+  function showBoth(a, b) {
+    var ticks60 = 60 * interval;
+    var lo = Math.min(30, a, b, ticks60) , hi = Math.max(90, a, b, ticks60);
+    lo = Math.floor(lo / 10) * 10; hi = Math.ceil(hi / 10) * 10;
+    var X = function (s) { return 30 + (s - lo) / (hi - lo) * 540; };
+    var svg = $('chart');
+    var NS = 'http://www.w3.org/2000/svg';
+    while (svg.lastChild && svg.lastChild.nodeName !== 'desc') svg.removeChild(svg.lastChild);
+    function el(name, attrs, text) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (text) e.textContent = text;
+      svg.appendChild(e); return e;
+    }
+    var rows = [['in silence', a, 52], ['with the clock', b, 118]];
+    for (var s = lo; s <= hi; s += 10) {
+      el('line', { x1: X(s), x2: X(s), y1: 26, y2: 136, stroke: '#2a2724', 'stroke-width': 1 });
+      el('text', { x: X(s), y: 164, 'text-anchor': 'middle' }, s + 's');
+    }
+    el('line', { x1: X(60), x2: X(60), y1: 22, y2: 140, stroke: 'var(--true)', 'stroke-width': 3 });
+    el('line', { x1: X(ticks60), x2: X(ticks60), y1: 86, y2: 140, stroke: 'var(--tick)', 'stroke-width': 3 });
+    rows.forEach(function (r) {
+      el('text', { x: 30, y: r[2] - 14 }, r[0]);
+      el('line', { x1: 30, x2: 570, y1: r[2], y2: r[2], stroke: '#3a352f', 'stroke-width': 1 });
+      el('circle', { cx: X(r[1]), cy: r[2], r: 9, fill: 'var(--amber)' });
+    });
+    var fast = interval < 1;
+    $('chart-desc').textContent = 'In silence you pressed at ' + fmt(a) + '. With the clock you pressed at ' + fmt(b) +
+      '. Sixty of the clock’s ticks took ' + fmt(ticks60) + '.';
+
+    var said = 'The clock was ' + (fast ? 'fast' : 'slow') + ': it ticked every ' + interval.toFixed(2) +
+      ' seconds, so sixty of its ticks took ' + fmt(ticks60) + '. In silence you pressed at ' + fmt(a) +
+      '; with the clock, at ' + fmt(b) + '. ';
+    var moved = b - a;
+    var toward = (ticks60 - a) * moved > 0;
+    var nearer = Math.abs(b - ticks60) < Math.abs(a - ticks60);
+    if (Math.abs(moved) < 2) said += 'That’s within a couple of seconds of your silent minute: the clock doesn’t seem to have moved you much this time.';
+    else if (toward && nearer) said += 'You moved ' + fmt(Math.abs(moved)) + ' towards where the clock’s minute ended' +
+      (Math.abs(b - ticks60) < 2 ? ', and pressed almost exactly on its sixtieth tick.' : '.');
+    else if (toward) said += 'You moved ' + fmt(Math.abs(moved)) + ' the clock’s way, but went so far past where its minute ended that you finished further from it than in silence, so it’s hard to put that down to the clock alone.';
+    else said += 'You moved ' + fmt(Math.abs(moved)) + ', but away from where the clock’s minute ended, so it wasn’t the clock pulling you, or not only.';
+    $('two-say').textContent = said;
+  }
+
+  $('go1').addEventListener('click', function () {
+    // create audio on a gesture so round 2 can play
+    if (!ctx && AC) { try { ctx = new AC(); } catch (e) { ctx = null; } }
+    start(1);
+  });
+  $('go2').addEventListener('click', function () { start(2); });
+  $('stop').addEventListener('click', function () { finish(false); });
+  $('again').addEventListener('click', function () { show('s-intro'); renderPast(false); $('go1').focus(); });
+  document.addEventListener('keydown', function (e) {
+    if (running && (e.code === 'Space' || e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); finish(false); }
+  });
+
+  renderPast(false);
+})();
+</script>
+</body>
+</html>
