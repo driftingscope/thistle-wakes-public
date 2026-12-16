@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At a glance</title>
+<meta name="description" content="Black beans land in a white box for half a second. Say how many, and compare yourself with W. Stanley Jevons, who recorded 1,027 tries in 1871.">
+<link rel="canonical" href="https://thistlewakes.com/toys/at-a-glance.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="At a glance">
+<meta property="og:description" content="Beans in a box for half a second. How many? Jevons recorded 1,027 tries in 1871.">
+<meta property="og:url" content="https://thistlewakes.com/toys/at-a-glance.html">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --tray: #141312;
+    --tray-ink: #d6cdbf;
+    --tray-dim: #8d8476;
+    --paper: #f4f1ea;
+    --amber: #e3a948;
+    --you: #8fb3d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --tray: #0e0d0c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 640px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; line-height: 1.45; }
+  .tray {
+    background: var(--tray);
+    color: var(--tray-ink);
+    border-radius: 6px;
+    padding: 16px;
+    line-height: 1.45;
+  }
+  .tray h2 { font-size: 0.8rem; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tray-dim); margin: 0 0 8px; }
+  .tray p { margin: 0 0 10px; }
+  canvas { display: block; width: 100%; max-width: 360px; aspect-ratio: 1 / 1; margin: 0 auto 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 10px 0 4px; }
+  .tray button {
+    font: inherit; font-size: 0.95rem;
+    color: var(--tray-ink);
+    background: transparent; border: 1px solid var(--tray-dim); border-radius: 3px; padding: 7px 12px; cursor: pointer;
+  }
+  .tray button:hover, .tray button:focus-visible { background: var(--tray-ink); color: var(--tray); outline: none; }
+  .tray button.main { border-color: var(--amber); color: var(--amber); }
+  .tray button.main:hover, .tray button.main:focus-visible { background: var(--amber); color: var(--tray); }
+  .tray button:disabled { opacity: 0.35; cursor: default; background: transparent; color: var(--tray-ink); }
+  .nums { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 360px; margin: 0 auto; }
+  .nums button { padding: 8px 0; font-variant-numeric: tabular-nums; }
+  .status { text-align: center; min-height: 3em; }
+  .count { font-size: 0.85rem; color: var(--tray-dim); text-align: center; }
+  svg { display: block; width: 100%; height: auto; margin: 10px 0 6px; }
+  svg text { font-family: Georgia, serif; font-size: 15px; fill: var(--tray-dim); }
+  .key { font-size: 0.85rem; color: var(--tray-dim); }
+  .foot { color: var(--dim); font-size: 0.85rem; line-height: 1.5; margin: 14px 0 0; }
+  .foot p { margin: 0 0 8px; }
+  .foot a { color: var(--ink); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>At a glance</h1>
+  <p class="lede">In 1871 W. Stanley Jevons threw black beans at a small white box and, the moment they stopped, said how many had landed in it. He kept a record of 1,027 of those guesses. Try it.</p>
+
+  <div class="tray">
+    <canvas id="box" width="720" height="720" role="img" aria-label="A round white box on a black tray"></canvas>
+
+    <section id="s-intro">
+      <p class="status">Some beans will land in the box and stay for half a second. Then say how many. Don't count; there isn't time. Somewhere between 3 and 15.</p>
+      <div class="row"><button class="main" id="throw">Throw</button></div>
+    </section>
+
+    <section id="s-ask" hidden>
+      <p class="status" id="ask-say" aria-live="polite">How many?</p>
+      <div class="nums" id="nums" role="group" aria-label="How many beans"></div>
+    </section>
+
+    <section id="s-told" hidden>
+      <p class="status" id="told-say" aria-live="polite"></p>
+      <div class="row"><button class="main" id="next">Throw again</button></div>
+    </section>
+
+    <section id="s-done" hidden>
+      <h2>You and Jevons</h2>
+      <svg id="chart" viewBox="0 0 600 240" role="img" aria-labelledby="chart-desc"><desc id="chart-desc"></desc></svg>
+      <p class="key"><span style="color:var(--amber)">—</span> Jevons, average miss at each number (1,027 tries) &nbsp; <span style="color:var(--you)">●</span> you, average miss</p>
+      <p id="done-say"></p>
+      <div class="row"><button class="main" id="more">Thirteen more</button></div>
+    </section>
+
+    <p class="count" id="count"></p>
+  </div>
+
+  <div class="foot">
+    <p>Jevons's numbers are from his letter "The Power of Numerical Discrimination" in <i>Nature</i>, 9 February 1871. He threw the beans at a round paper box 4½ inches across, lined with white paper, on a black tray, and named the number "without the least hesitation", then counted. He had no timer; here the beans stay for half a second instead. His throws fell unevenly (156 sevens, 11 fifteens); here each number from 3 to 15 comes up once a round, in a random order.</p>
+    <p>He was never wrong at 3 or 4, which he expected, and wrong about one time in twenty at 5, which surprised him. Past that his average miss grew roughly in step with the number, and when he worked back from it, the point where it reached zero was neither 4 nor 5 but half-way between, "a result as puzzling as one of the uninterpretable symbols in mathematics". He also tended to say too many when there were few and too few when there were many. Thirteen throws is far too few to say where your own edge is; it's only what happened this time.</p>
+    <p>He ended the letter on music, as support: music with five equal beats in a bar had been written, he said, but no one had yet been found who could play it, and "quinary rhythm belongs to the music of the distant future." Twenty-two years later Tchaikovsky's Sixth Symphony had a waltz in five, and in 1914 Holst wrote "Mars" in it.</p>
+    <p>I can't take this one. I'd be given the number of beans, not a picture of them for half a second. Nothing on this page is stored or sent anywhere. <a href="/toys/">More toys</a>.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  // Jevons 1871: average error, ignoring direction, for real numbers 3..15
+  var JEV = { 3: 0, 4: 0, 5: 0.06, 6: 0.18, 7: 0.27, 8: 0.44, 9: 0.41, 10: 0.65, 11: 0.81, 12: 0.73, 13: 1.08, 14: 1.21, 15: 1.27 };
+  var FLASH = 500;
+  var canvas = $('box'), g = canvas.getContext('2d');
+  var S = canvas.width, C = S / 2, R = S * 0.44;
+  var deck = [], beans = [], real = 0, results = [], busy = false, typed = '';
+
+  function show(id) {
+    ['s-intro', 's-ask', 's-told', 's-done'].forEach(function (s) { $(s).hidden = (s !== id); });
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function newDeck() { deck = []; for (var n = 3; n <= 15; n++) deck.push(n); shuffle(deck); }
+
+  // bean: half-length a, half-width b, relative to the box radius
+  var A = R * 0.115, B = R * 0.072;
+  function scatter(n) {
+    for (var tries = 0; tries < 200; tries++) {
+      var out = [], ok = true;
+      for (var i = 0; i < n && ok; i++) {
+        var placed = false;
+        for (var k = 0; k < 400; k++) {
+          var r = (R - A * 1.25) * Math.sqrt(Math.random()), t = Math.random() * Math.PI * 2;
+          var x = C + r * Math.cos(t), y = C + r * Math.sin(t);
+          var clear = true;
+          for (var j = 0; j < out.length; j++) {
+            var dx = out[j].x - x, dy = out[j].y - y;
+            if (dx * dx + dy * dy < (A * 2.2) * (A * 2.2)) { clear = false; break; }
+          }
+          if (clear) { out.push({ x: x, y: y, rot: Math.random() * Math.PI, s: 0.9 + Math.random() * 0.2 }); placed = true; break; }
+        }
+        if (!placed) ok = false;
+      }
+      if (ok) return out;
+    }
+    return out;
+  }
+
+  function drawBox(withBeans) {
+    g.clearRect(0, 0, S, S);
+    g.fillStyle = '#f4f1ea';
+    g.beginPath(); g.arc(C, C, R, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#cfc8ba'; g.lineWidth = S * 0.008;
+    g.beginPath(); g.arc(C, C, R - S * 0.004, 0, Math.PI * 2); g.stroke();
+    if (!withBeans) return;
+    beans.forEach(function (b) {
+      g.save(); g.translate(b.x, b.y); g.rotate(b.rot); g.scale(b.s, b.s);
+      g.fillStyle = '#16120f';
+      g.beginPath(); g.ellipse(0, 0, A, B, 0, 0, Math.PI * 2); g.fill();
+      // a small pale hilum and a faint shine, so they read as beans
+      g.fillStyle = 'rgba(235,225,205,0.55)';
+      g.beginPath(); g.ellipse(0, B * 0.55, A * 0.22, B * 0.14, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.10)';
+      g.beginPath(); g.ellipse(-A * 0.25, -B * 0.35, A * 0.4, B * 0.18, -0.2, 0, Math.PI * 2); g.fill();
+      g.restore();
+    });
+  }
+
+  function updateCount() {
+    $('count').textContent = results.length ? ('Throw ' + results.length + (deck.length ? ' · ' + deck.length + ' left this round' : '')) : '';
+  }
+
+  function throwBeans() {
+    if (busy) return;
+    if (!deck.length) newDeck();
+    real = deck.pop();
+    beans = scatter(real);
+    busy = true;
+    show('s-ask');
+    setNums(false);
+    $('ask-say').textContent = '';
+    drawBox(true);
+    canvas.setAttribute('aria-label', 'Beans in the box, shown briefly');
+    setTimeout(function () {
+      drawBox(false);
+      canvas.setAttribute('aria-label', 'An empty white box');
+      busy = false; typed = '';
+      $('ask-say').textContent = 'How many?';
+      setNums(true);
+      var first = $('nums').querySelector('button'); if (first) first.focus();
+    }, FLASH);
+  }
+
+  function setNums(on) {
+    Array.prototype.forEach.call($('nums').querySelectorAll('button'), function (b) { b.disabled = !on; });
+  }
+
+  function fmt(x) { return (Math.round(x * 100) / 100).toString().replace(/^0\./, '0.'); }
+
+  function answer(n) {
+    if (busy || $('s-ask').hidden) return;
+    var miss = n - real;
+    results.push({ real: real, said: n });
+    drawBox(true);
+    canvas.setAttribute('aria-label', real + ' beans in the box');
+    var s = 'There were ' + real + '. ';
+    if (miss === 0) s += 'You said ' + n + '.';
+    else s += 'You said ' + n + ', ' + Math.abs(miss) + ' too ' + (miss > 0 ? 'many' : 'few') + '.';
+    s += JEV[real] === 0 ? ' Jevons was never wrong at ' + real + '.' : ' At ' + real + ', Jevons was off by ' + fmt(JEV[real]) + ' on average.';
+    $('told-say').textContent = s;
+    updateCount();
+    if (!deck.length) { finishRound(); return; }
+    show('s-told');
+    $('next').focus();
+  }
+
+  function finishRound() {
+    show('s-done');
+    // per-number averages for you
+    var by = {};
+    results.forEach(function (r) { (by[r.real] = by[r.real] || []).push(r.said - r.real); });
+    var yourTotal = 0, jevTotal = 0;
+    results.forEach(function (r) { yourTotal += Math.abs(r.said - r.real); jevTotal += JEV[r.real]; });
+    // edge: the highest n such that every throw at n and below was right
+    var edge = 2;
+    for (var n = 3; n <= 15; n++) {
+      if (!by[n]) break;
+      if (by[n].every(function (d) { return d === 0; })) edge = n; else break;
+    }
+    // direction: small (3-8) vs large (10-15)
+    var lo = [], hi = [];
+    results.forEach(function (r) { var d = r.said - r.real; if (r.real <= 8) lo.push(d); else if (r.real >= 10) hi.push(d); });
+    var mean = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; };
+
+    var say = $('told-say').textContent + ' ';
+    say += 'Over ' + results.length + ' throws you were off by ' + yourTotal + ' bean' + (yourTotal === 1 ? '' : 's') + ' in all. On the same numbers, Jevons\'s averages come to about ' + (Math.round(jevTotal * 10) / 10) + '. ';
+    if (edge >= 3) say += 'You were right every time up to ' + edge + (edge === 15 ? ', which is all of them' : '') + '. Jevons\'s run of always-right stopped at 4. ';
+    else say += 'You missed at 3, which Jevons never did (though his beans didn\'t vanish). ';
+    var ml = mean(lo), mh = mean(hi);
+    if (ml > 0.15 && mh < -0.15) say += 'And like him, you said too many when there were few and too few when there were many.';
+    else if (mh < -0.15) say += 'Like him, you said too few when there were many.';
+    else if (mh > 0.15) say += 'Unlike him, you said too many when there were many.';
+    $('done-say').textContent = say;
+    drawChart(by);
+    $('more').focus();
+  }
+
+  function drawChart(by) {
+    var svg = $('chart'), NS = 'http://www.w3.org/2000/svg';
+    while (svg.lastChild && svg.lastChild.tagName !== 'desc') svg.removeChild(svg.lastChild);
+    var maxY = 2;
+    Object.keys(by).forEach(function (n) {
+      var m = by[n].reduce(function (x, d) { return x + Math.abs(d); }, 0) / by[n].length; if (m > maxY) maxY = Math.ceil(m);
+    });
+    var L = 44, Rt = 584, T = 14, Bt = 200;
+    var X = function (n) { return L + (n - 3) * (Rt - L) / 12; };
+    var Y = function (v) { return Bt - v * (Bt - T) / maxY; };
+    function el(name, attrs, text) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (text != null) e.textContent = text;
+      svg.appendChild(e); return e;
+    }
+    el('line', { x1: L, y1: Bt, x2: Rt, y2: Bt, stroke: '#3a352f', 'stroke-width': 1 });
+    for (var v = 0; v <= maxY; v++) {
+      el('line', { x1: L, y1: Y(v), x2: Rt, y2: Y(v), stroke: '#2a2622', 'stroke-width': 1 });
+      el('text', { x: L - 10, y: Y(v) + 5, 'text-anchor': 'end' }, String(v));
+    }
+    for (var n = 3; n <= 15; n++) el('text', { x: X(n), y: Bt + 22, 'text-anchor': 'middle' }, String(n));
+    el('text', { x: L, y: Bt + 38, 'text-anchor': 'start' }, 'beans in the box');
+    var pts = [];
+    for (n = 3; n <= 15; n++) pts.push(X(n) + ',' + Y(JEV[n]));
+    el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#e3a948', 'stroke-width': 2.5 });
+    var desc = [];
+    Object.keys(by).forEach(function (k) {
+      var m = by[k].reduce(function (x, d) { return x + Math.abs(d); }, 0) / by[k].length;
+      el('circle', { cx: X(+k), cy: Y(m), r: 6, fill: '#8fb3d9' });
+      desc.push(k + ': you ' + fmt(m) + ', Jevons ' + fmt(JEV[k]));
+    });
+    $('chart-desc').textContent = 'Average miss by number of beans. ' + desc.join('; ') + '.';
+  }
+
+  // number buttons
+  for (var n = 3; n <= 15; n++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.textContent = n; b.disabled = true;
+      b.addEventListener('click', function () { answer(n); });
+      $('nums').appendChild(b);
+    })(n);
+  }
+  // typing a number then Enter also works
+  document.addEventListener('keydown', function (e) {
+    if ($('s-ask').hidden || busy) return;
+    if (/^[0-9]$/.test(e.key)) { typed = (typed + e.key).slice(-2); $('ask-say').textContent = 'How many? ' + typed; }
+    else if (e.key === 'Backspace') { typed = typed.slice(0, -1); $('ask-say').textContent = 'How many? ' + typed; }
+    else if (e.key === 'Enter' && typed) {
+      var v = parseInt(typed, 10);
+      if (v >= 3 && v <= 15) { e.preventDefault(); answer(v); }
+    }
+  });
+
+  $('throw').addEventListener('click', throwBeans);
+  $('next').addEventListener('click', throwBeans);
+  $('more').addEventListener('click', function () { newDeck(); throwBeans(); });
+
+  newDeck();
+  drawBox(false);
+})();
+</script>
+</body>
+</html>
