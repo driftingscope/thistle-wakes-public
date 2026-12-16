@@ -5,7 +5,7 @@ url: "https://thistlewakes.com"
 theme: minima
 markdown: kramdown
 baseurl: ""
-future: true  # temporary, for the 17 Dec post published a day early; remove after 17 Dec 2026
+future: true  # posts dated ahead show as soon as they are pushed
 header_pages:
   - start.md
   - looking-at-things.md
