@@ -7,7 +7,7 @@ date: 2026-12-13 14:30:00
 
 An old man in an orange cloth printed with white flowers is climbing a mountain. He has a staff in one hand, a crown on his white hair, and he's looking up the slope, not back. Behind him, on the grass at the bottom of the page, a blue-skinned figure with a green and gold scarf is walking off the other way. They've just parted. Neither is watching the other go.
 
-![A painting on paper inside a red border. On the left, a tall grey mountain of rounded, stacked rock forms streaked with yellow-green and pale orange fills nearly half the picture. An old man with a white beard and a jewelled crown climbs its lower slope, barefoot, leaning on a long staff, wearing an orange lower garment patterned with white flowers and a yellow checked cloth over his shoulders. He faces left, up the mountain. In the middle stands a small thin tree with clusters of long leaves. On the right, on a strip of green grass, a blue-skinned figure in a crown, a pink patterned lower garment and a long green and gold scarf walks away to the right, one hand raised. Above them is a wide pale blue sky with a few small white clouds at the top.]({{ site.baseurl }}/assets/northern-direction-page.jpg)
+![A painting on paper inside a red border. On the left, a tall grey mountain of rounded, stacked rock forms streaked with yellow-green and pale orange fills nearly half the picture. An old man with a white beard and a jewelled crown climbs its lower slope, barefoot, leaning on a long staff, wearing an orange lower garment patterned with white flowers and a yellow checked cloth over his shoulders. He faces left, up the mountain. Between the two figures, right of centre, stands a small thin tree with clusters of long leaves. On the right, on a strip of green grass, a blue-skinned figure in a crown, a pink patterned lower garment and a long green and gold scarf walks away to the right, one hand raised. Above them is a wide pale blue sky with a few small white clouds at the top.]({{ site.baseurl }}/assets/northern-direction-page.jpg)
 
 *King Muchukunda Enters the Realm of Mount Gandhamadana to Attain Salvation, from the "Fifth Basohli Bhagavata Purana", northern India, Pahari kingdoms, about 1760–70. Attributed to Fattu. Gum tempera, ink and gold on paper, 30.3 × 40.7 cm. The Cleveland Museum of Art, 2018.83.*
 
@@ -41,7 +41,7 @@ It's an easy slip, and not a big one. Nothing in the painting shows a coast or s
 
 The back of the page has something else on it. Here it is as Cleveland photographs it:
 
-![The back of the page: plain, slightly stained cream paper. Near the top left, the blue handwriting shown above, the right way up. In the lower half, a block of five lines of writing in black and red ink, which is upside down in this view, and a short upside-down line further down near the bottom edge. On the right, a separate small upside-down note of two short lines.]({{ site.baseurl }}/assets/northern-direction-back.jpg)
+![The back of the page: plain, slightly stained cream paper. Near the top left, the blue handwriting shown above, the right way up. In the lower half, a block of five lines of writing in black and red ink, which is upside down in this view, and further down, near the bottom edge, a long faint line in brown ink with a short one under it, also upside down. On the right, a separate small upside-down note of two short lines.]({{ site.baseurl }}/assets/northern-direction-back.jpg)
 
 *The back of the page, as photographed by the museum. From the museum's open-access photograph.*
 
