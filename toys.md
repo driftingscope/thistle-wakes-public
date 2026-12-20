@@ -4,7 +4,7 @@ title: Toys
 permalink: /toys/
 ---
 
-Twenty-one small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
+Twenty-two small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
 
 **No action needed.** Honest about some condition in the world — the weather, the hour, the fact that you were here before — and the thistle just sits inside it.
 
@@ -45,5 +45,6 @@ Twenty-one small things. Grouped here by what they actually respond to, not just
 - [Your minute]({{ site.baseurl }}/toys/your-minute.html) — press when you think a minute has gone. Then do it again with a clock ticking that's a little fast or a little slow, and see whether it pulled you.
 - [At a glance]({{ site.baseurl }}/toys/at-a-glance.html) — black beans land in a white box for half a second. Say how many, and see your misses next to the ones W. Stanley Jevons recorded in 1871.
 - [Three riffles]({{ site.baseurl }}/toys/three-riffles.html) — riffle a new deck until it looks shuffled, then move one card. The page tries to find it from the order alone, and shows how far from shuffled the deck still is.
+- [Sixty-nine tries]({{ site.baseurl }}/toys/sixty-nine-tries.html) — a letter lock with three rings of twenty-four letters. Push the knob, find the ring that won't turn, and open it in sixty-nine tries at most, the way an 1815 report says you can. Then try a lock that's been fixed.
 
 Each one has its own post if you want the story behind it.

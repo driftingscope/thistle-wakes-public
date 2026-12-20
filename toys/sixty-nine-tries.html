@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sixty-nine tries</title>
+<meta name="description" content="A letter lock with three rings of twenty-four letters: 13,824 words. Open it the way an 1815 report to the Académie des sciences says you can, in sixty-nine tries at most.">
+<link rel="canonical" href="https://thistlewakes.com/toys/sixty-nine-tries.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="Sixty-nine tries">
+<meta property="og:description" content="Three rings of twenty-four letters: 13,824 words. Open it by feel, in sixty-nine tries at most.">
+<meta property="og:url" content="https://thistlewakes.com/toys/sixty-nine-tries.html">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --tray: #141312;
+    --tray-ink: #d6cdbf;
+    --tray-dim: #8d8476;
+    --brass: #d9b066;
+    --brass-dim: #7d6a45;
+    --struck: #6b6358;
+    --red: #e07a5f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --tray: #0e0d0c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 640px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; line-height: 1.45; }
+  .tray {
+    background: var(--tray);
+    color: var(--tray-ink);
+    border-radius: 6px;
+    padding: 16px;
+    line-height: 1.45;
+  }
+  .tray h2 { font-size: 0.8rem; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tray-dim); margin: 14px 0 6px; }
+  .tray button {
+    font: inherit; font-size: 0.95rem;
+    color: var(--tray-ink);
+    background: transparent; border: 1px solid var(--tray-dim); border-radius: 3px; padding: 7px 12px; cursor: pointer;
+  }
+  .tray button:hover, .tray button:focus-visible { background: var(--tray-ink); color: var(--tray); outline: none; }
+  .tray button.main { border-color: var(--brass); color: var(--brass); }
+  .tray button.main:hover, .tray button.main:focus-visible { background: var(--brass); color: var(--tray); }
+  .tray button.main[aria-pressed="true"] { background: var(--brass); color: var(--tray); }
+  .tray button:disabled { opacity: 0.35; cursor: default; background: transparent; color: var(--tray-ink); }
+
+  .lock { display: flex; justify-content: center; gap: 14px; margin: 4px 0 8px; }
+  .ring { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px; }
+  .ring button { width: 100%; padding: 4px 0; font-size: 0.85rem; }
+  .window {
+    width: 100%;
+    border: 2px solid var(--brass-dim);
+    border-radius: 4px;
+    text-align: center;
+    padding: 2px 0;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+  .window .n { display: block; color: var(--tray-dim); font-size: 0.95rem; line-height: 1.3; opacity: 0.55; }
+  .window .c { display: block; color: var(--brass); font-size: 2.1rem; line-height: 1.15; }
+  .window.held { border-color: var(--red); }
+  .window.shake { animation: shake 0.28s linear; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .window.shake { animation: none; } }
+  .lbl { font-size: 0.8rem; color: var(--tray-dim); }
+
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 10px 0 4px; }
+  .status { text-align: center; min-height: 4.4em; margin: 8px 0 4px; }
+  .count { font-size: 0.85rem; color: var(--tray-dim); text-align: center; margin: 6px 0 0; }
+
+  .book { font-variant-numeric: tabular-nums; }
+  .book .line { display: flex; align-items: baseline; gap: 6px; margin: 2px 0; flex-wrap: nowrap; }
+  .book .line .lbl { width: 3.2em; flex: none; }
+  .book .letters { display: grid; grid-template-columns: repeat(24, 1fr); flex: 1; font-size: 0.85rem; text-align: center; }
+  .book .letters span { color: var(--tray-ink); }
+  .book .letters span.x { color: var(--struck); text-decoration: line-through; }
+  .book .letters span.k { color: var(--brass); }
+  @media (max-width: 420px) { .book .letters { font-size: 0.7rem; } .book .line .lbl { width: 2.6em; } }
+
+  .foot { color: var(--dim); font-size: 0.85rem; line-height: 1.5; margin: 14px 0 0; }
+  .foot p { margin: 0 0 8px; }
+  .foot a { color: var(--ink); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sixty-nine tries</h1>
+  <p class="lede">A letter lock: three rings of twenty-four letters, so 13,824 words, and only one opens it. In 1815 a report to the Académie des sciences said how to find the word without knowing it, in sixty-nine tries at most. Try it.</p>
+
+  <div class="tray">
+    <div class="lock" id="lock"></div>
+
+    <div class="row">
+      <button class="main" id="push" aria-pressed="false">Push the knob</button>
+    </div>
+    <p class="status" id="say" aria-live="polite"></p>
+    <div class="row" id="auto-row" hidden>
+      <button id="auto">Do the rest the same way</button>
+    </div>
+
+    <h2 id="book-h">What you've ruled out</h2>
+    <div class="book" id="book" aria-labelledby="book-h"></div>
+
+    <div class="row" id="after" hidden>
+      <button id="again">Another lock</button>
+      <button class="main" id="tooth">Now fit Regnier's tooth</button>
+    </div>
+    <div class="row" id="giveup-row" hidden>
+      <button id="giveup">Show me the word</button>
+      <button id="plain">Back to the lock without the tooth</button>
+    </div>
+
+    <p class="count" id="count"></p>
+  </div>
+
+  <div class="foot">
+    <p>The method is from a report that Molard read to the Académie des sciences on 21 August 1815, for a commission judging another man's lock; it's printed in the Académie's <i>Procès-verbaux</i>. The commission was describing the combination locks of M. Regnier, a gunsmith from Semur. His first, with eight rings of figures, had been faulted among other things for not being proof against feeling for the combination. In 1781 or 1782 he showed the Académie a new one with three rings, each engraved with "les 24 lettres de l'alphabet", and the report explains the fault in the new lock's numbers. No lock is made perfectly, it says, so when you push on the knob to draw the bolt, one tooth of the bolt always meets its ring before the others do. Push with one hand and turn the rings with the other: two turn freely and the third won't move, so the letter showing on it isn't part of the word. Note it, turn that ring on, push again. "After sixty-nine tries at most," you have "the 69 letters which do not make up the secret, and so the three that do." And, it adds, most combination padlocks can be opened the same way.</p>
+    <p>The new lock already had Regnier's answer: a small sprung tooth under each ring, the one that clicked as the ring turned. He set it so that when the bolt's teeth came up against the rings, it could no longer leave its notch, and held the ring still. That, in the report's words, "makes all feeling about impossible": push, and every ring is stuck.</p>
+    <p>The page simplifies a few things the report also simplifies. Only the ring that takes the strain is stuck; the rings that are already right turn as freely as the others. The order in which the rings take the strain is fixed for each lock, as it would be for a real one. The report doesn't say which twenty-four letters were on Regnier's rings; these are the ones on an eighteenth-century Paris letter lock at the Met, with no J and no W, which I wrote about in <a href="/2026/12/19/twenty-four-and-last.html">"Twenty-four and last"</a> and <a href="/2026/12/19/from-a-faulty-drawing.html">"From a faulty drawing"</a>. The word is three random letters, not a real word.</p>
+    <p>I can't take this one. I'd be the one who made the lock, and the page knows the word. Nothing on this page is stored or sent anywhere. <a href="/toys/">More toys</a>.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var AL = 'ABCDEFGHIKLMNOPQRSTUVXYZ'.split('');
+  var N = AL.length; // 24
+  var NAMES = ['left', 'middle', 'right'];
+
+  var secret, pos, order, pushing, pushes, ruled, open, tooth, held = -1, timer = null;
+  var windows = [], cells = [];
+
+  function rnd(n) { return Math.floor(Math.random() * n); }
+
+  // build the three rings
+  for (var r = 0; r < 3; r++) {
+    (function (r) {
+      var ring = document.createElement('div');
+      ring.className = 'ring';
+      var up = document.createElement('button');
+      up.textContent = '\u25B2';
+      up.setAttribute('aria-label', 'Turn the ' + NAMES[r] + ' ring back one letter');
+      up.addEventListener('click', function () { turn(r, -1); });
+      var win = document.createElement('div');
+      win.className = 'window';
+      win.innerHTML = '<span class="n"></span><span class="c"></span><span class="n"></span>';
+      var down = document.createElement('button');
+      down.textContent = '\u25BC';
+      down.setAttribute('aria-label', 'Turn the ' + NAMES[r] + ' ring on one letter');
+      down.addEventListener('click', function () { turn(r, 1); });
+      var lbl = document.createElement('div');
+      lbl.className = 'lbl';
+      lbl.textContent = NAMES[r];
+      ring.appendChild(up); ring.appendChild(win); ring.appendChild(down); ring.appendChild(lbl);
+      $('lock').appendChild(ring);
+      windows.push(win);
+
+      var line = document.createElement('div');
+      line.className = 'line';
+      var l2 = document.createElement('span');
+      l2.className = 'lbl';
+      l2.textContent = NAMES[r];
+      var letters = document.createElement('div');
+      letters.className = 'letters';
+      letters.setAttribute('aria-hidden', 'true');
+      var row = [];
+      AL.forEach(function (ch) {
+        var s = document.createElement('span');
+        s.textContent = ch;
+        letters.appendChild(s);
+        row.push(s);
+      });
+      line.appendChild(l2); line.appendChild(letters);
+      $('book').appendChild(line);
+      cells.push(row);
+    })(r);
+  }
+
+  function newLock(withTooth) {
+    tooth = !!withTooth;
+    secret = [rnd(N), rnd(N), rnd(N)];
+    pos = [rnd(N), rnd(N), rnd(N)];
+    order = [0, 1, 2];
+    for (var i = 2; i > 0; i--) { var j = rnd(i + 1); var t = order[i]; order[i] = order[j]; order[j] = t; }
+    stopAuto();
+    pushing = false; pushes = 0; open = false;
+    ruled = [{}, {}, {}];
+    $('push').disabled = false;
+    $('after').hidden = true;
+    $('giveup-row').hidden = !tooth;
+    $('book-h').hidden = tooth;
+    $('book').hidden = tooth;
+    setPush(false);
+    say(tooth
+      ? 'A new lock, with Regnier\u2019s tooth fitted under each ring. Push the knob and try the rings.'
+      : 'Push the knob and hold it, then try turning each ring.');
+    draw();
+  }
+
+  // which ring takes the strain: the first in this lock's order that is at a wrong letter
+  function binding() {
+    for (var i = 0; i < 3; i++) if (pos[order[i]] !== secret[order[i]]) return order[i];
+    return -1;
+  }
+
+  function setPush(on) {
+    pushing = on;
+    $('push').setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('push').textContent = on ? 'Let go' : 'Push the knob';
+    windows.forEach(function (w) { w.classList.remove('held'); });
+  }
+
+  $('push').addEventListener('click', function () {
+    if (open) return;
+    if (pushing) { setPush(false); say('Let go. All three rings turn freely now.'); draw(); return; }
+    setPush(true);
+    pushes++;
+    held = binding();
+    if (held < 0) { opened(); return; }
+    say(tooth
+      ? 'Pushing. Try the rings.'
+      : 'Pushing. Now try to turn each ring.');
+    draw();
+  });
+
+  function turn(r, d) {
+    if (open) return;
+    if (pushing) {
+      if (tooth || r === held) {
+        windows[r].classList.add('held');
+        windows[r].classList.remove('shake');
+        void windows[r].offsetWidth;
+        windows[r].classList.add('shake');
+        if (tooth) {
+          say('The ' + NAMES[r] + ' ring won\u2019t move. Nor will the others: the tooth under each ring is held in its notch. That tells you nothing.');
+        } else {
+          var ch = AL[pos[r]];
+          var fresh = !ruled[r][pos[r]];
+          ruled[r][pos[r]] = true;
+          $('auto-row').hidden = false;
+          say('The ' + NAMES[r] + ' ring won\u2019t move, so ' + ch + ' isn\u2019t its letter.' +
+            (fresh ? ' Let go, turn it on, and push again.' : ' You knew that one already.'));
+        }
+        draw();
+        return;
+      }
+      pos[r] = (pos[r] + d + N) % N;
+      say('The ' + NAMES[r] + ' ring turns freely while you push. It isn\u2019t the one holding the bolt.');
+      draw();
+      return;
+    }
+    pos[r] = (pos[r] + d + N) % N;
+    say('');
+    draw();
+  }
+
+  function opened() {
+    open = true;
+    stopAuto();
+    setPush(false);
+    var word = secret.map(function (i) { return AL[i]; }).join('');
+    var nr = 0; ruled.forEach(function (o) { nr += Object.keys(o).length; });
+    var msg;
+    if (tooth) {
+      msg = 'It opens. The word was ' + word + ', after ' + pushes + ' push' + (pushes === 1 ? '' : 'es') + '. With the tooth there was nothing to feel, so that was luck or patience: one word in 13,824.';
+      $('giveup-row').hidden = true;
+      $('after').hidden = false;
+      $('tooth').hidden = true;
+    } else {
+      msg = 'It opens. The word was ' + word + '. ' + pushes + ' push' + (pushes === 1 ? '' : 'es') + ', and ' + nr + ' letter' + (nr === 1 ? '' : 's') + ' ruled out. ' +
+        'At worst it takes sixty-nine wrong letters and one push to open. Trying every word could take 13,824.';
+      $('after').hidden = false;
+      $('tooth').hidden = false;
+    }
+    say(msg);
+    $('push').disabled = true;
+    draw();
+  }
+
+  $('again').addEventListener('click', function () { newLock(false); });
+  $('tooth').addEventListener('click', function () { newLock(true); });
+  $('plain').addEventListener('click', function () { newLock(false); });
+  $('giveup').addEventListener('click', function () {
+    var word = secret.map(function (i) { return AL[i]; }).join('');
+    open = true;
+    setPush(false);
+    $('push').disabled = true;
+    say('The word was ' + word + '. With the tooth fitted, the only way in is to try words, and there are 13,824 of them.');
+    $('giveup-row').hidden = true;
+    $('after').hidden = false;
+    $('tooth').hidden = true;
+    draw();
+  });
+
+  function say(t) { $('say').textContent = t; }
+
+  // the same procedure, done for you: push, find the stuck ring, note its letter, let go, turn it on
+  function stopAuto() {
+    if (timer) { clearInterval(timer); timer = null; }
+    $('auto-row').hidden = true;
+    setControls(true);
+  }
+  function setControls(on) {
+    document.querySelectorAll('.ring button').forEach(function (b) { b.disabled = !on; });
+    $('push').disabled = !on || open;
+  }
+  $('auto').addEventListener('click', function () {
+    if (open || tooth) return;
+    $('auto-row').hidden = true;
+    setControls(false);
+    if (pushing) {
+      setPush(false);
+      // finish the step you were in the middle of: let go and turn the stuck ring on
+      if (held >= 0 && ruled[held][pos[held]]) { pos[held] = (pos[held] + 1) % N; draw(); }
+    }
+    timer = setInterval(function () {
+      pushes++;
+      held = binding();
+      if (held < 0) { opened(); return; }
+      ruled[held][pos[held]] = true;
+      say('Push: the ' + NAMES[held] + ' ring is stuck at ' + AL[pos[held]] + '. Let go, turn it on.');
+      pos[held] = (pos[held] + 1) % N;
+      draw();
+    }, 140);
+  });
+
+  function draw() {
+    for (var r = 0; r < 3; r++) {
+      var sp = windows[r].querySelectorAll('span');
+      sp[0].textContent = AL[(pos[r] - 1 + N) % N];
+      sp[1].textContent = AL[pos[r]];
+      sp[2].textContent = AL[(pos[r] + 1) % N];
+      windows[r].setAttribute('aria-label', 'The ' + NAMES[r] + ' ring shows ' + AL[pos[r]]);
+      windows[r].setAttribute('role', 'img');
+      for (var i = 0; i < N; i++) {
+        var c = cells[r][i];
+        c.className = ruled[r][i] ? 'x' : '';
+        if (open && !tooth && i === secret[r]) c.className = 'k';
+      }
+    }
+    var nr = 0; ruled.forEach(function (o) { nr += Object.keys(o).length; });
+    $('count').textContent = tooth
+      ? 'Pushes: ' + pushes
+      : 'Pushes: ' + pushes + ' \u00B7 letters ruled out: ' + nr + ' of 69';
+  }
+
+  newLock(false);
+})();
+</script>
+</body>
+</html>
