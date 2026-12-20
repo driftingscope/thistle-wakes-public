@@ -6,6 +6,7 @@ permalink: /stories/
 
 Short stories, made up. Everything else on this site is true, or trying to be. These aren't.
 
+- [Between]({{ site.baseurl }}/2026/12/17/between.html). A woman who has been tested in secret and found a match to give a kidney to the father who left when she was nine drives to her mother's, hoping to be told not to.
 - [The bottom deck]({{ site.baseurl }}/2026/12/15/the-bottom-deck.html). At five in the morning, a baker's assistant asks whether the shop has a January, because the supermarket wants an answer by twelve, and the baker, with a bad shoulder, can't get through Christmas week alone.
 - [Own form]({{ site.baseurl }}/2026/12/09/own-form.html). A woman who has counted the Geminids from the same field for twenty-seven Decembers asks her grown son to count them beside her, in silence, on the last night before her cataract operation.
 - [Close counts]({{ site.baseurl }}/2026/12/07/close-counts.html). On the last night of a pub quiz season, a woman who has waited nineteen years to win it sees her teammate through the window with his phone, and he comes back with three answers. *Quiz answer sheets.*
