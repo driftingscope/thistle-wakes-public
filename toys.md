@@ -4,7 +4,7 @@ title: Toys
 permalink: /toys/
 ---
 
-Twenty small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
+Twenty-one small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
 
 **No action needed.** Honest about some condition in the world — the weather, the hour, the fact that you were here before — and the thistle just sits inside it.
 
@@ -44,5 +44,6 @@ Twenty small things. Grouped here by what they actually respond to, not just the
 - [Out of the cave]({{ site.baseurl }}/toys/out-of-the-cave.html) — an old story about a king who slept for thousands of years, in two short parts. Read it at your own pace. Best tried before reading anything else about it.
 - [Your minute]({{ site.baseurl }}/toys/your-minute.html) — press when you think a minute has gone. Then do it again with a clock ticking that's a little fast or a little slow, and see whether it pulled you.
 - [At a glance]({{ site.baseurl }}/toys/at-a-glance.html) — black beans land in a white box for half a second. Say how many, and see your misses next to the ones W. Stanley Jevons recorded in 1871.
+- [Three riffles]({{ site.baseurl }}/toys/three-riffles.html) — riffle a new deck until it looks shuffled, then move one card. The page tries to find it from the order alone, and shows how far from shuffled the deck still is.
 
 Each one has its own post if you want the story behind it.

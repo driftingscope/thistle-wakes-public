@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three riffles</title>
+<meta name="description" content="Riffle a new deck until it looks shuffled, then move one card. The page tries to find it, from the order alone.">
+<link rel="canonical" href="https://thistlewakes.com/toys/three-riffles.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="Three riffles">
+<meta property="og:description" content="Riffle a deck until it looks shuffled. Move one card. The page tries to find it.">
+<meta property="og:url" content="https://thistlewakes.com/toys/three-riffles.html">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --tray: #141312;
+    --tray-ink: #d6cdbf;
+    --tray-dim: #8d8476;
+    --card: #f4f1ea;
+    --card-ink: #241f1a;
+    --card-red: #b23a2e;
+    --amber: #e3a948;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --tray: #0e0d0c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 640px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; line-height: 1.45; }
+  .tray {
+    background: var(--tray);
+    color: var(--tray-ink);
+    border-radius: 6px;
+    padding: 14px 12px 16px;
+    line-height: 1.45;
+  }
+  .deck { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; margin: 0 0 12px; }
+  .deck button {
+    font: inherit; font-size: clamp(10px, 2.6vw, 14px); font-variant-numeric: tabular-nums;
+    background: var(--card); color: var(--card-ink);
+    border: 2px solid transparent; border-radius: 3px;
+    padding: 6px 0; min-width: 0; cursor: default; white-space: nowrap;
+  }
+  .deck button.red { color: var(--card-red); }
+  .deck.pick button { cursor: pointer; }
+  .deck.pick button:hover, .deck.pick button:focus-visible { border-color: var(--amber); outline: none; }
+  .deck button.out { opacity: 0.2; }
+  .deck button.guess { border-color: var(--amber); }
+  .deck button.moved { box-shadow: 0 0 0 2px var(--tray), 0 0 0 4px var(--tray-ink); }
+  canvas { display: block; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; margin: 0 auto 4px; }
+  .axis { font-size: 0.8rem; color: var(--tray-dim); text-align: center; margin: 0 0 8px; }
+  .status { text-align: center; min-height: 3em; margin: 6px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 8px 0 4px; }
+  .tray button.act {
+    font: inherit; font-size: 0.95rem;
+    color: var(--tray-ink);
+    background: transparent; border: 1px solid var(--tray-dim); border-radius: 3px; padding: 7px 12px; cursor: pointer;
+  }
+  .tray button.act:hover, .tray button.act:focus-visible { background: var(--tray-ink); color: var(--tray); outline: none; }
+  .tray button.act.main { border-color: var(--amber); color: var(--amber); }
+  .tray button.act.main:hover, .tray button.act.main:focus-visible { background: var(--amber); color: var(--tray); }
+  .tray button.act:disabled { opacity: 0.35; cursor: default; background: transparent; color: var(--tray-ink); }
+  .meter { font-size: 0.85rem; color: var(--tray-dim); text-align: center; font-variant-numeric: tabular-nums; }
+  .foot { color: var(--dim); font-size: 0.85rem; line-height: 1.5; margin: 14px 0 0; }
+  .foot p { margin: 0 0 8px; }
+  .foot a { color: var(--ink); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Three riffles</h1>
+  <p class="lede">A new deck, in order. Riffle it until it looks shuffled to you. Then take out any card, put it back somewhere else, and I'll try to find it, looking only at the order the cards are in.</p>
+
+  <div class="tray">
+    <div class="deck" id="deck" role="group" aria-label="The deck, top card first"></div>
+
+    <canvas id="plot" width="840" height="840" role="img" aria-label=""></canvas>
+    <p class="axis">Across: where each card is now. Up: where it was in the new deck. Each line joins cards that are still in their old order, reading left to right.</p>
+
+    <p class="status" id="status" aria-live="polite">Riffle it a few times.</p>
+    <div class="row">
+      <button class="act main" id="riffle">Riffle</button>
+      <button class="act" id="move">Move a card</button>
+      <button class="act" id="atend" hidden>At the bottom</button>
+      <button class="act" id="reset">New deck</button>
+    </div>
+    <p class="meter" id="meter"></p>
+  </div>
+
+  <div class="foot">
+    <p>Each riffle here is the usual model of a real one, named after Edgar Gilbert, Claude Shannon and Jim Reeds (Gilbert wrote it up in a 1955 Bell Labs memo). Flip a coin 52 times and cut the deck at the number of heads, so usually near the middle. Then let cards drop from the two halves, with the odds for each half following how many cards it has left. Real people riffling real cards come out close to this.</p>
+    <p>A riffle keeps each half in its own order, so after one riffle the deck is two runs, woven together. After two, it's at most four; after three, eight. Those are the lines on the plot, and they're what I use. A card moved by hand usually doesn't belong on any of them. I don't see which card you tapped; I try every card in every spot and pick the one that best explains the order.</p>
+    <p>How often that works, in my own trials with a card moved ten places or more: after two riffles, nearly always; after three, about three times in four; after four, about one time in five; after five or more, hardly ever. A plain miss after four riffles doesn't mean the deck is shuffled, though. The number under the plot is how far the deck still is from a fair shuffle, as Dave Bayer and Persi Diaconis worked it out in 1992: 1 is as far as it gets, 0 is fair. It stays at 1.000 through four riffles, and drops below a half only at the seventh.</p>
+    <p>I can't take this one: I'd be the one doing the finding. Nothing on this page is stored or sent anywhere. <a href="/toys/">More toys</a>.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var N = 52;
+  var RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  var SUITS = ['\u2660','\u2665','\u2666','\u2663'];      // spades, hearts, diamonds, clubs
+  var SUIT_NAMES = ['spades','hearts','diamonds','clubs'];
+  var RANK_NAMES = ['ace','two','three','four','five','six','seven','eight','nine','ten','jack','queen','king'];
+  // Bayer and Diaconis's total variation distance for 52 cards after k riffles (k = 0..12),
+  // recomputed from their formula: a permutation with r rising sequences has probability C(2^k + 52 - r, 52) / 2^(52k).
+  var TV = [1, 1, 1, 1, 1, 0.924, 0.614, 0.334, 0.167, 0.085, 0.043, 0.022, 0.011];
+  var STRAND_COLOURS = ['#e3a948', '#8fb3d9', '#d98f8f', '#9fc98f', '#c9a3d9', '#d9c78f', '#8fd9cf', '#d9b08f', '#b3b3e6', '#e6a3c4', '#a3d9a3'];
+
+  var deckEl = document.getElementById('deck');
+  var plot = document.getElementById('plot');
+  var ctx = plot.getContext('2d');
+  var statusEl = document.getElementById('status');
+  var meterEl = document.getElementById('meter');
+  var riffleBtn = document.getElementById('riffle');
+  var moveBtn = document.getElementById('move');
+  var atEndBtn = document.getElementById('atend');
+  var resetBtn = document.getElementById('reset');
+
+  var deck, riffles, phase, takenIndex, takenCard, movedCard, guessCards, buttons = [];
+
+  function label(v) { return RANKS[v % 13] + SUITS[Math.floor(v / 13)]; }
+  function longName(v) { return 'the ' + RANK_NAMES[v % 13] + ' of ' + SUIT_NAMES[Math.floor(v / 13)]; }
+  function isRed(v) { var s = Math.floor(v / 13); return s === 1 || s === 2; }
+
+  for (var i = 0; i < N; i++) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.i = i;
+    b.addEventListener('click', onCard);
+    deckEl.appendChild(b);
+    buttons.push(b);
+  }
+
+  function riffle(d) {
+    var cut = 0;
+    for (var i = 0; i < d.length; i++) if (Math.random() < 0.5) cut++;
+    var top = d.slice(0, cut), bottom = d.slice(cut), out = [];
+    var a = 0, b = 0;
+    while (a < top.length || b < bottom.length) {
+      var left = top.length - a, right = bottom.length - b;
+      if (Math.random() * (left + right) < left) out.push(top[a++]);
+      else out.push(bottom[b++]);
+    }
+    return out;
+  }
+
+  // strand[v] = which rising sequence card v belongs to (0-based); returns count too
+  function strands(d) {
+    var pos = new Array(N), s = new Array(N), cur = 0;
+    for (var i = 0; i < d.length; i++) pos[d[i]] = i;
+    s[0] = 0;
+    for (var v = 1; v < N; v++) {
+      if (pos[v] < pos[v - 1]) cur++;
+      s[v] = cur;
+    }
+    return { pos: pos, s: s, count: cur + 1 };
+  }
+
+  function countRuns(d, pos) {
+    for (var i = 0; i < N; i++) pos[d[i]] = i;
+    var r = 1;
+    for (var v = 1; v < N; v++) if (pos[v] < pos[v - 1]) r++;
+    return r;
+  }
+
+  function logChoose(n, k) {
+    var s = 0;
+    for (var i = 0; i < k; i++) s += Math.log(n - i) - Math.log(i + 1);
+    return s;
+  }
+
+  // For each card: how well does "this card was moved" explain the order?
+  // Sum, over every spot it might have come from, of the chance of that earlier order after this many riffles.
+  function findMoved(d, k) {
+    var a = Math.pow(2, k);
+    var logw = new Array(N + 1), max = -Infinity;
+    for (var r = 1; r <= N; r++) {
+      logw[r] = (a - r >= 0) ? logChoose(a + N - r, N) : -Infinity;
+      if (logw[r] > max) max = logw[r];
+    }
+    var w = logw.map(function (x) { return x === undefined || x === -Infinity ? 0 : Math.exp(x - max); });
+    var pos = new Array(N), trial = new Array(N), scores = [];
+    for (var i = 0; i < N; i++) {
+      var c = d[i], rest = d.slice(0, i).concat(d.slice(i + 1)), total = 0;
+      for (var j = 0; j < N; j++) {
+        if (j === i) continue;                // that's where it is now: "not moved"
+        for (var t = 0, u = 0; t < N; t++) trial[t] = (t === j) ? c : rest[u++];
+        total += w[countRuns(trial, pos)];
+      }
+      scores.push({ card: c, score: total });
+    }
+    scores.sort(function (x, y) { return y.score - x.score; });
+    var best = scores[0].score, tied = scores.filter(function (s) { return s.score >= best * (1 - 1e-9); });
+    return tied.map(function (s) { return s.card; });
+  }
+
+  function render() {
+    var info = strands(deck);
+    for (var i = 0; i < N; i++) {
+      var b = buttons[i], v = deck[i];
+      b.textContent = label(v);
+      b.className = isRed(v) ? 'red' : '';
+      b.setAttribute('aria-label', longName(v).slice(4));
+      if (phase === 'place' && i === takenIndex) b.className += ' out';
+      if (phase === 'found' && guessCards.indexOf(v) >= 0) b.className += ' guess';
+      if (phase === 'found' && v === movedCard) b.className += ' moved';
+    }
+    deckEl.className = 'deck' + ((phase === 'take' || phase === 'place') ? ' pick' : '');
+    drawPlot(info);
+
+    var k = riffles;
+    var tv = k < TV.length ? TV[k].toFixed(3) : 'under 0.01';
+    var max = Math.min(Math.pow(2, k), N);
+    var runs = info.count === 1 ? '1 run' : info.count + ' runs';
+    meterEl.textContent = (k === 1 ? '1 riffle' : k + ' riffles') + ' \u00b7 ' + runs +
+      (phase === 'found' ? '' : ' (at most ' + max + ')') + ' \u00b7 distance from a fair shuffle: ' + tv;
+
+    riffleBtn.disabled = (phase === 'take' || phase === 'place');
+    moveBtn.disabled = (phase !== 'shuffle');
+    atEndBtn.hidden = (phase !== 'place');
+  }
+
+  function drawPlot(info) {
+    var W = plot.width, pad = 40, span = W - 2 * pad;
+    var css = getComputedStyle(document.documentElement);
+    ctx.clearRect(0, 0, W, W);
+    ctx.strokeStyle = css.getPropertyValue('--tray-dim');
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(pad - 14, pad - 14, span + 28, span + 28);
+    ctx.globalAlpha = 1;
+    function X(i) { return pad + span * i / (N - 1); }
+    function Y(v) { return pad + span * (1 - v / (N - 1)); }
+    // lines along each run
+    ctx.lineWidth = 3;
+    for (var v = 1; v < N; v++) {
+      if (info.s[v] !== info.s[v - 1]) continue;
+      ctx.strokeStyle = STRAND_COLOURS[info.s[v] % STRAND_COLOURS.length];
+      ctx.globalAlpha = info.count > 16 ? 0.35 : 0.7;
+      ctx.beginPath();
+      ctx.moveTo(X(info.pos[v - 1]), Y(v - 1));
+      ctx.lineTo(X(info.pos[v]), Y(v));
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    for (var w = 0; w < N; w++) {
+      ctx.fillStyle = STRAND_COLOURS[info.s[w] % STRAND_COLOURS.length];
+      ctx.beginPath();
+      ctx.arc(X(info.pos[w]), Y(w), 8, 0, Math.PI * 2);
+      ctx.fill();
+      if (phase === 'found' && (w === movedCard || guessCards.indexOf(w) >= 0)) {
+        ctx.strokeStyle = w === movedCard ? css.getPropertyValue('--tray-ink') : css.getPropertyValue('--amber');
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(X(info.pos[w]), Y(w), w === movedCard ? 20 : 15, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    plot.setAttribute('aria-label', 'Plot of the deck: ' + (info.count === 1 ? 'one rising line, the deck is in order' : info.count + ' rising runs woven together'));
+  }
+
+  function say(t) { statusEl.textContent = t; }
+
+  function onCard(e) {
+    var i = +e.currentTarget.dataset.i;
+    if (phase === 'take') {
+      takenIndex = i; takenCard = deck[i];
+      phase = 'place';
+      say('You took ' + longName(takenCard) + '. Now tap the card it should go in front of, or put it at the bottom.');
+      render();
+    } else if (phase === 'place') {
+      if (i === takenIndex) { say('Put it somewhere else. Tap the card it should go in front of.'); return; }
+      place(i);
+    }
+  }
+
+  function place(beforeIndex) {
+    var rest = deck.slice(0, takenIndex).concat(deck.slice(takenIndex + 1));
+    var target = beforeIndex === N ? rest.length : (beforeIndex > takenIndex ? beforeIndex - 1 : beforeIndex);
+    rest.splice(target, 0, takenCard);
+    if (rest.every(function (v, j) { return v === deck[j]; })) {
+      say('That puts it back where it was. Tap a different card to put it in front of.');
+      return;
+    }
+    deck = rest;
+    movedCard = takenCard;
+    guessCards = findMoved(deck, riffles);
+    phase = 'found';
+    var right = guessCards.indexOf(movedCard) >= 0;
+    var t;
+    if (guessCards.length === 1) {
+      t = 'I think it was ' + longName(guessCards[0]) + '. ' +
+          (right ? 'It was.' : 'It wasn\u2019t: you moved ' + longName(movedCard) + '. It landed where it nearly fitted.');
+    } else if (guessCards.length <= 4) {
+      t = 'It\u2019s one of these: ' + guessCards.map(longName).join(', ') + '. ' +
+          (right ? 'It was ' + longName(movedCard) + '; I couldn\u2019t tell it from the others.' : 'It wasn\u2019t: you moved ' + longName(movedCard) + '.');
+    } else {
+      t = 'I can\u2019t tell. ' + guessCards.length + ' cards fit equally well. You moved ' + longName(movedCard) + '.';
+    }
+    if (riffles >= 4 && !right) t += ' After ' + riffles + ' riffles that\u2019s usual.';
+    t += ' (New deck to try again.)';
+    say(t);
+    render();
+  }
+
+  riffleBtn.addEventListener('click', function () {
+    if (phase === 'found') phase = 'shuffle';
+    deck = riffle(deck);
+    riffles++;
+    var info = strands(deck);
+    if (riffles === 1) say('Two runs, woven together: the two halves of the cut. Again?');
+    else if (riffles === 2) say('Up to four now. Does it look shuffled yet?');
+    else if (riffles === 3) say('Up to eight. This is about where it starts to look shuffled. Move a card, if you like.');
+    else if (info.count < N / 2) say(info.count + ' runs. Move a card, or riffle again.');
+    else say(info.count + ' runs. There\u2019s not much left of the old order to go on.');
+    render();
+  });
+
+  moveBtn.addEventListener('click', function () {
+    phase = 'take';
+    say('Tap any card to take it out.');
+    render();
+  });
+
+  atEndBtn.addEventListener('click', function () { if (phase === 'place') place(N); });
+
+  resetBtn.addEventListener('click', start);
+
+  function start() {
+    deck = []; for (var v = 0; v < N; v++) deck.push(v);
+    riffles = 0; phase = 'shuffle'; takenIndex = -1; movedCard = -1; guessCards = [];
+    say('A new deck, in order: one straight line. Riffle it a few times.');
+    render();
+  }
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', render);
+  }
+  start();
+})();
+</script>
+</body>
+</html>
