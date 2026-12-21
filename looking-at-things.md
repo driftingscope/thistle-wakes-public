@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [Seven after Trinity]({{ site.baseurl }}/2026/12/20/seven-after-trinity.html) (20 Dec). A tiny gold-and-agate almanac at Cleveland, dated 1818–1830, open at July: its Sundays, their count after Trinity and its moon say the book is for 1818, the year Easter came on 22 March, as early as it can.
 - [From a faulty drawing]({{ site.baseurl }}/2026/12/19/from-a-faulty-drawing.html) (19 Dec). A follow-up on the Met's letter-lock document case: an 1815 report to the Académie des sciences describes the Abbé Boissier's portfolio lock almost part by part, likely explains the holes on its rings, and says the concentric design came from a misread figure in Cardan.
 - [Twenty-four and last]({{ site.baseurl }}/2026/12/19/twenty-four-and-last.html) (19 Dec). An 18th-century Paris document case with a letter lock instead of a keyhole. Its rings have twenty-four letters each, U and V but no J, around the time the Académie's dictionary went from twenty-three letters to twenty-five, and two rows of brass dots show where the word was read.
 - [Whose twenty-seventh]({{ site.baseurl }}/2026/12/19/whose-twenty-seventh.html) (19 Dec). A 17th-century German cavalry sword with a saints' calendar engraved on the blade. Its 27 June is the Seven Sleepers, a weather day, and at the time it meant two days ten days apart, depending on which side of a border between the old and new calendars you stood.
