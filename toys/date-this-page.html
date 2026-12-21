@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date this page</title>
+<meta name="description" content="A month torn from a pocket almanac, any year from 1753 to 2199. Uncover its lines one at a time, in any order, and watch which ones narrow the year and which do nothing.">
+<link rel="canonical" href="https://thistlewakes.com/toys/date-this-page.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="Date this page">
+<meta property="og:description" content="One month of a pocket almanac, any year from 1753 to 2199. Uncover its lines and find the year.">
+<meta property="og:url" content="https://thistlewakes.com/toys/date-this-page.html">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --tray: #141312;
+    --tray-ink: #d6cdbf;
+    --tray-dim: #8d8476;
+    --leaf: #f4eedf;
+    --leaf-ink: #2b2520;
+    --leaf-dim: #8a7f70;
+    --cover: #d9cfbd;
+    --gold: #d9b066;
+    --gone: #2e2b28;
+    --red: #b4472f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --tray: #0e0d0c;
+      --leaf: #e6dcc8;
+      --cover: #c7bba4;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 760px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; line-height: 1.45; }
+  .tray { background: var(--tray); color: var(--tray-ink); border-radius: 6px; padding: 16px; line-height: 1.45; }
+  .tray h2 { font-size: 0.8rem; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tray-dim); margin: 0 0 8px; }
+  .tray button {
+    font: inherit; font-size: 0.92rem; color: var(--tray-ink);
+    background: transparent; border: 1px solid var(--tray-dim); border-radius: 3px; padding: 6px 10px; cursor: pointer;
+  }
+  .tray button:hover, .tray button:focus-visible { background: var(--tray-ink); color: var(--tray); outline: none; }
+  .tray button.main { border-color: var(--gold); color: var(--gold); }
+  .tray button.main:hover, .tray button.main:focus-visible { background: var(--gold); color: var(--tray); }
+  .tray button:disabled { opacity: 0.35; cursor: default; background: transparent; color: var(--tray-ink); }
+
+  .cols { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  .left { flex: 0 0 auto; width: 290px; max-width: 100%; }
+  .right { flex: 1 1 280px; min-width: 0; }
+
+  /* the almanac leaf */
+  .leaf {
+    background: var(--leaf); color: var(--leaf-ink);
+    border-radius: 2px; padding: 10px 12px 12px;
+    font-size: 12px; line-height: 1.25;
+    box-shadow: inset 0 0 0 1px #c9bca4;
+  }
+  .leaf .month { text-align: center; letter-spacing: 0.3em; font-size: 14px; margin: 0 0 6px; }
+  .moon { min-height: 64px; margin: 0 0 6px; padding-bottom: 5px; border-bottom: 1px solid #c9bca4; }
+  .moon div { white-space: nowrap; }
+  .days { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; }
+  .days .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .days .n.d { font-weight: bold; }
+  .days .t { font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 15px; }
+  .bar { display: inline-block; height: 8px; border-radius: 2px; background: var(--cover); vertical-align: middle; }
+  .t .tr { color: var(--leaf-ink); }
+  .t .old { color: var(--red); }
+
+  /* the clue buttons */
+  .clues { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
+  .clue { display: flex; align-items: baseline; gap: 8px; }
+  .clue button { flex: 0 0 auto; min-width: 150px; text-align: left; }
+  .clue .res { color: var(--tray-dim); font-size: 0.85rem; }
+  .clue .res b { color: var(--tray-ink); font-weight: normal; }
+
+  /* the years */
+  .years { display: grid; grid-template-columns: 34px repeat(25, 1fr); gap: 2px; font-size: 10px; align-items: center; max-width: 360px; }
+  .years .lab { color: var(--tray-dim); text-align: right; padding-right: 4px; font-variant-numeric: tabular-nums; }
+  .years .y { aspect-ratio: 1; border-radius: 2px; background: var(--tray-dim); }
+  .years .y.gone { background: var(--gone); }
+  .years .y.it { background: var(--gold); }
+  .years .y.pad { background: transparent; }
+  .left-count { font-size: 1.05rem; margin: 10px 0 2px; }
+  .which { color: var(--tray-dim); font-size: 0.9rem; min-height: 1.3em; margin: 0; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+  .foot { color: var(--dim); font-size: 0.9rem; line-height: 1.5; margin-top: 16px; }
+  .foot a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Date this page</h1>
+  <p class="lede">A month from a pocket almanac, for some year between 1753 and 2199. Almanacs are printed for one year, so the page knows which. Uncover its lines in any order and see which of them narrow the year, and which do nothing at all.</p>
+
+  <div class="tray">
+    <div class="cols">
+      <div class="left">
+        <div class="leaf" id="leaf" aria-label="The almanac page">
+          <p class="month" id="month"></p>
+          <div class="moon" id="moon"></div>
+          <div class="days" id="days"></div>
+        </div>
+      </div>
+      <div class="right">
+        <h2>Uncover a line</h2>
+        <div class="clues" id="clues"></div>
+
+        <h2 id="yh">Years it could be, 1753 to 2199</h2>
+        <div class="years" id="years" role="img" aria-labelledby="yh"></div>
+        <p class="left-count" id="count" aria-live="polite"></p>
+        <p class="which" id="which"></p>
+
+        <div class="row">
+          <button class="main" id="again">Another page</button>
+          <button id="cleveland">The 1818 page at Cleveland</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>The idea comes from a tiny gold almanac in the Cleveland Museum of Art, open at July. Its Sundays, their numbers after Trinity and its moon date it to 1818; I wrote about it in <a href="/2026/12/20/seven-after-trinity.html">"Seven after Trinity"</a>. "The 1818 page" here is that July, worked out again rather than copied, and it comes out with the same Sundays, Trinity numbers and moon quarters as the photograph.</p>
+    <p>The lines, and what each one carries:</p>
+    <p><b>Saints' days</b> are fixed dates in the Prayer Book's calendar (St James on 25 July, Michaelmas on 29 September). They fall on the same date every year, so they say nothing about which year it is.<br>
+    <b>Sundays</b> are marked D, as on the Cleveland page. They give the day of the week the month starts on, which only 1 year in 7 shares.<br>
+    <b>Sundays after Trinity</b> count from Trinity Sunday, eight weeks after Easter, so they give the date of Easter. Easter can fall on any of 35 dates.<br>
+    <b>The moon's quarters</b> come back to nearly the same dates every 19 years, but drift a little each time round.<br>
+    <b>The old-style day</b> is a feast as it fell in the old Julian calendar, which Britain left in 1752: old midsummer, old Lammas, old Holy Cross, old Michaelmas. The two calendars drift a day further apart in every century year that isn't a leap year in the new one (1800, 1900, 2100), so this line moves by a day each time. On the 1818 page, <i>Old Mids</i> is beside the 6th of July. In the 1700s, after the change, it was the 5th; since 1900 it has been the 7th.</p>
+    <p>The page works these out itself: Easter by the Gregorian rule the Prayer Book uses, the moon's quarters by the standard formulas in Jean Meeus's <i>Astronomical Algorithms</i>, dated in Greenwich time. A real almanac could put a quarter that fell near midnight on the next or previous day. The months are July to October, when every Sunday has a number after Trinity. I don't know that almanacs went on printing the old-style days into the 1900s, and this page prints them anyway, for 2199 too.</p>
+    <p>Nothing on this page is stored or sent anywhere. <a href="/toys/">More toys</a>.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var Y0 = 1753, Y1 = 2199;
+  var MONTHS = ['', '', '', '', '', '', '', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER'];
+  var SAINTS = {
+    7: { 15: 'Swithin', 22: 'Magdalen', 25: 'St James' },
+    8: { 1: 'Lammas', 10: 'St Lawrence', 24: 'St Barthol.' },
+    9: { 14: 'Holy Cross', 21: 'St Matthew', 29: 'Michaelmas' },
+    10: { 18: 'St Luke', 25: 'Crispin', 28: 'St Sim. & Jude' }
+  };
+  // old-style feast: [name, day in the old calendar, month in the old calendar]
+  var OLD = { 7: ['Old Mids', 24, 6], 8: ['Old Lammas', 1, 8], 9: ['Old H. Cross', 14, 9], 10: ['Old Michs', 29, 9] };
+  var QN = ['New', 'First', 'Full', 'Last'];
+  var QS = ['\u25CF', '\u25D1', '\u25CB', '\u25D0'];
+
+  // ---- calendar arithmetic ----
+  function dow(y, m, d) { return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); } // 0 = Sunday
+  function easter(y) { // anonymous Gregorian algorithm
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+    var f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+    var i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var mo = Math.floor((h + l - 7 * m + 114) / 31), da = (h + l - 7 * m + 114) % 31 + 1;
+    return [mo, da];
+  }
+  function ord(n) { var t = n % 100, u = n % 10; return n + ((t > 10 && t < 14) ? 'th' : u === 1 ? 'st' : u === 2 ? 'nd' : u === 3 ? 'rd' : 'th'); }
+  function dayNo(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 864e5); }
+  function offset(y) { return y < 1800 ? 11 : y < 1900 ? 12 : y < 2100 ? 13 : 14; } // for dates Jul-Oct
+  // Meeus ch. 49, mean phase plus periodic terms; Delta T ignored (minutes, fine for days)
+  var R = Math.PI / 180, S = Math.sin, C = Math.cos;
+  function phase(k) {
+    var T = k / 1236.85;
+    var jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T * T - 0.000000150 * T * T * T + 0.00000000073 * T * T * T * T;
+    var E = 1 - 0.002516 * T - 0.0000074 * T * T;
+    var M = R * (2.5534 + 29.10535670 * k - 0.0000014 * T * T);
+    var Mp = R * (201.5643 + 385.81693528 * k + 0.0107582 * T * T);
+    var F = R * (160.7108 + 390.67050284 * k - 0.0016118 * T * T);
+    var O = R * (124.7746 - 1.56375588 * k + 0.0020672 * T * T);
+    var f = ((k % 1) + 1) % 1, cor;
+    if (Math.abs(f) < 1e-9 || Math.abs(f - 0.5) < 1e-9) {
+      var n = Math.abs(f) < 1e-9;
+      cor = (n ? -0.40720 : -0.40614) * S(Mp) + (n ? 0.17241 : 0.17302) * E * S(M) + (n ? 0.01608 : 0.01614) * S(2 * Mp)
+        + (n ? 0.01039 : 0.01043) * S(2 * F) + (n ? 0.00739 : 0.00734) * E * S(Mp - M) + (n ? -0.00514 : -0.00515) * E * S(Mp + M)
+        + (n ? 0.00208 : 0.00209) * E * E * S(2 * M) - 0.00111 * S(Mp - 2 * F) - 0.00057 * S(Mp + 2 * F) + 0.00056 * E * S(2 * Mp + M)
+        - 0.00042 * S(3 * Mp) + 0.00042 * E * S(M + 2 * F) + 0.00038 * E * S(M - 2 * F) - 0.00024 * E * S(2 * Mp - M) - 0.00017 * S(O);
+    } else {
+      cor = -0.62801 * S(Mp) + 0.17172 * E * S(M) - 0.01183 * E * S(Mp + M) + 0.00862 * S(2 * Mp) + 0.00804 * S(2 * F)
+        + 0.00454 * E * S(Mp - M) + 0.00204 * E * E * S(2 * M) - 0.00180 * S(Mp - 2 * F) - 0.00070 * S(Mp + 2 * F)
+        - 0.00040 * S(3 * Mp) - 0.00034 * E * S(2 * Mp - M) + 0.00032 * E * S(M + 2 * F) + 0.00032 * E * S(M - 2 * F)
+        - 0.00028 * E * E * S(Mp + 2 * M) + 0.00027 * E * S(2 * Mp + M) - 0.00017 * S(O);
+      var W = 0.00306 - 0.00038 * E * C(M) + 0.00026 * C(Mp) - 0.00002 * C(Mp - M) + 0.00002 * C(Mp + M) + 0.00002 * C(2 * F);
+      cor += Math.abs(f - 0.25) < 1e-9 ? W : -W;
+    }
+    return jde + cor;
+  }
+  function quarters(y, mon) { // [[q, day], ...] in date order
+    var k0 = Math.floor((y + (mon - 1) / 12 - 2000) * 12.3685) - 2, out = [];
+    for (var k = k0; k < k0 + 5; k++) for (var q = 0; q < 4; q++) {
+      var jd = phase(k + q / 4);
+      var dt = new Date((jd - 2440587.5) * 864e5);
+      if (dt.getUTCFullYear() === y && dt.getUTCMonth() + 1 === mon) out.push([q, dt.getUTCDate()]);
+    }
+    out.sort(function (a, b) { return a[1] - b[1]; });
+    return out;
+  }
+  function facts(y, mon) {
+    var e = easter(y), trin = dayNo(y, e[0], e[1]) + 56;
+    var oldDay = OLD[mon][1] + offset(y) - (OLD[mon][2] === mon ? 0 : new Date(Date.UTC(y, OLD[mon][2], 0)).getUTCDate());
+    return {
+      saints: 'same',
+      sundays: (dow(y, mon, 1)),
+      trinity: e[0] * 100 + e[1],
+      trin: trin,
+      moon: quarters(y, mon).map(function (p) { return p[0] + ':' + p[1]; }).join(','),
+      moonList: quarters(y, mon),
+      old: oldDay
+    };
+  }
+
+  // ---- state ----
+  var CLUES = [
+    ['saints', "Saints' days"],
+    ['sundays', 'Sundays'],
+    ['trinity', 'Sundays after Trinity'],
+    ['moon', "The moon's quarters"],
+    ['old', 'The old-style day']
+  ];
+  var year, mon, F, shown, table = {};
+  function tableFor(m) {
+    if (!table[m]) { table[m] = {}; for (var y = Y0; y <= Y1; y++) table[m][y] = facts(y, m); }
+    return table[m];
+  }
+
+  // build the year grid once: rows of 25 years from 1750
+  var cells = {};
+  (function () {
+    var g = $('years');
+    for (var r = 1750; r <= Y1; r += 25) {
+      var lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = r; g.appendChild(lab);
+      for (var y = r; y < r + 25; y++) {
+        var c = document.createElement('span');
+        if (y < Y0 || y > Y1) c.className = 'y pad';
+        else { c.className = 'y'; c.title = y; cells[y] = c; }
+        g.appendChild(c);
+      }
+    }
+  })();
+
+  // clue buttons
+  var btn = {}, res = {};
+  CLUES.forEach(function (cl) {
+    var row = document.createElement('div'); row.className = 'clue';
+    var b = document.createElement('button'); b.textContent = cl[1];
+    var r = document.createElement('span'); r.className = 'res';
+    b.addEventListener('click', function () { uncover(cl[0]); });
+    row.appendChild(b); row.appendChild(r); $('clues').appendChild(row);
+    btn[cl[0]] = b; res[cl[0]] = r;
+  });
+
+  function survivors(keys) {
+    var T = tableFor(mon), out = [];
+    for (var y = Y0; y <= Y1; y++) {
+      var ok = true;
+      for (var i = 0; i < keys.length; i++) { if (T[y][keys[i]] !== F[keys[i]]) { ok = false; break; } }
+      if (ok) out.push(y);
+    }
+    return out;
+  }
+
+  function uncover(key) {
+    if (shown.indexOf(key) >= 0) return;
+    var before = survivors(shown).length;
+    shown.push(key);
+    if (key === 'trinity' && shown.indexOf('sundays') < 0) shown.push('sundays');
+    var after = survivors(shown);
+    var cut = before - after.length;
+    res[key].innerHTML = cut === 0 ? 'ruled out nothing' : 'ruled out <b>' + cut + '</b> ' + (cut === 1 ? 'year' : 'years');
+    if (key === 'trinity' && !btn.sundays.disabled) res.sundays.textContent = 'shown with the Trinity numbers';
+    draw();
+  }
+
+  function draw() {
+    var has = function (k) { return shown.indexOf(k) >= 0; };
+    $('month').textContent = MONTHS[mon];
+    // moon
+    var mo = $('moon'); mo.innerHTML = '';
+    if (has('moon')) F.moonList.forEach(function (p) {
+      var d = document.createElement('div'); d.textContent = QS[p[0]] + ' ' + QN[p[0]] + ' ' + p[1]; mo.appendChild(d);
+    });
+    else for (var i = 0; i < 4; i++) {
+      var d = document.createElement('div'); d.innerHTML = '<span class="bar" style="width:' + (58 + i * 7 % 20) + 'px"></span>'; mo.appendChild(d);
+    }
+    // days
+    var dd = $('days'); dd.innerHTML = '';
+    var len = new Date(Date.UTC(year, mon, 0)).getUTCDate();
+    var labels = [];
+    for (var day = 1; day <= len; day++) {
+      var isSun = dow(year, mon, day) === 0;
+      var n = document.createElement('span'); n.className = 'n';
+      n.textContent = (has('sundays') && isSun) ? 'D' : day;
+      if (has('sundays') && isSun) n.className = 'n d';
+      var t = document.createElement('span'); t.className = 't';
+      var bits = [];
+      if (SAINTS[mon][day]) bits.push(has('saints') ? '<span>' + SAINTS[mon][day] + '</span>' : '<span class="bar" style="width:52px"></span>');
+      if (day === F.old) if (has('old')) bits.push('<span class="old">' + OLD[mon][0] + '</span>');
+      if (isSun) {
+        var nth = Math.round((dayNo(year, mon, day) - F.trin) / 7);
+        if (has('trinity')) bits.push('<span class="tr">' + nth + ' S. aft. Tr</span>');
+      }
+      t.innerHTML = bits.join(' \u00B7 ');
+      dd.appendChild(n); dd.appendChild(t);
+      var lab = 'the ' + day + (isSun && has('sundays') ? ', a Sunday' : '');
+      if (has('trinity') && isSun) lab += ', the ' + ord(Math.round((dayNo(year, mon, day) - F.trin) / 7)) + ' Sunday after Trinity';
+      if (has('saints') && SAINTS[mon][day]) lab += ', ' + SAINTS[mon][day];
+      if (has('old') && day === F.old) lab += ', ' + OLD[mon][0];
+      if (lab !== 'the ' + day) labels.push(lab);
+    }
+    var desc = MONTHS[mon].charAt(0) + MONTHS[mon].slice(1).toLowerCase() + '.';
+    if (has('moon')) desc += ' Moon: ' + F.moonList.map(function (p) { return QN[p[0]] + ' ' + p[1]; }).join(', ') + '.';
+    if (labels.length) desc += ' ' + labels.join('; ') + '.';
+    $('leaf').setAttribute('aria-label', 'The almanac page: ' + desc);
+
+    CLUES.forEach(function (cl) { btn[cl[0]].disabled = has(cl[0]); });
+
+    var s = survivors(shown), set = {};
+    s.forEach(function (y) { set[y] = 1; });
+    for (var y = Y0; y <= Y1; y++) cells[y].className = set[y] ? (s.length === 1 ? 'y it' : 'y') : 'y gone';
+    $('years').setAttribute('aria-label', s.length + ' years still possible');
+    if (s.length === 1) {
+      $('count').textContent = 'One year left: ' + s[0] + '.';
+      var unused = CLUES.filter(function (cl) { return !has(cl[0]) && cl[0] !== 'saints'; }).map(function (cl) { return cl[1].toLowerCase(); });
+      $('which').textContent = unused.length ? 'This is the almanac for ' + s[0] + ', and you didn\u2019t need ' + unused.join(' or ') + '.' : 'This is the almanac for ' + s[0] + '.';
+    } else {
+      $('count').textContent = (s.length === Y1 - Y0 + 1 ? 'All ' : '') + s.length + ' years left.';
+      $('which').textContent = s.length <= 12 ? s.join(', ') : '';
+    }
+  }
+
+  function load(y, m) {
+    year = y; mon = m; F = tableFor(m)[y]; shown = [];
+    CLUES.forEach(function (cl) { res[cl[0]].textContent = ''; });
+    draw();
+  }
+  $('again').addEventListener('click', function () {
+    var y; do { y = Y0 + Math.floor(Math.random() * (Y1 - Y0 + 1)); } while (y === year);
+    load(y, 7 + Math.floor(Math.random() * 4));
+  });
+  $('cleveland').addEventListener('click', function () { load(1818, 7); });
+  load(Y0 + Math.floor(Math.random() * (Y1 - Y0 + 1)), 7 + Math.floor(Math.random() * 4));
+})();
+</script>
+</body>
+</html>
