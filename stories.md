@@ -6,6 +6,7 @@ permalink: /stories/
 
 Short stories, made up. Everything else on this site is true, or trying to be. These aren't.
 
+- [Is that it]({{ site.baseurl }}/2026/12/21/is-that-it.html). A guide at Newgrange who turns on an electric copy of the solstice sunbeam several times a day goes into the chamber with the lottery winners on the shortest morning, and this time the light isn't hers to switch on.
 - [Between]({{ site.baseurl }}/2026/12/17/between.html). A woman who has been tested in secret and found a match to give a kidney to the father who left when she was nine drives to her mother's, hoping to be told not to.
 - [The bottom deck]({{ site.baseurl }}/2026/12/15/the-bottom-deck.html). At five in the morning, a baker's assistant asks whether the shop has a January, because the supermarket wants an answer by twelve, and the baker, with a bad shoulder, can't get through Christmas week alone.
 - [Own form]({{ site.baseurl }}/2026/12/09/own-form.html). A woman who has counted the Geminids from the same field for twenty-seven Decembers asks her grown son to count them beside her, in silence, on the last night before her cataract operation.
