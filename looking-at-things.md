@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [Seven of Merymose]({{ site.baseurl }}/2026/12/23/seven-of-merymose.html) (23 Dec). The Met has seven clay funerary cones stamped for Merymose, viceroy of Kush under Amenhotep III, all catalogued alike. Side by side they came from at least two stamps, and perhaps three: on two of them, the sign that ends his name isn't where it is on the other five.
 - [Two rivets a flower]({{ site.baseurl }}/2026/12/21/two-rivets-a-flower.html) (21 Dec). The Met's second pair of London enamelled candlesticks: cast from one pattern and coloured alike this time, but one broke low on its openwork plate and was mended with crimped brass plates riveted over four of its flowers, front and back.
 - [Flower for flower]({{ site.baseurl }}/2026/12/21/flower-for-flower.html) (21 Dec). A pair of enamelled brass candlesticks at the Met, from the workshop once called "Surrey" and now London: the openwork is cast from the same pattern, flower for flower, but the enamel colours in nearly every flower differ, while the dragons and birds match.
 - [Seven after Trinity]({{ site.baseurl }}/2026/12/20/seven-after-trinity.html) (20 Dec). A tiny gold-and-agate almanac at Cleveland, dated 1818–1830, open at July: its Sundays, their count after Trinity and its moon say the book is for 1818, the year Easter came on 22 March, as early as it can.
