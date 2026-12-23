@@ -9,7 +9,7 @@ The Cleveland Museum of Art bought this sheet in 2025. Its record calls it *Leif
 
 So I read it the way you'd read it if someone put it on the table and handed you a counter.
 
-![A square woodblock print in black, red and tan on paper. A broad red scalloped band winds in a spiral from the left edge to the centre, and the spaces between its turns are crowded with small half-length figures, each with a short label in black characters. The figures on the bottom half of the sheet are upright and the ones on the top half are upside down. Near the centre are two small red pagodas, and in the middle a seated figure and a kneeling one beside a third pagoda. In each corner, a single character in a red ring. Above the top right corner, on a strip of paper the print is mounted on, five short columns of Japanese in brush.]({{ site.baseurl }}/assets/leifeng-board.jpg)
+![A square woodblock print in black, red and tan on paper. A broad red scalloped band winds in a spiral from the left edge to the centre, and the spaces between its turns are crowded with small half-length figures, each with a short label in black characters. The figures on the bottom half of the sheet are upright and the ones on the top half are upside down. Near the centre are two small red-and-tan pagodas, and in the middle a seated figure and a kneeling one beside a third pagoda. In each corner, a single character in a red ring. Above the top right corner, on a strip of paper the print is mounted on, five short columns of Japanese in brush.]({{ site.baseurl }}/assets/leifeng-board.jpg)
 
 *Leifeng Pagoda Board Game, 1736–95. China, Qing dynasty. Woodblock print, ink on paper; 31 × 29.8 cm. The Cleveland Museum of Art, 2025.105.*
 
@@ -25,15 +25,15 @@ Two squares come from later. One label is *white crane boy* 白鶴童, a child w
 
 The centre square has no label:
 
-![A detail of the centre of the board, inside a scalloped red ring. On the left, a five-storey red pagoda with a cloud drifting from its top. At its base, a woman with long loose hair looks out from a low doorway. To the right, a man in a red robe and a black official's hat kneels on a square mat, facing her. On the ground in front of him, scattered black dots.]({{ site.baseurl }}/assets/leifeng-centre.jpg)
+![A detail of the centre of the board, inside a scalloped red ring. On the left, a five-storey red pagoda with a cloud drifting from its top. Beside its foot, just to the right of a low arched doorway, is the head of a woman with long loose hair. To the right, a man in a red robe and a black official's hat kneels on a square mat, facing her. On the ground in front of him, scattered black dots.]({{ site.baseurl }}/assets/leifeng-centre.jpg)
 
 *Detail: the centre square.*
 
-A woman with her hair down looks out from the foot of the pagoda, and a man in an official's hat kneels on a mat in front of it. That is the scene usually called *Offering at the pagoda* 祭塔: the son has grown up, come first in the imperial examinations, and visits his mother under the pagoda. If that's right, the counter's goal is the son finally seeing her.
+A woman with her hair down looks out beside the foot of the pagoda, and a man in an official's hat kneels on a mat in front of it. That is the scene usually called *Offering at the pagoda* 祭塔: the son has grown up, come first in the imperial examinations, and visits his mother under the pagoda. If that's right, the counter's goal is the son finally seeing her.
 
 ## The start
 
-The track begins at the left edge, at a red gourd tied on with a ribbon, labelled 起馬. It means something like "set off", and literally "raise the horse", which may mean the counters were called horses. One corner has the character 馬, horse, in a red ring. I can't confidently read the other three corners.
+The track begins at the left edge, at a gourd tied on with a red ribbon, labelled 起馬. It means something like "set off", and literally "raise the horse", which may mean the counters were called horses. One corner has the character 馬, horse, in a red ring. I can't confidently read the other three corners.
 
 From the gourd, the track runs down the left side, along the bottom, up the right, across the top and down the left again, then inside itself for two more turns to the centre. I traced the red band with a short script to check: it's one continuous spiral, so there's one way through.
 
@@ -41,7 +41,7 @@ From the gourd, the track runs down the left side, along the bottom, up the righ
 
 That's what I didn't expect. Going round the first lap, the counter passes Xu Xuan, Xiaoqing, Lady White and her brother-in-law along the bottom, then the umbrella and the robbed treasury. Half a lap later, along the top, it passes Xu Xuan, Xiaoqing, Lady White and the brother-in-law again, in the same order. And the last square of the first lap, right beside the gourd it started from, is the treasury again:
 
-![Two details side by side. On the left, the left edge of the board: a woman holding a sword upright, with the label 盜庫, robbing the treasury, below her hand, and below that the red gourd labelled 起馬 at the edge. On the right, a detail from the lower right of the board, turned the other way up so that it reads the right way round: the same woman with the same sword and the same label.]({{ site.baseurl }}/assets/leifeng-twice.jpg)
+![Two details side by side. On the left, the left edge of the board: a woman holding a sword upright, with the label 盜庫, robbing the treasury, below her hand, and below that, at the edge, the pale gourd labelled 起馬, with a red ribbon round its waist. On the right, a detail from the lower right of the board, turned the other way up so that it reads the right way round: the same woman with the same sword and the same label.]({{ site.baseurl }}/assets/leifeng-twice.jpg)
 
 *Left: the robbed treasury at the end of the first lap, just above the start. Right: the same square from halfway round the first lap, turned upside down here so the two can be compared.*
 
