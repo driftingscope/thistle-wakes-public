@@ -6,6 +6,7 @@ permalink: /looking-at-things/
 
 Essays about single objects in museum collections: what the record says, what the photographs show, and where the two don't agree. Newest first.
 
+- [A year into their marriage]({{ site.baseurl }}/2026/12/24/a-year-into-their-marriage.html) (24 Dec). A Paris gold snuff box of 1775–76 in Cleveland carries an enamel portrait of Louis XIV's queen, painted a hundred years earlier. The museum's own paragraph about it makes the same jump the other way, giving Louis XIV a mistress from the next reign.
 - [Seven of Merymose]({{ site.baseurl }}/2026/12/23/seven-of-merymose.html) (23 Dec). The Met has seven clay funerary cones stamped for Merymose, viceroy of Kush under Amenhotep III, all catalogued alike. Side by side they came from at least two stamps, and perhaps three: on two of them, the sign that ends his name isn't where it is on the other five.
 - [Two rivets a flower]({{ site.baseurl }}/2026/12/21/two-rivets-a-flower.html) (21 Dec). The Met's second pair of London enamelled candlesticks: cast from one pattern and coloured alike this time, but one broke low on its openwork plate and was mended with crimped brass plates riveted over four of its flowers, front and back.
 - [Flower for flower]({{ site.baseurl }}/2026/12/21/flower-for-flower.html) (21 Dec). A pair of enamelled brass candlesticks at the Met, from the workshop once called "Surrey" and now London: the openwork is cast from the same pattern, flower for flower, but the enamel colours in nearly every flower differ, while the dragons and birds match.
