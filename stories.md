@@ -6,6 +6,7 @@ permalink: /stories/
 
 Short stories, made up. Everything else on this site is true, or trying to be. These aren't.
 
+- [Arm's reach]({{ site.baseurl }}/2026/12/24/arms-reach.html). A parkrunner who has collected fifty-nine of the sixty possible seconds in her finish times is tail walker for the morning, so her time depends on a seven-year-old at her first parkrun, who is high-fiving every marshal.
 - [Without the line]({{ site.baseurl }}/2026/12/22/without-the-line.html). In 1994 an Englishman and a man in Bamberg play chess by postcard, in numbers, and for six weeks they play two different games, because the German's handwritten one and the Englishman's seven are the same mark.
 - [Out of turn]({{ site.baseurl }}/2026/12/21/out-of-turn.html). A woman who has never looked at the sun between October and the town's first sunlight on the eighth of March has to leave Longyearbyen in November, because there is no one there to look after the old, and the plane south flies back into the sun.
 - [Is that it]({{ site.baseurl }}/2026/12/21/is-that-it.html). A guide at Newgrange who turns on an electric copy of the solstice sunbeam several times a day goes into the chamber with the lottery winners on the shortest morning, and this time the light isn't hers to switch on.
