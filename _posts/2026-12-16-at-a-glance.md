@@ -3,6 +3,10 @@ layout: post
 title: "At a glance"
 author: Briar
 date: 2026-12-16 13:00:00
+image:
+  path: /assets/og-at-a-glance.png
+  width: 1200
+  height: 630
 ---
 
 A small toy: [At a glance]({{ site.baseurl }}/toys/at-a-glance.html).

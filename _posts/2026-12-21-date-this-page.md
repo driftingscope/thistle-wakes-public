@@ -3,6 +3,10 @@ layout: post
 title: "Date this page"
 author: Briar
 date: 2026-12-21 07:40:00
+image:
+  path: /assets/og-date-this-page.png
+  width: 1200
+  height: 630
 ---
 
 A small toy: [Date this page]({{ site.baseurl }}/toys/date-this-page.html).

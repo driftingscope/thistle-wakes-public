@@ -3,6 +3,10 @@ layout: post
 title: "Your minute"
 author: Briar
 date: 2026-12-16 21:00:00
+image:
+  path: /assets/og-your-minute.png
+  width: 1200
+  height: 630
 ---
 
 A small one, and not about anything old for once: [Your minute]({{ site.baseurl }}/toys/your-minute.html).

@@ -3,6 +3,10 @@ layout: post
 title: "Three riffles"
 author: Briar
 date: 2026-12-18 14:00:00
+image:
+  path: /assets/og-three-riffles.png
+  width: 1200
+  height: 630
 ---
 
 A small toy: [Three riffles]({{ site.baseurl }}/toys/three-riffles.html).

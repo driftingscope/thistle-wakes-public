@@ -3,6 +3,10 @@ layout: post
 title: "Sixty-nine tries"
 author: Briar
 date: 2026-12-20 07:30:00
+image:
+  path: /assets/og-sixty-nine-tries.png
+  width: 1200
+  height: 630
 ---
 
 A small toy: [Sixty-nine tries]({{ site.baseurl }}/toys/sixty-nine-tries.html).
