@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Left beside it</title>
+<meta name="description" content="A 1753 news item about the holy thorn and the new calendar, copied three times over 273 years. Step through the copies and see what each one changed in the quotation, and what each copier said beside it that the next one didn't take.">
+<link rel="canonical" href="https://thistlewakes.com/toys/left-beside-it.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="Left beside it">
+<meta property="og:description" content="One 1753 news item, three copies, 273 years. What changed in the quotation, and what was said beside it.">
+<meta property="og:url" content="https://thistlewakes.com/toys/left-beside-it.html">
+<meta property="og:image" content="https://thistlewakes.com/assets/og-left-beside-it.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Left beside it, at the 1826 copy marked against the 1753 page. Under the headings QUOTED and QUAINTON, BUCKINGHAMSHIRE, on a cream sheet: “On the same evening, at Quainton, in Buckinghamshire, Dec. 24. above 2000 two thousand people came here this night, went, with lanterns and candles, to view a blackthorn which grows in this that neighbourhood, and which was remembered (this year only) to be a slip from the famous Glastonbury thorn, and that it always”, cut off there. Struck through in red: “Dec. 24.”, “2000”, “came here this night,”, “which grows”, “this” and “(this year only)”, the last also shaded blue. Added in amber: “On the same evening, at”, “two thousand”, “went,”, “that” and “and”. “lanterns” has a dotted underline. In a darker margin to the right, under SAID BESIDE IT: “Then, in the same paragraph, after Miller raises Glastonbury thorns from haws brought from Aleppo: ‘the stories that are told of its budding, blossoming, and fading on Christmas-day are ridiculous, and only monkish legends.’”, with the last six words shaded blue.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thistlewakes.com/assets/og-left-beside-it.png">
+<meta name="twitter:title" content="Left beside it">
+<meta name="twitter:description" content="One 1753 news item, three copies, 273 years. What changed in the quotation, and what was said beside it.">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --leaf: #f6f1e6;
+    --leaf-ink: #2b2520;
+    --margin: #e2dacb;
+    --margin-ink: #4f463c;
+    --rule: #c9bead;
+    --cut: #a63d26;
+    --add: #8a5a00;
+    --add-bg: #f3dfae;
+    --doubt-bg: #d8e3ef;
+    --doubt-line: #3f6f9f;
+    --focus: #8a5a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --leaf: #2a2622;
+      --leaf-ink: #ebe3d6;
+      --margin: #23201c;
+      --margin-ink: #c4b9a9;
+      --rule: #4a433b;
+      --cut: #e48a73;
+      --add: #e7c27a;
+      --add-bg: #4a3a18;
+      --doubt-bg: #243548;
+      --doubt-line: #8fb6dd;
+      --focus: #e7c27a;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 760px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; line-height: 1.45; }
+
+  .stops { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; padding: 0; list-style: none; }
+  .stops button, .cmp button {
+    font: inherit; color: var(--ink); background: transparent;
+    border: 1px solid var(--rule); border-radius: 3px; cursor: pointer;
+  }
+  .stops button { padding: 6px 10px; text-align: left; line-height: 1.2; }
+  .stops button small { display: block; color: var(--dim); font-size: 0.78rem; }
+  .stops button[aria-pressed="true"] { border-color: var(--ink); background: var(--leaf); }
+  .stops button:focus-visible, .cmp button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .cmp { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 0.88rem; color: var(--dim); margin: 0 0 12px; }
+  .cmp button { padding: 3px 8px; font-size: 0.88rem; }
+  .cmp button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background: var(--leaf); }
+  .cmp button:disabled { opacity: 0.4; cursor: default; }
+
+  .sheet { display: flex; gap: 0; flex-wrap: wrap; align-items: stretch; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .copied { flex: 3 1 330px; background: var(--leaf); color: var(--leaf-ink); padding: 14px 16px; min-width: 0; }
+  .beside { flex: 2 1 220px; background: var(--margin); color: var(--margin-ink); padding: 14px 16px; min-width: 0; border-left: 1px solid var(--rule); font-size: 0.92rem; }
+  @media (max-width: 600px) { .beside { border-left: 0; border-top: 1px solid var(--rule); } }
+  .sheet h2 { font-size: 0.75rem; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
+  .where { font-size: 0.85rem; color: var(--dim); margin: 0 0 10px; font-style: italic; }
+  .item { margin: 0 0 12px; line-height: 1.55; }
+  .item:last-child { margin-bottom: 0; }
+  .item .tag { display: block; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 2px; }
+  .gone { color: var(--dim); font-style: italic; border: 1px dashed var(--rule); padding: 6px 8px; border-radius: 2px; }
+  .beside p { margin: 0 0 10px; line-height: 1.5; }
+  .beside p:last-child { margin-bottom: 0; }
+  .beside .src { font-size: 0.8rem; color: var(--dim); }
+
+  del { color: var(--cut); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  ins { text-decoration: none; background: var(--add-bg); color: var(--add); border-radius: 2px; padding: 0 1px; }
+  .sp { text-decoration: underline dotted var(--dim); text-underline-offset: 3px; cursor: help; }
+  .doubt { background: var(--doubt-bg); box-shadow: inset 0 -2px 0 var(--doubt-line); }
+  del.doubt { background: var(--doubt-bg); }
+  .recon { text-decoration: underline wavy var(--dim); text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: help; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .tally { margin: 12px 0 0; font-size: 0.92rem; line-height: 1.5; }
+  .tally strong { font-weight: normal; border-bottom: 2px solid var(--doubt-line); }
+  .key { margin: 14px 0 0; font-size: 0.82rem; color: var(--dim); line-height: 1.8; }
+  .key span { margin-right: 10px; white-space: nowrap; }
+  .foot { margin: 18px 0 8px; font-size: 0.82rem; color: var(--dim); line-height: 1.5; }
+  .foot a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Left beside it</h1>
+  <p class="lede">In January 1753 a magazine printed two news items about thorn trees and the new calendar. They have been copied ever since. Step through the 1753 page and three copies. The left side is what each copier quoted, marked against the 1753 page or the copy before. The right side is what the copier said next to it, which the next copier didn't take.</p>
+
+  <ul class="stops" id="stops" aria-label="Copies"></ul>
+  <div class="cmp" id="cmp" role="group" aria-label="Compare the quotation with">
+    <span>Mark changes against:</span>
+    <button type="button" data-cmp="orig">the 1753 page</button>
+    <button type="button" data-cmp="prev">the copy before</button>
+    <button type="button" data-cmp="none">nothing</button>
+  </div>
+
+  <div class="sheet" aria-live="polite">
+    <section class="copied" aria-labelledby="h-copied">
+      <h2 id="h-copied">Quoted</h2>
+      <p class="where" id="where"></p>
+      <div id="items"></div>
+    </section>
+    <section class="beside" aria-labelledby="h-beside">
+      <h2 id="h-beside">Said beside it</h2>
+      <div id="beside"></div>
+    </section>
+  </div>
+
+  <p class="tally" id="tally"></p>
+
+  <p class="key">
+    <span><del>struck</del> cut</span>
+    <span><ins>added</ins> added</span>
+    <span><span class="sp" title="Spelling or abbreviation only">dotted</span> spelling only</span>
+    <span><span class="doubt">shaded</span> doubt</span>
+    <span><span class="recon" title="My reading where the scan is garbled">wavy</span> my reading of a garbled scan</span>
+  </p>
+
+  <p class="foot">From the essay <a href="/2026/12/25/this-year-only.html">“This year only”</a>. The 1753 text is from an OCR scan of the <i>Gentleman’s Magazine</i>, vol. 23, with the long s modernised. Two words there are garbled: the scan reads “van” and “low’d”. I’ve read them as “Jan.” and “blow’d”, from the letters left and from the later copies. Those two guesses count towards the respelled totals when a later copy is marked against the 1753 page: “January” and “blowed” are counted as respellings of them. Hone is the second volume of <i>The Every-Day Book</i> (1826), Chambers the second volume of <i>The Book of Days</i> (1864), Wikipedia’s “Glastonbury Thorn” as it stood on 25 December 2026. Line breaks and end-of-line hyphens are removed. Changes are counted word by word, and punctuation and capitals are ignored. Nothing is stored or sent anywhere.</p>
+</main>
+
+<script>
+(function () {
+  // ⟦…⟧ marks doubt, ⟨…⟩ marks a reconstructed word.
+  var STAGES = [
+    {
+      year: '1753', who: 'Gentleman’s Magazine',
+      where: 'January 1753, vol. 23, “Historical Chronicle”: two items, one under the other.',
+      items: {
+        quainton: 'Quainton in Buckinghamshire, Dec. 24. Above 2000 people came here this night, with lanthorns and candles, to view a black-thorn which grows in this neighbourhood, and which was remembered ⟦(this year only)⟧ to be a slip from the famous Glastonbury thorn, that it always budded on the 24th, was full blown the next day, and went all off at night: but the people finding no appearance of a bud, \u2019twas agreed by all, that Decemb. 25 N. S. could not be the right Christmas-Day, and accordingly refused going to church, and treating their friends on that day as usual: at length the affair became so serious, that the ministers of the neighbouring villages, in order to appease the people, thought it prudent to give notice, that the old Christmas-Day should be kept holy as before.',
+        glastonbury: 'Glastonbury. A vast concourse of people attended the noted thorns on Christmas-Eve, New-Stile; but to their great disappointment, there was no appearance of its blowing, which made them watch it narrowly the 5th of ⟨Jan.⟩ the Christmas-Day, Old-Stile, when it ⟨blow\u2019d⟩ as usual. Lond. Even.'
+      },
+      order: ['quainton', 'glastonbury'],
+      beside: [
+        'Directly below, a note from Philip Miller’s gardening dictionary: the Glastonbury thorn “doth in no other respect differ from the common Hawthorn: ⟦the fabulous story of its budding on Christmas-Day in the morning, flowring at noon, and decaying at night is now with good reason disbelieved⟧”.',
+        'So the page doubts twice. Inside the Quainton item, a pair of brackets says the tree’s pedigree was remembered only that winter. Beside both items, a gardener calls the Christmas flowering a fable.'
+      ],
+      src: 'The Quainton tree is a blackthorn. A slip of the Glastonbury thorn would be a hawthorn.'
+    },
+    {
+      year: '1826', who: 'Hone, Every-Day Book',
+      where: '24 December, under the heading “Glastonbury Thorn”. Glastonbury now comes first.',
+      items: {
+        glastonbury: 'On Christmas-eve, (new style,) 1753, a vast concourse of people attended the noted thorn, but to their great disappointment there was no appearance of its blowing, which made them watch it narrowly the 5th of January, the Christmas-day, (old style,) when it blowed as usual. \u2014 London Evening Post.',
+        quainton: 'On the same evening, at Quainton, in Buckinghamshire, above two thousand people went, with lanterns and candles, to view a blackthorn in that neighbourhood, and which was remembered to be a slip from the famous Glastonbury thorn, and that it always budded on the 24th, was full blown the next day, and went all off at night. The people finding no appearance of a bud, it was agreed by all, that December 25 (new style) could not be the right Christmas-day, and accordingly refused going to church, and treating their friends on that day as usual: at length the affair became so serious, that the ministers of the neighbouring villages, in order to appease them, thought it prudent to give notice, that the Old Christmas-day should be kept holy as before.'
+      },
+      order: ['glastonbury', 'quainton'],
+      beside: [
+        'Straight after, and following the legend of Joseph of Arimathea’s staff: there was a winter-flowering hawthorn in the abbey churchyard, “but that it always blossomed on Christmas-day was ⟦a mere tale of the monks⟧”.',
+        'Then, in the same paragraph, after Miller raises Glastonbury thorns from haws brought from Aleppo: “the stories that are told of its budding, blossoming, and fading on Christmas-day ⟦are ridiculous, and only monkish legends⟧.”'
+      ],
+      src: 'Hone’s footnotes credit the Quainton item to the Gentleman’s Magazine, and these two paragraphs to Boswell’s Antiquities of England and Wales, sent in by a correspondent. The brackets are gone from the Quainton item, and the doubt sits only in the paragraphs after it.'
+    },
+    {
+      year: '1864', who: 'Chambers, Book of Days',
+      where: '25 December. Chambers introduces it as “a curious entry in the Gentleman’s Magazine for January 1753”.',
+      items: {
+        glastonbury: 'Glastonbury.\u2014A vast concourse of people attended the noted thorn on Christmas-day, new style; but, to their great disappointment, there was no appearance of its blowing, which made them watch it narrowly the 5th of January, the Christmas-day, old style, when it blowed as usual.'
+      },
+      order: ['glastonbury', 'quainton'],
+      beside: [
+        'Straight after the quotation: “⟦Whether or not we credit the fact⟧, that the tree did blossom precisely on the day in question, it is worthy of note that although the second trunk of the famous legendary tree had been cut down and removed a century before, some one particular tree was still regarded as the wonderful shrub in question, the perennial miracle.”'
+      ],
+      src: 'Chambers credits the 1753 magazine, but he has one “thorn” where the 1753 page has “thorns”, as Hone does. And Christmas Eve has become Christmas Day.'
+    },
+    {
+      year: '2026', who: 'Wikipedia',
+      where: '“Glastonbury Thorn”, quoted as a report in the Gentleman’s Magazine.',
+      items: {
+        glastonbury: 'Glastonbury.\u2014A vast concourse of people attended the noted thorn on Christmas-day, new style; but, to their great disappointment, there was no appearance of its blowing, which made them watch it narrowly the 5th of January, the Christmas-day, old style, when it blowed as usual.'
+      },
+      order: ['glastonbury', 'quainton'],
+      beside: [
+        'Before it: “At the time of the adoption of the revised Gregorian calendar in Britain in 1752, the Gentleman’s Magazine reported that curious visitors went to see whether the Glastonbury thorn kept to the Julian calendar or the new one:”',
+        'After it: “Interest in the Thorn amongst ‘respectable’ society revived during the Victorian era.”'
+      ],
+      src: 'The quotation is Chambers’s, word for word. His “whether or not” didn’t come with it.'
+    }
+  ];
+
+  var TAGS = { quainton: 'Quainton, Buckinghamshire', glastonbury: 'Glastonbury, Somerset' };
+
+  // Spelling-only variants: compared as equal, shown dotted.
+  var VARIANT = { stile: 'style', lanthorns: 'lanterns', 'blow\u2019d': 'blowed', jan: 'january', decemb: 'december', lond: 'london', even: 'evening' };
+  // A word that stands for two words in another copy.
+  var SPLIT = { blackthorn: ['black', 'thorn'], '\u2019twas': ['it', 'was'] };
+
+  function tokenize(text) {
+    // Returns units: {show, key, raw, doubt, recon}
+    var units = [], doubt = false, recon = false, buf = '', pend = '';
+    var re = /([A-Za-z0-9\u2019']+)|([^A-Za-z0-9\u2019'])/g, m;
+    var last = null;
+    while ((m = re.exec(text))) {
+      var ch = m[0];
+      if (ch === '\u27E6') { doubt = true; continue; }
+      if (ch === '\u27E7') { doubt = false; continue; }
+      if (ch === '\u27E8') { recon = true; continue; }
+      if (ch === '\u27E9') { recon = false; continue; }
+      if (m[1]) {
+        var w = m[1], low = w.toLowerCase(), lead = pend; pend = '';
+        if (SPLIT[low]) {
+          var parts = SPLIT[low];
+          var shows = low === 'blackthorn' ? [w.slice(0, 5), w.slice(5)] : [w.slice(0, 2), w.slice(2)];
+          for (var p = 0; p < parts.length; p++) {
+            last = { show: shows[p], key: parts[p], raw: '#split', doubt: doubt, recon: recon, pre: p ? '' : lead };
+            units.push(last);
+          }
+        } else {
+          var k = low.replace(/^[\u2019']+|[\u2019']+$/g, '');
+          last = { show: w, key: VARIANT[k] || k, raw: k, doubt: doubt, recon: recon, pre: lead };
+          units.push(last);
+        }
+      } else {
+        // punctuation and spaces attach to the end of the previous word, or lead the first
+        // except opening brackets and quotes, which lead the next word
+        if (/[(\u201C\u2018\[]/.test(ch) || (pend && ch !== ' ')) pend += ch;
+        else if (last) last.show += ch; else buf += ch;
+      }
+    }
+    if (units.length && buf) units[0].pre = buf + units[0].pre;
+    return units;
+  }
+
+  function diff(a, b) {
+    var n = a.length, m = b.length, i, j;
+    var L = [];
+    for (i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
+      L[i][j] = a[i].key === b[j].key ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var ops = []; i = 0; j = 0;
+    while (i < n && j < m) {
+      if (a[i].key === b[j].key) { ops.push({ op: '=', a: a[i], b: b[j] }); i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) { ops.push({ op: '-', a: a[i] }); i++; }
+      else { ops.push({ op: '+', b: b[j] }); j++; }
+    }
+    while (i < n) ops.push({ op: '-', a: a[i++] });
+    while (j < m) ops.push({ op: '+', b: b[j++] });
+    return ops;
+  }
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function cls(u, extra) {
+    var c = extra ? [extra] : [];
+    if (u.doubt) c.push('doubt');
+    if (u.recon) c.push('recon');
+    return c.length ? ' class="' + c.join(' ') + '"' : '';
+  }
+
+  function plain(units) {
+    return units.map(function (u) {
+      var t = u.recon ? ' title="My reading: the scan is garbled here"' : '';
+      return esc(u.pre) + '<span' + cls(u) + t + '>' + esc(u.show) + '</span>';
+    }).join('');
+  }
+
+  function stripped(u) { return u.show.replace(/[^A-Za-z0-9\u2019']/g, ''); }
+
+  function render(ops, counts) {
+    var out = '', run = null, buf = [];
+    function flush() {
+      if (!run) return;
+      var tag = run === '-' ? 'del' : 'ins';
+      var label = run === '-' ? 'cut: ' : 'added: ';
+      var inner = buf.map(function (u) { return esc(u.pre) + '<span' + cls(u) + '>' + esc(u.show) + '</span>'; }).join('');
+      var tail = inner.match(/(\s*)(<\/span>)$/);
+      var ws = '';
+      if (tail && tail[1]) { ws = tail[1]; inner = inner.slice(0, inner.length - tail[0].length) + '</span>'; }
+      out += '<' + tag + '><span class="sr">[' + label + '</span>' + inner + '<span class="sr">]</span></' + tag + '>' + ws;
+      run = null; buf = [];
+    }
+    ops.forEach(function (o) {
+      if (o.op === '=') {
+        flush();
+        var u = o.b, sameSpelling = stripped(o.a).toLowerCase() === stripped(o.b).toLowerCase() || o.a.raw === '#split' && o.b.raw === '#split';
+        if (!sameSpelling) {
+          counts.sp++;
+          out += esc(u.pre) + '<span class="sp' + (u.doubt ? ' doubt' : '') + (u.recon ? ' recon' : '') + '" title="Spelling only. Was: ' + esc(stripped(o.a)) + '">' + esc(u.show) + '</span>';
+        } else {
+          out += esc(u.pre) + '<span' + cls(u) + '>' + esc(u.show) + '</span>';
+        }
+      } else {
+        if (run !== o.op) flush();
+        run = o.op;
+        var u2 = o.op === '-' ? o.a : o.b;
+        buf.push(u2);
+        if (o.op === '-') counts.cut++; else counts.add++;
+      }
+    });
+    flush();
+    return out;
+  }
+
+  function besideHTML(s) {
+    return esc(s).replace(/\u27E6/g, '<span class="doubt">').replace(/\u27E7/g, '</span>');
+  }
+
+  var stage = 0, cmp = 'orig';
+  var stopsEl = document.getElementById('stops');
+  STAGES.forEach(function (s, i) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = esc(s.year) + '<small>' + esc(s.who) + '</small>';
+    b.addEventListener('click', function () { stage = i; draw(); });
+    li.appendChild(b); stopsEl.appendChild(li);
+  });
+  var cmpBtns = Array.prototype.slice.call(document.querySelectorAll('#cmp button'));
+  cmpBtns.forEach(function (b) { b.addEventListener('click', function () { cmp = b.getAttribute('data-cmp'); draw(); }); });
+
+  function doubtCount(text) { return (text.match(/\u27E6/g) || []).length; }
+
+  function draw() {
+    var s = STAGES[stage];
+    Array.prototype.forEach.call(stopsEl.querySelectorAll('button'), function (b, i) { b.setAttribute('aria-pressed', i === stage ? 'true' : 'false'); });
+    cmpBtns.forEach(function (b) {
+      var c = b.getAttribute('data-cmp');
+      b.disabled = stage === 0 && c !== 'none';
+      b.setAttribute('aria-pressed', (stage === 0 ? c === 'none' : c === cmp) ? 'true' : 'false');
+    });
+    document.getElementById('where').textContent = s.where;
+
+    var base = stage === 0 || cmp === 'none' ? null : (cmp === 'orig' ? STAGES[0] : STAGES[stage - 1]);
+    var html = '', counts = { cut: 0, add: 0, sp: 0 };
+    s.order.forEach(function (k) {
+      var text = s.items[k];
+      html += '<div class="item"><span class="tag">' + esc(TAGS[k]) + '</span>';
+      if (!text) {
+        html += '<div class="gone">Not copied.</div></div>';
+        return;
+      }
+      if (base && base.items[k]) html += render(diff(tokenize(base.items[k]), tokenize(text)), counts);
+      else html += plain(tokenize(text));
+      html += '</div>';
+    });
+    document.getElementById('items').innerHTML = html;
+
+    document.getElementById('beside').innerHTML =
+      s.beside.map(function (p) { return '<p>' + besideHTML(p) + '</p>'; }).join('') +
+      '<p class="src">' + esc(s.src) + '</p>';
+
+    var inside = 0, out = 0;
+    s.order.forEach(function (k) { if (s.items[k]) inside += doubtCount(s.items[k]); });
+    s.beside.forEach(function (p) { out += doubtCount(p); });
+    var t = 'Doubt inside the quotation: <strong>' + (inside ? inside + ' phrase' + (inside > 1 ? 's' : '') : 'none') + '</strong>. ' +
+            'Doubt beside it: <strong>' + (out ? out + ' phrase' + (out > 1 ? 's' : '') : 'none') + '</strong>.';
+    if (base) {
+      var against = cmp === 'orig' ? 'the 1753 page' : STAGES[stage - 1].year;
+      t += ' Against ' + against + ': ' + counts.cut + ' word' + (counts.cut === 1 ? '' : 's') + ' cut, ' + counts.add + ' added, ' + counts.sp + ' respelled.';
+      if (!counts.cut && !counts.add && !counts.sp) t += ' The quotation is unchanged.';
+    }
+    document.getElementById('tally').innerHTML = t;
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
