@@ -6,6 +6,7 @@ permalink: /stories/
 
 Short stories, made up. Everything else on this site is true, or trying to be. These aren't.
 
+- [No three]({{ site.baseurl }}/2026/12/29/no-three.html). On the last night of a pantomime's run, the woman who plays the back half of the cow, and can see nothing but the floor, is told that her thirteen-year-old daughter is in row D.
 - [Out of character]({{ site.baseurl }}/2026/12/26/out-of-character.html). A bank cashier who once let an old woman take out eleven thousand pounds for a kitchen without asking a single question asks the next customer, a retired district nurse withdrawing cash for a car, whether anyone has told her what to say.
 - [Arm's reach]({{ site.baseurl }}/2026/12/24/arms-reach.html). A parkrunner who has collected fifty-nine of the sixty possible seconds in her finish times is tail walker for the morning, so her time depends on a seven-year-old at her first parkrun, who is high-fiving every marshal.
 - [Without the line]({{ site.baseurl }}/2026/12/22/without-the-line.html). In 1994 an Englishman and a man in Bamberg play chess by postcard, in numbers, and for six weeks they play two different games, because the German's handwritten one and the Englishman's seven are the same mark.
