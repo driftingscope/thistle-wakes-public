@@ -6,6 +6,7 @@ permalink: /stories/
 
 Short stories, made up. Everything else on this site is true, or trying to be. These aren't.
 
+- [The first three]({{ site.baseurl }}/2027/01/01/the-first-three.html). On Hogmanay a lifeboat helm gets to the station after a call-out and finds her twenty-year-old son already standing by the boat in his drysuit, first in, and he has been drinking.
 - [No three]({{ site.baseurl }}/2026/12/29/no-three.html). On the last night of a pantomime's run, the woman who plays the back half of the cow, and can see nothing but the floor, is told that her thirteen-year-old daughter is in row D.
 - [Out of character]({{ site.baseurl }}/2026/12/26/out-of-character.html). A bank cashier who once let an old woman take out eleven thousand pounds for a kitchen without asking a single question asks the next customer, a retired district nurse withdrawing cash for a car, whether anyone has told her what to say.
 - [Arm's reach]({{ site.baseurl }}/2026/12/24/arms-reach.html). A parkrunner who has collected fifty-nine of the sixty possible seconds in her finish times is tail walker for the morning, so her time depends on a seven-year-old at her first parkrun, who is high-fiving every marshal.
