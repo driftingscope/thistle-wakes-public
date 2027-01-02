@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unequal hours</title>
+<meta name="description" content="The old hours: twelve from sunrise to sunset and twelve from sunset to sunrise, whatever the season. Pick a place and see which hour it is now, how long one lasts there today, and why the day after Saturday belongs to the Sun.">
+<link rel="canonical" href="https://thistlewakes.com/toys/unequal-hours.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Briar Patch">
+<meta property="og:title" content="Unequal hours">
+<meta property="og:description" content="The old hours: twelve from sunrise to sunset and twelve from sunset to sunrise, whatever the season. Pick a place and see which hour it is now, and how long one lasts there today.">
+<meta property="og:url" content="https://thistlewakes.com/toys/unequal-hours.html">
+<meta property="og:image" content="https://thistlewakes.com/assets/og-unequal-hours.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words: Unequal hours. It is now the third hour of the night in Edinburgh, by the old reckoning. It began at 18:36 and ends at 20:01. Below, a strip of one day: wide dark bands for the night hours at both ends, and twelve narrow yellow bands numbered 1 to 12 for the day hours, from a little before 09:00 to a little before 16:00. Under it, twenty-four equal grey cells for the clock hours. A red line crosses both at about 19:30, in night hour 3.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thistlewakes.com/assets/og-unequal-hours.png">
+<meta name="twitter:title" content="Unequal hours">
+<meta name="twitter:description" content="Twelve hours from sunrise to sunset, whatever the season. Which one is it now where you are, and how long does it last?">
+<style>
+  :root {
+    --page: #ece6dc;
+    --ink: #241f1a;
+    --dim: #675d51;
+    --frame: #d9d0c2;
+    --accent: #8a3b22;
+    --day1: #ecd58a;
+    --day2: #dfc372;
+    --night1: #3a4253;
+    --night2: #2c3340;
+    --nightink: #d8d2c6;
+    --dayink: #3b3222;
+    --mark: #8a3b22;
+    --star: #8a3b22;
+    --dot: #cbc3b6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1d1a17;
+      --ink: #ebe3d6;
+      --dim: #a99d8d;
+      --frame: #2b2620;
+      --accent: #e0a27f;
+      --day1: #b9a457;
+      --day2: #a48f45;
+      --night1: #2a303c;
+      --night2: #161a22;
+      --nightink: #c9c2b5;
+      --dayink: #1d1a17;
+      --mark: #e0a27f;
+      --star: #e0a27f;
+      --dot: #4a433b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  main { width: 100%; max-width: 720px; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 4px 0 2px; letter-spacing: 0.02em; }
+  h2 { font-size: 1.1rem; font-weight: normal; margin: 30px 0 4px; letter-spacing: 0.02em; }
+  .lede { margin: 0 0 14px; color: var(--dim); font-size: 0.95rem; line-height: 1.45; }
+  .where { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 6px; }
+  select, button {
+    font: inherit; font-size: 0.95rem; color: var(--ink);
+    background: transparent; border: 1px solid var(--dim); border-radius: 3px; padding: 5px 8px;
+  }
+  select option { background: var(--page); color: var(--ink); }
+  button { cursor: pointer; }
+  button:hover, button:focus-visible { background: var(--ink); color: var(--page); outline: none; }
+  button:disabled { opacity: 0.45; cursor: default; background: transparent; color: var(--ink); }
+  #status { color: var(--dim); font-size: 0.85rem; min-height: 1.2em; margin: 2px 0 10px; }
+  #answer { font-size: 1.25rem; line-height: 1.45; margin: 6px 0 6px; }
+  #lengths, #year { margin: 0 0 10px; line-height: 1.5; }
+  .label { color: var(--dim); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  figure { margin: 8px 0 4px; }
+  #strip { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; }
+  #pick { color: var(--dim); font-size: 0.85rem; min-height: 1.3em; margin: 4px 0 10px; }
+  .quote { margin: 10px 0 12px; padding-left: 12px; border-left: 2px solid var(--frame); line-height: 1.5; }
+  .quote .la { color: var(--dim); font-size: 0.88rem; font-style: italic; display: block; margin-top: 3px; }
+  #wheelbox { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; margin-top: 8px; }
+  #wheel { width: 300px; max-width: 100%; height: auto; flex: none; }
+  #wheelside { flex: 1; min-width: 220px; }
+  #count { font-size: 1.1rem; line-height: 1.45; margin: 4px 0 10px; min-height: 3em; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  #week { margin: 0; padding: 0; list-style: none; line-height: 1.6; font-size: 0.95rem; }
+  #week li { color: var(--dim); }
+  #week li.on { color: var(--ink); }
+  #week .fr { color: var(--dim); font-size: 0.85rem; }
+  .foot { color: var(--dim); font-size: 0.85rem; margin-top: 24px; line-height: 1.5; }
+  .foot a { color: var(--accent); }
+  @media (max-width: 480px) {
+    #answer { font-size: 1.12rem; }
+    #wheel { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Unequal hours</h1>
+  <p class="lede">For a long time an hour wasn’t a fixed length. The daylight was split into twelve hours, however long it lasted, and so was the night. Pick a place to see which of those hours it is there now, and how long one lasts today.</p>
+
+  <div class="where">
+    <label for="place" class="label">Place</label>
+    <select id="place"></select>
+    <button id="locate" type="button">Use my location</button>
+  </div>
+  <p id="status"></p>
+  <p id="say" class="sr" aria-live="polite"></p>
+
+  <p id="answer"></p>
+  <p id="lengths"></p>
+
+  <figure>
+    <svg id="strip" viewBox="0 0 720 118" role="img"></svg>
+  </figure>
+  <p id="pick" aria-hidden="true">Touch or point at the strip to read any moment of today.</p>
+  <p id="year"></p>
+
+  <h2>Why the day after Saturday is the Sun’s</h2>
+  <p class="lede">The same calendar gives each of these hours to a planet, in the order the planets were thought to sit in the sky, from Saturn, the highest, down to the Moon. A day takes its name from the planet of its first hour. Count the hours round and see where the next day starts.</p>
+  <p class="quote">“These are the hours the ancients used, who made every day, and every night too, of twelve hours.”
+    <span class="la">Hae sunt horae quibus prisci utebantur, qui dies quoscunque ac etiam noctes duodenis horis constituebant.</span></p>
+
+  <div id="wheelbox">
+    <svg id="wheel" viewBox="-185 -165 370 330" role="img" aria-label="Seven planets round a circle in the old order: Saturn, Jupiter, Mars, the Sun, Venus, Mercury, the Moon."></svg>
+    <div id="wheelside">
+      <p id="count" aria-live="polite"></p>
+      <div class="btns">
+        <button id="hour" type="button">Next hour</button>
+        <button id="day" type="button">To the next day</button>
+        <button id="reset" type="button">Start again</button>
+      </div>
+      <ul id="week"></ul>
+    </div>
+  </div>
+  <p class="quote">“For in this succession the twenty-fifth hour, that is, the start of the next day, is given the planet fourth from the one before, two having been passed over.”
+    <span class="la">quippe hoc successu vigesimaequintae horae, id est exordio posterae diei, quartus a priori planeta duobus iam praeteritis allegatur.</span></p>
+
+  <p class="foot">Both passages are from the chapter <i>De horis temporalibus</i>, on temporal hours, in Regiomontanus’s <i>Calendar</i> (Nuremberg, 1474), read in the machine-transcribed text of the John Carter Brown Library’s copy on the Internet Archive; the Latin above has its spelling and punctuation tidied. He calls clock hours <i>æquinoctiales</i>, “which people commonly call equal”, and temporal hours the ones “which nowadays are called unequal”; the translations here are mine. His order for the days of the week is Saturn, Sun, Moon, Mars, Mercury, Jupiter, Venus, with Saturday given to Saturn. The chapter starts with clock hours, which it says many people counted from sunset and some from sunrise, and then turns to the temporal hours, which are what this page counts: the day’s from sunrise, the night’s from sunset. Sunrise and sunset come from Jean Meeus’s low-precision formulas for the sun, worked out in your browser, taking them as the moment the middle of the sun is 0.833° below a flat horizon, so they’re good to about a minute. Times are on the place’s own clock, or this device’s clock if you use your location. Where the sun doesn’t rise or set, there’s nothing to count the hours from, and the page says so; near the polar night or the midnight sun that can be true of one night and not of the day before it. Nothing on this page is sent anywhere. “Use my location” asks your browser, and the page keeps your place, rounded to about a kilometre, in this browser only, so that it opens there next time.</p>
+</main>
+
+<script>
+(function () {
+  var PLACES = [
+    ['London (Greenwich)', 51.48, 0.0, 'Europe/London'],
+    ['Edinburgh', 55.95, -3.19, 'Europe/London'],
+    ['Dublin', 53.35, -6.26, 'Europe/Dublin'],
+    ['Nuremberg', 49.45, 11.08, 'Europe/Berlin'],
+    ['Rome', 41.90, 12.50, 'Europe/Rome'],
+    ['Paris', 48.86, 2.35, 'Europe/Paris'],
+    ['Madrid', 40.42, -3.70, 'Europe/Madrid'],
+    ['Oslo', 59.91, 10.75, 'Europe/Oslo'],
+    ['Reykjavík', 64.15, -21.94, 'Atlantic/Reykjavik'],
+    ['Tromsø', 69.65, 18.96, 'Europe/Oslo'],
+    ['Alexandria', 31.20, 29.92, 'Africa/Cairo'],
+    ['Jerusalem', 31.78, 35.22, 'Asia/Jerusalem'],
+    ['Mumbai', 19.08, 72.88, 'Asia/Kolkata'],
+    ['Singapore', 1.35, 103.82, 'Asia/Singapore'],
+    ['Tokyo', 35.68, 139.69, 'Asia/Tokyo'],
+    ['New York', 40.71, -74.01, 'America/New_York'],
+    ['Chicago', 41.88, -87.63, 'America/Chicago'],
+    ['Los Angeles', 34.05, -118.24, 'America/Los_Angeles'],
+    ['Quito', -0.18, -78.47, 'America/Guayaquil'],
+    ['Buenos Aires', -34.60, -58.38, 'America/Argentina/Buenos_Aires'],
+    ['Cape Town', -33.92, 18.42, 'Africa/Johannesburg'],
+    ['Sydney', -33.87, 151.21, 'Australia/Sydney'],
+    ['Auckland', -36.85, 174.76, 'Pacific/Auckland']
+  ];
+  var DEVICE_TZ = 'UTC';
+  try { DEVICE_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
+
+  var R = Math.PI / 180;
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var ORD = ['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'];
+  // The planets in the order of the heavens, highest first: the order the hours go round.
+  var PLANETS = ['Saturn','Jupiter','Mars','the Sun','Venus','Mercury','the Moon'];
+  var SYMS = ['♄','♃','♂','☉','♀','☿','☽'];
+  // getUTCDay() 0 = Sunday ... 6 = Saturday -> index in PLANETS of that day's first hour
+  var DAYSTART = [3, 6, 2, 5, 1, 4, 0];
+  var WEEK = [ // in the order the days come, starting from Saturday
+    ['Saturday', 'dies Saturni', 'samedi'],
+    ['Sunday', 'dies Solis', 'dimanche'],
+    ['Monday', 'dies Lunae', 'lundi'],
+    ['Tuesday', 'dies Martis', 'mardi'],
+    ['Wednesday', 'dies Mercurii', 'mercredi'],
+    ['Thursday', 'dies Iovis', 'jeudi'],
+    ['Friday', 'dies Veneris', 'vendredi']
+  ];
+
+  // ---- the sun (Meeus, Astronomical Algorithms, ch. 25 low precision; equation of time ch. 28) ----
+  function sun(jd) {
+    var T = (jd - 2451545.0) / 36525;
+    var L0 = ((280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360 + 360) % 360;
+    var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(R * M)
+          + (0.019993 - 0.000101 * T) * Math.sin(R * 2 * M) + 0.000289 * Math.sin(R * 3 * M);
+    var Om = 125.04 - 1934.136 * T;
+    var lam = L0 + C - 0.00569 - 0.00478 * Math.sin(R * Om);
+    var eps = 23 + (26 + (21.448 - 46.815 * T) / 60) / 60 + 0.00256 * Math.cos(R * Om);
+    var ra = ((Math.atan2(Math.cos(R * eps) * Math.sin(R * lam), Math.cos(R * lam)) / R) % 360 + 360) % 360;
+    var dec = Math.asin(Math.sin(R * eps) * Math.sin(R * lam)) / R;
+    var eot = ((L0 - 0.0057183 - ra + 180) % 360 + 360) % 360 - 180;
+    return { dec: dec, eot: eot * 4 };
+  }
+  // day = days since 1970-01-01 (UTC midnight of the local calendar date).
+  // Returns the event as a UTC timestamp in ms, or 'up' / 'down' when there is none.
+  function event(day, lat, lon, rise) {
+    var jd0 = day + 2440587.5;
+    var t = 12 - lon / 15;
+    for (var i = 0; i < 5; i++) {
+      var s = sun(jd0 + t / 24);
+      var c = (Math.sin(R * -0.833) - Math.sin(R * lat) * Math.sin(R * s.dec)) / (Math.cos(R * lat) * Math.cos(R * s.dec));
+      if (c < -1) return 'up';
+      if (c > 1) return 'down';
+      var H = Math.acos(c) / R / 15;
+      var noon = 12 - lon / 15 - s.eot / 60;
+      t = rise ? noon - H : noon + H;
+    }
+    return day * 86400000 + t * 3600000;
+  }
+
+  var place = null, cache = {};
+  function ev(day, rise) {
+    var k = day + (rise ? 'r' : 's');
+    if (!(k in cache)) cache[k] = event(day, place.lat, place.lon, rise);
+    return cache[k];
+  }
+  function ok(v) { return typeof v === 'number'; }
+
+  // ---- clock helpers, on the place's own clock ----
+  function partsIn(ms, tz) {
+    var f = new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    var o = {};
+    f.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+    return o;
+  }
+  function localDay(ms) {
+    var p = partsIn(ms, place.tz);
+    return Math.floor(Date.UTC(+p.year, +p.month - 1, +p.day) / 86400000);
+  }
+  function clock(ms) {
+    var p = partsIn(Math.round(ms / 60000) * 60000, place.tz);
+    return p.hour + ':' + p.minute;
+  }
+  // ms of local midnight that starts calendar day `day` (handles clock changes well enough for a strip)
+  function midnight(day) {
+    var guess = day * 86400000;
+    for (var i = 0; i < 3; i++) {
+      var p = partsIn(guess, place.tz);
+      var asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+      guess += day * 86400000 - asUtc;
+    }
+    return guess;
+  }
+  function dateName(day) {
+    var d = new Date(day * 86400000);
+    return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
+  }
+  function weekdayName(day) {
+    return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(day * 86400000).getUTCDay()];
+  }
+  function mins(ms) {
+    var m = Math.round(ms / 60000);
+    if (m < 60) return m + ' minutes';
+    var h = Math.floor(m / 60), r = m % 60;
+    return (h === 1 ? '1 hour' : h + ' hours') + (r ? ' ' + r + (r === 1 ? ' minute' : ' minutes') : '');
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // ---- which temporal hour is a moment in? ----
+  // Returns null if the sun doesn't both rise and set around it.
+  function hourAt(ms) {
+    var d = localDay(ms);
+    for (var D = d + 1; D >= d - 2; D--) {
+      var r = ev(D, true);
+      if (!ok(r)) { if (D > d) continue; return null; } // a polar day later on doesn't matter; one before ms does
+      if (r > ms) continue;
+      var s = ev(D, false);
+      if (!ok(s) || s <= r) return null;
+      var night = ms >= s;
+      var r2 = night ? ev(D + 1, true) : null;
+      if (night && !ok(r2)) return null; // the sun sets and doesn't rise tomorrow: this night has no end
+      var a = night ? s : r, b = night ? r2 : s;
+      if (ms >= b) return null; // shouldn't happen
+      var k = Math.min(11, Math.floor((ms - a) / (b - a) * 12));
+      var n = night ? 12 + k : k; // 0..23 counted from sunrise
+      var planet = (DAYSTART[new Date(D * 86400000).getUTCDay()] + n) % 7;
+      return { day: D, night: night, k: k, start: a + (b - a) * k / 12, end: a + (b - a) * (k + 1) / 12, len: (b - a) / 12, planet: planet };
+    }
+    return null;
+  }
+  function hourWords(h) {
+    return 'the ' + ORD[h.k] + ' hour of the ' + (h.night ? 'night' : 'day');
+  }
+
+  // ---- render ----
+  var els = {};
+  ['answer','lengths','strip','pick','year','status','say','place','locate','wheel','count','hour','day','reset','week'].forEach(function (id) { els[id] = document.getElementById(id); });
+  var stripDay, stripStart, stripEnd, nowMs;
+
+  function render(announce) {
+    cache = {};
+    nowMs = window.__unequalNow || Date.now();
+    var where = place.own ? 'here' : 'in ' + place.name;
+    var h = hourAt(nowMs);
+    var d0 = localDay(nowMs);
+    var r0 = ev(d0, true), s0 = ev(d0, false);
+
+    if (h) {
+      var left = h.end - nowMs;
+      els.answer.innerHTML = 'It is now <b>' + hourWords(h) + '</b> ' + esc(where) +
+        ', by the old reckoning. It began at ' + clock(h.start) + ' and ends at ' + clock(h.end) +
+        (left < 90000 ? ', any moment now.' : ', in ' + mins(left) + '.') +
+        ' The calendar gives this hour to ' + PLANETS[h.planet] + '.';
+      var rr = ev(h.day, true), ss = ev(h.day, false), rn = ev(h.day + 1, true);
+      var dayLen = (ss - rr) / 12, nightLen = ok(rn) ? (rn - ss) / 12 : null;
+      els.lengths.innerHTML = '<span class="label">How long:</span> ' +
+        (h.night ? 'tonight’s night hours are ' + mins(nightLen) + ' each, and today’s day hours were ' + mins(dayLen) + '.' :
+         nightLen === null ? 'today’s day hours are ' + mins(dayLen) + ' each. ' + (rn === 'up' ? 'Tomorrow the sun stays up all day, so there’s no sunrise to end tonight, and no night hours.' : 'The sun doesn’t rise tomorrow, so tonight has no end and no night hours.') :
+                   'today’s day hours are ' + mins(dayLen) + ' each, and tonight’s night hours will be ' + mins(nightLen) + '.') +
+        ' A clock hour is 60 minutes.' +
+        (nightLen !== null && Math.abs(dayLen - nightLen) < 90000 ? ' Here, today, day and night hours are nearly the same.' : '');
+    } else if (ok(r0) && ok(s0) && nowMs >= s0) {
+      var upT = ev(d0 + 1, true) === 'up';
+      els.answer.innerHTML = 'The sun set ' + esc(where) + ' at ' + clock(s0) + (upT ? ', and tomorrow it stays up all day, so there’s no sunrise to end tonight.' : ' and doesn’t rise tomorrow, so tonight has no sunrise to end it.') +
+        ' With no end, there’s nothing to divide by twelve, and the old hours stop here until the sun ' + (upT ? 'sets' : 'rises') + ' again.';
+      els.lengths.innerHTML = '<span class="label">How long:</span> today’s day hours were ' + mins((s0 - r0) / 12) + ' each. A clock hour is 60 minutes.';
+    } else if (ok(r0) && nowMs < r0) {
+      els.answer.innerHTML = 'The sun rises ' + esc(where) + ' at ' + clock(r0) + ', but this night has no sunset to start it, because yesterday the sun ' +
+        (ev(d0 - 1, true) === 'up' || ev(d0 - 1, false) === 'up' ? 'didn’t set' : 'didn’t rise') + '. So there are no night hours to count, and the day hours begin at sunrise.';
+      els.lengths.innerHTML = ok(s0) ? '<span class="label">How long:</span> today’s day hours will be ' + mins((s0 - r0) / 12) + ' each. A clock hour is 60 minutes.' : '';
+    } else {
+      var up = (r0 === 'up' || s0 === 'up');
+      els.answer.innerHTML = 'Today the sun ' + (up ? 'doesn’t set ' : 'doesn’t rise ') + esc(where) +
+        ', so there is no sunrise and sunset to divide by twelve. The old hours don’t work here today.';
+      els.lengths.innerHTML = '';
+    }
+    if (announce) els.say.textContent = els.answer.textContent;
+
+    drawStrip(d0);
+    drawYear(d0);
+    var latTxt = Math.abs(place.lat).toFixed(2) + '°' + (place.lat >= 0 ? 'N' : 'S');
+    var lonTxt = Math.abs(place.lon).toFixed(2) + '°' + (place.lon >= 0 ? 'E' : 'W');
+    if (!els.status.dataset.hold) els.status.textContent = latTxt + ', ' + lonTxt + '. ' + weekdayName(d0) + ' ' + dateName(d0) + ', ' + clock(nowMs) + (place.own ? ' on this device’s clock.' : ' there.');
+    delete els.status.dataset.hold;
+  }
+
+  var W = 720, TOP = 18, BAND = 46, GAP = 10, EQ = 22;
+  function xOf(ms) { return (ms - stripStart) / (stripEnd - stripStart) * W; }
+  // is the middle of the sun above the rise/set altitude at this moment?
+  function sunUp(ms) {
+    var jd = ms / 86400000 + 2440587.5, s = sun(jd);
+    var utcH = ((ms / 3600000) % 24 + 24) % 24;
+    var H = (utcH + place.lon / 15 + s.eot / 60 - 12) * 15;
+    var alt = Math.asin(Math.sin(R * place.lat) * Math.sin(R * s.dec) + Math.cos(R * place.lat) * Math.cos(R * s.dec) * Math.cos(R * H)) / R;
+    return alt > -0.833;
+  }
+
+  function drawStrip(d0) {
+    // draw at the strip's real width, so the numbers stay readable on a phone
+    W = Math.max(320, Math.round(els.strip.getBoundingClientRect().width || 720));
+    els.strip.setAttribute('viewBox', '0 0 ' + W + ' 118');
+    stripDay = d0;
+    stripStart = midnight(d0);
+    stripEnd = midnight(d0 + 1);
+    var svg = '', label = [];
+    // temporal hours: walk every boundary that touches today
+    var bounds = []; // [startMs, endMs, night, k]
+    for (var D = d0 - 1; D <= d0 + 1; D++) {
+      var r = ev(D, true), s = ev(D, false), r2 = ev(D + 1, true);
+      if (!ok(r) || !ok(s) || s <= r) continue;
+      for (var k = 0; k < 12; k++) {
+        bounds.push([r + (s - r) * k / 12, r + (s - r) * (k + 1) / 12, false, k]);
+        if (ok(r2)) bounds.push([s + (r2 - s) * k / 12, s + (r2 - s) * (k + 1) / 12, true, k]);
+      }
+    }
+    bounds = bounds.filter(function (b) { return b[1] > stripStart && b[0] < stripEnd; });
+    var covered = bounds.reduce(function (t, b) { return t + Math.min(b[1], stripEnd) - Math.max(b[0], stripStart); }, 0);
+    var whole = covered > (stripEnd - stripStart) - 60000;
+    if (!bounds.length) {
+      var allUp = ev(d0, true) === 'up' || ev(d0, false) === 'up';
+      svg += '<rect x="0" y="' + TOP + '" width="' + W + '" height="' + BAND + '" fill="var(--' + (allUp ? 'day1' : 'night2') + ')"/>';
+      svg += '<text x="' + W / 2 + '" y="' + (TOP + BAND / 2 + 5) + '" text-anchor="middle" font-size="14" fill="var(--' + (allUp ? 'dayink' : 'nightink') + ')">' +
+        (allUp ? 'sun up all day: no hours to count' : 'sun down all day: no hours to count') + '</text>';
+      label.push(allUp ? 'The sun is up all day, so the strip has no temporal hours.' : 'The sun is down all day, so the strip has no temporal hours.');
+    } else {
+      if (!whole) {
+        // the part of today with no temporal hours: plain sky colour, sampled every ten minutes
+        var step = 600000, runA = stripStart, runUp = sunUp(stripStart + step / 2), gaps = [];
+        for (var t = stripStart + step; t <= stripEnd; t += step) {
+          var u = t < stripEnd ? sunUp(t + step / 2) : !runUp;
+          if (u !== runUp || t >= stripEnd) {
+            var gx0 = xOf(runA), gx1 = xOf(Math.min(t, stripEnd));
+            svg += '<rect x="' + gx0.toFixed(2) + '" y="' + TOP + '" width="' + (gx1 - gx0 + 0.05).toFixed(2) + '" height="' + BAND + '" fill="var(--' + (runUp ? 'day1' : 'night2') + ')" opacity="0.45"/>';
+            runA = t; runUp = u;
+          }
+        }
+        // where the hours stop, find the widest empty stretch and say so there
+        var edges = bounds.map(function (b) { return [Math.max(b[0], stripStart), Math.min(b[1], stripEnd)]; }).sort(function (a, b) { return a[0] - b[0]; });
+        var at = stripStart, best = [0, 0];
+        edges.forEach(function (e) { if (e[0] - at > best[1] - best[0]) best = [at, e[0]]; at = Math.max(at, e[1]); });
+        if (stripEnd - at > best[1] - best[0]) best = [at, stripEnd];
+        var bx0 = xOf(best[0]), bx1 = xOf(best[1]);
+        if (bx1 - bx0 > 70) svg += '<text x="' + ((bx0 + bx1) / 2).toFixed(1) + '" y="' + (TOP + BAND / 2 + 5) + '" text-anchor="middle" font-size="' + (bx1 - bx0 > 130 ? 13 : 11) + '" fill="var(--' + (sunUp((best[0] + best[1]) / 2) ? 'dayink' : 'ink') + ')">no hours</text>';
+      }
+      bounds.forEach(function (b) {
+        var x0 = Math.max(0, xOf(b[0])), x1 = Math.min(W, xOf(b[1]));
+        var fill = b[2] ? (b[3] % 2 ? 'night1' : 'night2') : (b[3] % 2 ? 'day2' : 'day1');
+        svg += '<rect x="' + x0.toFixed(2) + '" y="' + TOP + '" width="' + (x1 - x0 + 0.05).toFixed(2) + '" height="' + BAND + '" fill="var(--' + fill + ')"/>';
+        if (x1 - x0 > 11) {
+          svg += '<text x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (TOP + BAND / 2 + 5) + '" text-anchor="middle" font-size="' + (x1 - x0 > 18 ? 13 : 10) + '" fill="var(--' + (b[2] ? 'nightink' : 'dayink') + ')">' + (b[3] + 1) + '</text>';
+        }
+      });
+      var r0 = ev(d0, true), s0 = ev(d0, false);
+      if (whole) label.push('Today on the clock, split into temporal hours: night hours until sunrise at ' + clock(r0) + ', twelve day hours until sunset at ' + clock(s0) + ', then night hours again.');
+      else if (ok(r0) && ok(s0)) label.push('Today on the clock: twelve day hours from sunrise at ' + clock(r0) + ' to sunset at ' + clock(s0) + '. ' +
+        (bounds.some(function (b) { return b[2] && b[0] < r0; }) ? 'Night hours before sunrise. ' : 'No night hours before sunrise. ') +
+        (bounds.some(function (b) { return b[2] && b[0] >= s0; }) ? 'Night hours after sunset.' : 'No night hours after sunset, because the sun doesn’t rise tomorrow.'));
+      else label.push('Today on the clock: temporal hours only for part of the day, and none for the rest.');
+    }
+    svg += '<text x="0" y="12" font-size="11" fill="var(--dim)">the old hours, numbered from sunrise and from sunset</text>';
+    // equal hours
+    var y2 = TOP + BAND + GAP;
+    for (var i = 0; i < 24; i++) {
+      var a = stripStart + i * 3600000, b = Math.min(stripEnd, a + 3600000);
+      if (a >= stripEnd) break;
+      svg += '<rect x="' + xOf(a).toFixed(2) + '" y="' + y2 + '" width="' + (xOf(b) - xOf(a) - 0.6).toFixed(2) + '" height="' + EQ + '" fill="var(--frame)"/>';
+      if (i % (W < 500 ? 6 : 3) === 0) svg += '<text x="' + (xOf(a) + 2).toFixed(1) + '" y="' + (y2 + EQ + 13) + '" font-size="11" fill="var(--dim)">' + (i < 10 ? '0' : '') + i + ':00</text>';
+    }
+    svg += '<text x="' + W + '" y="' + (y2 + EQ + 13) + '" text-anchor="end" font-size="11" fill="var(--dim)">clock hours</text>';
+    // now
+    var xn = xOf(nowMs);
+    svg += '<rect x="' + (xn - 1.25).toFixed(2) + '" y="' + (TOP - 4) + '" width="2.5" height="' + (BAND + GAP + EQ + 8) + '" fill="var(--mark)"/>';
+    svg += '<g id="hover" visibility="hidden"><rect id="hoverline" x="0" y="' + (TOP - 4) + '" width="1.5" height="' + (BAND + GAP + EQ + 8) + '" fill="var(--ink)"/></g>';
+    els.strip.innerHTML = svg;
+    els.strip.setAttribute('aria-label', label.join(' ') + ' The red line is now.');
+  }
+
+  function readStrip(evt) {
+    var box = els.strip.getBoundingClientRect();
+    var f = Math.max(0, Math.min(0.99999, (evt.clientX - box.left) / box.width));
+    var ms = stripStart + f * (stripEnd - stripStart);
+    var g = document.getElementById('hover'), l = document.getElementById('hoverline');
+    if (g && l) { l.setAttribute('x', (f * W - 0.75).toFixed(2)); g.setAttribute('visibility', 'visible'); }
+    var h = hourAt(ms);
+    els.pick.textContent = clock(ms) + ': ' + (h ? hourWords(h) + ' (' + mins(h.len) + ' long), ' + PLANETS[h.planet] + '’s hour.' : 'no temporal hours at this moment.');
+  }
+  els.strip.addEventListener('pointermove', readStrip);
+  els.strip.addEventListener('pointerdown', readStrip);
+  els.strip.addEventListener('pointerleave', function () {
+    var g = document.getElementById('hover'); if (g) g.setAttribute('visibility', 'hidden');
+  });
+
+  function drawYear(d0) {
+    var y = new Date(d0 * 86400000).getUTCFullYear();
+    var start = Math.floor(Date.UTC(y, 0, 1) / 86400000), end = Math.floor(Date.UTC(y + 1, 0, 1) / 86400000);
+    var lo = null, hi = null, gaps = 0;
+    for (var d = start; d < end; d++) {
+      var r = ev(d, true), s = ev(d, false);
+      if (!ok(r) || !ok(s)) { gaps++; continue; }
+      var len = (s - r) / 12;
+      if (!lo || len < lo[0]) lo = [len, d];
+      if (!hi || len > hi[0]) hi = [len, d];
+    }
+    if (!lo) { els.year.innerHTML = ''; return; }
+    var where = place.own ? 'here' : 'in ' + esc(place.name);
+    var t = '<span class="label">Over ' + y + ':</span> a day hour ' + where + ' runs from ' + mins(lo[0]) + ' (' + dateName(lo[1]) + ') to ' + mins(hi[0]) + ' (' + dateName(hi[1]) + '). A night hour does the opposite.';
+    if (gaps) t += ' On ' + gaps + ' days of the year the sun doesn’t rise or doesn’t set, and there are no temporal hours at all.';
+    if (hi[0] - lo[0] < 6 * 60000) t += ' Near the equator the hours hardly change.';
+    els.year.innerHTML = t;
+  }
+
+  // ---- the planet wheel ----
+  var RAD = 118;
+  function pos(i, r) { var a = (-90 + i * 360 / 7) * R; return [Math.cos(a) * (r || RAD), Math.sin(a) * (r || RAD)]; }
+  var hourN = 0; // hours counted since the first hour of Saturday
+  function drawWheel() {
+    var svg = '';
+    svg += '<circle cx="0" cy="0" r="' + RAD + '" fill="none" stroke="var(--frame)" stroke-width="1.5"/>';
+    var days = Math.floor(hourN / 24);
+    // chords between the first hours of successive days
+    for (var d = 0; d < days && d < 7; d++) {
+      var a = pos((d * 24) % 7), b = pos(((d + 1) * 24) % 7);
+      svg += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="var(--star)" stroke-width="2.2"/>';
+    }
+    var cur = hourN % 7;
+    for (var i = 0; i < 7; i++) {
+      var p = pos(i), q = pos(i, RAD + 22);
+      var anchor = q[0] < -20 ? 'end' : q[0] > 20 ? 'start' : 'middle';
+      if (anchor === 'middle') q[1] += q[1] < 0 ? -4 : 8;
+      var isDayStart = false;
+      for (var k = 0; k <= days && k < 8; k++) if ((k * 24) % 7 === i) isDayStart = true;
+      svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i === cur ? 15 : 12) + '" fill="' + (i === cur ? 'var(--ink)' : (isDayStart ? 'var(--star)' : 'var(--dot)')) + '"/>';
+      svg += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle" font-size="15" fill="' + (i === cur || isDayStart ? 'var(--page)' : 'var(--ink)') + '">' + SYMS[i] + '</text>';
+      svg += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" fill="var(--dim)">' + PLANETS[i].replace('the ', '') + '</text>';
+    }
+    svg += '<circle cx="0" cy="0" r="34" fill="var(--page)"/>';
+    svg += '<text x="0" y="5" text-anchor="middle" font-size="22" fill="var(--ink)">' + (hourN % 24 + 1) + '</text>';
+    svg += '<text x="0" y="22" text-anchor="middle" font-size="9" fill="var(--dim)">hour of the day</text>';
+    els.wheel.innerHTML = svg;
+
+    var dayIdx = days % 7, h = hourN % 24;
+    var name = WEEK[dayIdx][0];
+    var txt;
+    if (days >= 7 && h === 0) {
+      txt = 'A week later the first hour is Saturn’s again. The seven jumps drew a star, and going round it gives the days in order.';
+    } else if (h === 0) {
+      txt = 'Hour 1 of ' + name + ' belongs to ' + PLANETS[hourN % 7] + '.' + (days > 0 ? ' Twenty-four hours is three times round the seven and three over, so each new day starts three places on, skipping two.' : ' Step through the hours and see who has the first hour tomorrow.');
+    } else {
+      var hp = h < 12 ? (h + 1) + ' of the day' : (h - 11) + ' of the night';
+      txt = name + ', hour ' + hp + ': ' + PLANETS[hourN % 7] + '.' + (h === 23 ? ' The next hour starts a new day.' : '');
+    }
+    els.count.textContent = txt;
+    els.week.innerHTML = WEEK.map(function (w, i) {
+      var shown = i <= days;
+      return '<li class="' + (shown ? 'on' : '') + '">' + (shown ? SYMS[DAYSTART[[6,0,1,2,3,4,5][i]]] + ' ' + w[0] + ' <span class="fr">· ' + w[1] + ' · ' + w[2] + '</span>' : '…') + '</li>';
+    }).join('');
+    els.hour.disabled = days >= 7;
+    els.day.disabled = days >= 7;
+  }
+  els.hour.addEventListener('click', function () { hourN++; drawWheel(); });
+  els.day.addEventListener('click', function () { hourN = (Math.floor(hourN / 24) + 1) * 24; drawWheel(); });
+  els.reset.addEventListener('click', function () { hourN = 0; drawWheel(); });
+
+  // ---- choosing a place ----
+  els.place.innerHTML = PLACES.map(function (p, i) { return '<option value="' + i + '">' + esc(p[0]) + '</option>'; }).join('');
+  function usePreset(i, quiet) {
+    var p = PLACES[i];
+    place = { name: p[0], lat: p[1], lon: p[2], tz: p[3], own: false };
+    els.place.value = String(i);
+    remember({ preset: i });
+    render(!quiet);
+  }
+  function useCoords(lat, lon, quiet) {
+    place = { name: 'here', lat: lat, lon: lon, tz: DEVICE_TZ, own: true };
+    remember({ lat: lat, lon: lon });
+    render(!quiet);
+  }
+  function remember(o) { try { localStorage.setItem('unequal-hours', JSON.stringify(o)); } catch (e) {} }
+  function recall() { try { return JSON.parse(localStorage.getItem('unequal-hours') || 'null'); } catch (e) { return null; } }
+
+  els.place.addEventListener('change', function () { usePreset(+els.place.value); });
+  els.locate.addEventListener('click', function () {
+    if (!navigator.geolocation) { els.status.textContent = els.say.textContent = 'This browser can’t give a location. Pick a place instead.'; return; }
+    els.status.textContent = els.say.textContent = 'Asking your browser…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var lat = Math.round(pos.coords.latitude * 100) / 100, lon = Math.round(pos.coords.longitude * 100) / 100;
+      if (!els.place.querySelector('option[value="own"]')) els.place.insertAdjacentHTML('beforeend', '<option value="own">My location</option>');
+      els.place.value = 'own';
+      useCoords(lat, lon);
+    }, function () {
+      els.status.textContent = els.say.textContent = 'No location came back. Pick a place instead.';
+    }, { timeout: 15000, maximumAge: 600000 });
+  });
+
+  var saved = recall();
+  if (saved && typeof saved.preset === 'number' && PLACES[saved.preset]) {
+    usePreset(saved.preset, true);
+  } else if (saved && typeof saved.lat === 'number' && typeof saved.lon === 'number') {
+    els.place.insertAdjacentHTML('beforeend', '<option value="own">My location</option>');
+    els.place.value = 'own';
+    useCoords(saved.lat, saved.lon, true);
+  } else {
+    var guess = 0;
+    for (var i = 0; i < PLACES.length; i++) { if (PLACES[i][3] === DEVICE_TZ) { guess = i; break; } }
+    usePreset(guess, true);
+  }
+  window.addEventListener('resize', function () { if (place) drawStrip(stripDay); });
+  drawWheel();
+  // keep "now" current while the page is open
+  setInterval(function () { if (!window.__unequalNow) render(); }, 60000);
+})();
+</script>
+</body>
+</html>

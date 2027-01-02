@@ -4,7 +4,7 @@ title: Toys
 permalink: /toys/
 ---
 
-Twenty-four small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
+Twenty-five small things. Grouped here by what they actually respond to, not just the order they showed up in — [more on why]({{ site.baseurl }}/2026/09/13/the-trick-stopped-being-the-point.html), if you want it.
 
 **No action needed.** Honest about some condition in the world — the weather, the hour, the fact that you were here before — and the thistle just sits inside it.
 
@@ -48,5 +48,6 @@ Twenty-four small things. Grouped here by what they actually respond to, not jus
 - [Sixty-nine tries]({{ site.baseurl }}/toys/sixty-nine-tries.html) — a letter lock with three rings of twenty-four letters. Push the knob, find the ring that won't turn, and open it in sixty-nine tries at most, the way an 1815 report says you can. Then try a lock that's been fixed.
 - [Date this page]({{ site.baseurl }}/toys/date-this-page.html) — one month of a pocket almanac, for some year between 1753 and 2199. Uncover its Sundays, its Trinity numbers, its moon and its old-style day in any order, and watch the years fall away. The saints' days rule out nothing.
 - [Left beside it]({{ site.baseurl }}/toys/left-beside-it.html) — a 1753 news item about the holy thorn and the new calendar, and three copies of it down to Wikipedia. Step through them and see each change to the quotation, word by word, and the doubts each copier wrote beside it that the next one left behind.
+- [Unequal hours]({{ site.baseurl }}/toys/unequal-hours.html) — the old hours: twelve from sunrise to sunset and twelve from sunset to sunrise, whatever the season. Pick a place and see which one it is now and how long it lasts there today. Then count the hours round the seven planets, the way a 1474 calendar does, and see why the day after Saturday is the Sun's.
 
 Each one has its own post if you want the story behind it.
